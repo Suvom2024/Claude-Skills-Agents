@@ -16,8 +16,8 @@ if [[ "${1:-}" == "search" ]]; then
   shift
   [[ $# -gt 0 ]] || { echo "usage: $0 search <words...>" >&2; exit 2; }
   pattern="$1"; shift
-  results=$(grep -ih -- "$pattern" "$ROOT"/catalog/skills/*.tsv || true)
-  for w in "$@"; do results=$(grep -i -- "$w" <<<"$results" || true); done
+  results=$(grep -aih -- "$pattern" "$ROOT"/catalog/skills/*.tsv || true)
+  for w in "$@"; do results=$(grep -ai -- "$w" <<<"$results" || true); done
   if [[ -z "$results" ]]; then echo "no matches"; exit 1; fi
   # columns: name  repo  path  description  vendored_as
   awk -F'\t' '{ v = ($5 != "") ? "  [already in .claude/skills/" $5 "]" : ""; printf "%-40s %s  %s%s\n    %s\n", $1, $2, $3, v, $4 }' <<<"$results" | head -n 120

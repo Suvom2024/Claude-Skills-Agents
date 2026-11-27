@@ -9704,17 +9704,17 @@ connectall	membranedev/application-skills	skills/connectall	ConnectALL integrati
 connectwise-psa	membranedev/application-skills	skills/connectwise-psa	Connectwise PSA integration. Manage data, records, and automate workflows. Use when the user wants to interact with Connectwise PSA data.	
 constant-contact	membranedev/application-skills	skills/constant-contact	Constant Contact integration. Manage Contacts, Campaigns, Libraries. Use when the user wants to interact with Constant Contact data.	
 contact-enhance	membranedev/application-skills	skills/contact-enhance	Contact Enhance integration. Manage data, records, and automate workflows. Use when the user wants to interact with Contact Enhance data.	
-contacts	membranedev/application-skills	skills/contacts	Contacts+ integration.                                          . Use when the user wants to interact with Contacts+ data.	
-content-snare	membranedev/application-skills	skills/content-snare	Content Snare integration.                                                            . Use when the user wants to interact with Content Snare data.	
-contentgroove	membranedev/application-skills	skills/contentgroove	ContentGroove integration.                  . Use when the user wants to interact with ContentGroove data.	
+contacts	membranedev/application-skills	skills/contacts	Contacts+ integration. . Use when the user wants to interact with Contacts+ data.	
+content-snare	membranedev/application-skills	skills/content-snare	Content Snare integration. . Use when the user wants to interact with Content Snare data.	
+contentgroove	membranedev/application-skills	skills/contentgroove	ContentGroove integration. . Use when the user wants to interact with ContentGroove data.	
 contentking	membranedev/application-skills	skills/contentking	ContentKing integration. Manage data, records, and automate workflows. Use when the user wants to interact with ContentKing data.	
 contis	membranedev/application-skills	skills/contis	Contis integration. Manage data, records, and automate workflows. Use when the user wants to interact with Contis data.	
 contractbook	membranedev/application-skills	skills/contractbook	Contractbook integration. Manage data, records, and automate workflows. Use when the user wants to interact with Contractbook data.	
 control-d	membranedev/application-skills	skills/control-d	Control D integration. Manage data, records, and automate workflows. Use when the user wants to interact with Control D data.	
-convenia	membranedev/application-skills	skills/convenia	Convenia integration.                                                       . Use when the user wants to interact with Convenia data.	
-conversion-tools	membranedev/application-skills	skills/conversion-tools	Conversion Tools integration.                                                                        . Use when the user wants to interact with Conversion Tools data.	
+convenia	membranedev/application-skills	skills/convenia	Convenia integration. . Use when the user wants to interact with Convenia data.	
+conversion-tools	membranedev/application-skills	skills/conversion-tools	Conversion Tools integration. . Use when the user wants to interact with Conversion Tools data.	
 conversionomics	membranedev/application-skills	skills/conversionomics	Conversionomics integration. Manage data, records, and automate workflows. Use when the user wants to interact with Conversionomics data.	
-convertapi	membranedev/application-skills	skills/convertapi	ConvertAPI integration.                                 . Use when the user wants to interact with ConvertAPI data.	
+convertapi	membranedev/application-skills	skills/convertapi	ConvertAPI integration. . Use when the user wants to interact with ConvertAPI data.	
 conveyor	membranedev/application-skills	skills/conveyor	Conveyor integration. Manage Organizations, Projects, Pipelines, Users, Goals, Filters. Use when the user wants to interact with Conveyor data.	
 convoloai	membranedev/application-skills	skills/convoloai	Convolo.ai integration. Manage Leads, Persons, Organizations, Deals, Projects, Activities and more. Use when the user wants to interact with Convolo.ai data.	
 cookie-information	membranedev/application-skills	skills/cookie-information	Cookie Information integration. Manage data, records, and automate workflows. Use when the user wants to interact with Cookie Information data.	

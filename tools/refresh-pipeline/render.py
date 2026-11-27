@@ -21,7 +21,8 @@ def url_for(repo, path):
 
 
 def clean(s, n=220):
-    s = re.sub(r'\s+', ' ', (s or '')).strip().replace('\t', ' ')
+    s = re.sub(r'[\x00-\x1f\x7f]+', ' ', (s or '')).strip()
+    s = re.sub(r'\s+', ' ', s)
     return s[:n] + ('…' if len(s) > n else '')
 
 
