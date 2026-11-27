@@ -1,0 +1,44 @@
+---
+title: Scopes
+description: "Learn what the scope is in the Sentry Unity SDK, and how to attach data to all events or to a single event."
+---
+
+When an event is captured and sent to Sentry, the SDK merges that event with the data stored on the scope, such as [tags](../tags/), [contexts](../context/), [breadcrumbs](../breadcrumbs/), and the [user](../identify-user/).
+
+## How the Scope Works
+
+Unity runs in global mode, with one scope shared by every thread. Data you set on the scope stays there and is added to every event until you change or clear it. `PushScope` has no effect.
+
+Native crashes include most of this data too. Learn more in <PlatformLink to="/native-support/#scope-sync">Scope Sync</PlatformLink>.
+
+## Configuring the Scope
+
+The most useful operation when working with scopes is the <PlatformIdentifier name="configure-scope" /> function. It can be used to reconfigure the current scope.
+
+You can, for instance, add custom tags or inform Sentry about the currently authenticated user.
+
+<PlatformContent includePath="enriching-events/scopes/configure-scope" />
+
+You can also apply this configuration when unsetting a user at logout:
+
+<PlatformContent includePath="enriching-events/unset-user" />
+
+## Attaching Data to a Single Event
+
+### Using Scope Callback Parameter
+
+In the following example we use the scope callback parameter that is available for all `capture` methods to attach a `level` and a `tag` to only one specific error:
+
+<PlatformContent includePath="enriching-events/scopes/scope-callback-param" />
+
+Before the callback is invoked the SDK creates a clone of the current scope, and the changes
+made will stay isolated within the callback function. This allows you to
+more easily isolate pieces of context information to specific locations in your code or
+even call `clear` to briefly remove all context information.
+
+<Alert title="Important">
+
+Any exceptions that occur within the callback function for configuring a local scope will not be
+caught, and all errors that occur will be silently ignored and **not** reported.
+
+</Alert>

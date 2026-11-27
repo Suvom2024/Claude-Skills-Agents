@@ -1,0 +1,25 @@
+{
+  "name": "angular-ssr",
+  "version": "1.0.0",
+  "description": "Guides AI coding assistants to correctly set up Angular SSR, diagnose NG05xx hydration errors, and apply SSR patterns in Angular v17+ applications.",
+  "author": {
+    "name": "Sonu Kapoor",
+    "email": "sonukapoor@gmail.com",
+    "url": "https://github.com/sonukapoor"
+  },
+  "homepage": "https://github.com/sonukapoor/angular-ssr",
+  "repository": "https://github.com/sonukapoor/angular-ssr",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "ssr",
+    "hydration",
+    "ng0500",
+    "ng0503",
+    "ng0506",
+    "server-side-rendering",
+    "provideClientHydration",
+    "ngSkipHydration",
+    "afterNextRender"
+  ]
+}

@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+interface:
+  display_name: "SimReady Update Feature"
+  short_description: "Revise features with semantic versions"
+  default_prompt: "Use $simready-foundation-update-feature to update an existing SimReady Foundation feature with integer feature versions, template-aligned docs, matching manifests, and coordinated profile/conform-skill follow-up."

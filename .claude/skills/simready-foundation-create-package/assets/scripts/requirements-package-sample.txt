@@ -1,0 +1,22 @@
+--extra-index-url https://pypi.nvidia.com/
+
+# Runtime -- required by simready-validate
+numpy
+
+# Runtime
+simready-validate>=2026.4.2
+# For package validation, omniverse-asset-validator>=1.18.0 is required.
+omniverse-asset-validator>=1.18.0
+# BLAKE3 hashing is optional. When the hashing library is importable, BLAKE3
+# content hashes are added to the package definition alongside SHA-256. Install
+# it explicitly to enable that path:
+#   pip install blake3
+# [local] enables the file:// backend the create step needs.
+# Other backends: nucleus, s3, azure, storage-api.
+# Extras can be combined, e.g. omni-wrapp-minimal[local,s3].
+omni-wrapp-minimal[local]>=2.2.0
+
+# Test
+pytest
+pytest-asyncio
+pytest-xdist

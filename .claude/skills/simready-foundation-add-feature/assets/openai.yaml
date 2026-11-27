@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+interface:
+  display_name: "SimReady Add Feature"
+  short_description: "Create SimReady features from the canonical template"
+  default_prompt: "Use $simready-foundation-add-feature to add a new SimReady Foundation feature from feature-template.md with matching documentation, JSON manifest, requirement mapping, and index updates."

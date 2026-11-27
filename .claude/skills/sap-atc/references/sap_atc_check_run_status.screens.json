@@ -1,0 +1,33 @@
+{
+  "schema": "sapdev.screenbaseline/1",
+  "vbs": "sap_atc_check_run_status.vbs",
+  "not_applicable_on": ["ECC6_EHP6"],
+  "captured_on": {
+    "release": "S4HANA_1909",
+    "kernel": "754",
+    "date": "2026-07-24",
+    "method": "live"
+  },
+  "checkpoints": [
+    {
+      "id": "initial",
+      "reach": { "okcode": "/nATC" },
+      "identity": { "program": "SAPLSATC_TRANSACTION_CI", "dynpro": "0100" },
+      "required_ids": [
+        "wnd[0]/tbar[0]/okcd",
+        "wnd[0]/shellcont/shell/shellcont[1]/shell"
+      ],
+      "status": "captured"
+    },
+    {
+      "id": "run_monitor",
+      "reach": { "note": "double-click tree node 13, then F8 from the selection screen to the monitor grid" },
+      "identity": { "program": "", "dynpro": "" },
+      "required_ids": [
+        "wnd[0]/usr/shell/shellcont[0]/shell",
+        "wnd[0]/usr/shell/shellcont/shell"
+      ],
+      "status": "pending_live"
+    }
+  ]
+}

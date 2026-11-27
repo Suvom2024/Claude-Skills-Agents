@@ -1,0 +1,76 @@
+---
+title: Astro
+description: "Learn how to set up Sentry in your Astro app using the Sentry CLI, capture your first errors, logs, and traces, and view them in Sentry."
+sdk: sentry.javascript.astro
+categories:
+  - browser
+  - server
+---
+
+<PlatformContent includePath="getting-started-prerequisites" />
+
+<StepComponent>
+
+## Install
+
+<PlatformContent includePath="sentry-init/experimental-warning" />
+
+<PlatformContent includePath="sentry-init/install-command" />
+
+<Include name="quick-start-features-expandable" />
+
+<PlatformContent includePath="sentry-init/how-it-works" />
+
+## Control the Data You Send to Sentry
+
+<PlatformContent includePath="getting-started-data-collection" />
+
+## Send Logs
+
+<PlatformContent includePath="getting-started-logs" />
+
+## Send Application Metrics <FeatureBadge type="new" />
+
+<PlatformContent includePath="getting-started-metrics" />
+
+## Verify Your Setup
+
+The `sentry init` command checks the integration files it creates or modifies before it finishes. To confirm runtime events are reaching Sentry, add this button to a page in your Astro app and click it to send a test error:
+
+```astro
+<button id="test-error" type="button">Test Sentry Error</button>
+
+<script>
+  document.getElementById("test-error")?.addEventListener("click", () => {
+    throw new Error("Sentry Test Error");
+  });
+</script>
+```
+
+
+<PlatformContent includePath="getting-started-browser-sandbox-warning" />
+
+### View Captured Data in Sentry
+
+Now, head over to your project on [Sentry.io](https://sentry.io/) to view the collected data (it takes a couple of moments for the data to appear).
+
+<Include name="quick-start-locate-data-expandable" />
+
+## Next Steps
+
+At this point, you should have integrated Sentry into your Astro application. Here's what to explore next:
+
+- Explore [practical guides](/get-started/guides/) on what to monitor, log, track, and investigate after setup
+- <PlatformLink to="/agent-tracing/">Set up Agent Tracing</PlatformLink> to follow agent runs from system prompt to final output, capturing every model call, tool execution, and handoff as a span
+- <PlatformLink to="/troubleshooting/#dealing-with-ad-blockers">Set up tunneling</PlatformLink> to avoid ad blockers blocking Sentry events
+- Read the <PlatformLink to="/manual-setup/">Manual Setup</PlatformLink> guide to learn what each file does and how to configure Sentry yourself
+
+<Expandable permalink={false} title="Are you having problems setting up the SDK?">
+
+- If you encountered issues with `sentry init`, try <PlatformLink to="/manual-setup/">setting up Sentry manually</PlatformLink>
+- Find various topics in <PlatformLink to="/troubleshooting/">Troubleshooting</PlatformLink>
+- [Get support](https://www.sentry.help/en/)
+
+</Expandable>
+
+</StepComponent>

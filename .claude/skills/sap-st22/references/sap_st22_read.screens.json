@@ -1,0 +1,37 @@
+{
+  "schema": "sapdev.screenbaseline/1",
+  "vbs": "sap_st22_read.vbs",
+  "captured_on": {
+    "release": "S4HANA_1909",
+    "kernel": "754",
+    "date": "2026-07-24",
+    "method": "live"
+  },
+  "checkpoints": [
+    {
+      "id": "initial",
+      "reach": { "okcode": "/nST22" },
+      "identity": { "program": "RSSHOWRABAX", "dynpro": "1000" },
+      "required_ids": [
+        "wnd[0]/tbar[0]/okcd"
+      ],
+      "status": "captured"
+    },
+    {
+      "id": "dump_list",
+      "reach": { "note": "dump list after F8; selection fields (S_DATUM-LOW/HIGH + S_UNAME-LOW on newer RSSHOWRABAX; RST22_SUBMIT-* on older) and the ALV grid (cntlRSSHOWRABAX_ALV_100/shellcont/shell) are release-variant candidate scans, resolved live" },
+      "identity": { "program": "", "dynpro": "" },
+      "required_ids": [],
+      "status": "pending_live"
+    },
+    {
+      "id": "dump_detail",
+      "reach": { "note": "dump detail after double-click on a list row (DEEP mode); body scraped from GuiTextedit controls anywhere in wnd[0]. On newer S/4HANA (RSSHOWRABAX screen 120, 'Runtime Error Long Text') the body is a GuiTree navigator with no scriptable section content -> detail_status=partial (exception/program still captured from the list level). required_ids [wnd[0]] is an intentional screen-exists floor: the detail body has no single release-stable control to assert, so drift surfaces at runtime as detail_status=partial, not via this baseline" },
+      "identity": { "program": "", "dynpro": "" },
+      "required_ids": [
+        "wnd[0]"
+      ],
+      "status": "pending_live"
+    }
+  ]
+}

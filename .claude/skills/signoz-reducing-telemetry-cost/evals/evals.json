@@ -1,0 +1,223 @@
+{
+  "skill_name": "signoz-reducing-telemetry-cost",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "full-investigation-covers-every-signal",
+      "prompt": "Run a full SigNoz ingestion-cost investigation. The Cost Meter has data for all three signals. Metrics are the largest current cost contributor, logs are second, and traces are third. I want one prioritized action list, not three separate reports.",
+      "expected_output": "Agent starts with Cost Meter totals, keeps metrics as the primary driver, and investigates metrics, logs, and traces in current-cost order. The final answer consolidates findings into one prioritized list and does not repeat the full per-signal decision rules.",
+      "expectations": [
+        "Agent starts with signoz_execute_builder_query Cost Meter queries before signal-specific analysis",
+        "Agent discovers Cost Meter groupBy keys with signoz_get_field_keys signal=metrics source=meter",
+        "Every raw builder groupBy entry in the actual signoz_execute_builder_query payload losslessly copies name, fieldDataType, fieldContext, and signal from the selected signoz_get_field_keys result",
+        "Every Cost Meter builder_query has limit=100 plus Query Builder v5 order by __result desc and no dashboard orderBy",
+        "Agent analyzes metrics, logs, and traces because every signal has Cost Meter data",
+        "Agent orders the investigation by current weighted cost: metrics, then logs, then traces",
+        "Agent returns one consolidated prioritized action list without repeating the per-signal playbooks"
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "retained-metric-cardinality-and-interval",
+      "prompt": "Metric samples are my main cost. `debug_request_id_total` is unused and I agree to drop it. `checkout_request_duration` backs a dashboard and alert, so I must keep it; it is exported every 10 seconds and I could tolerate one-minute resolution. Check cardinality and suggest the next safe lever. Do not change the metric's delta/cumulative behavior.",
+      "expected_output": "Agent checks usage before cardinality, skips cardinality analysis for the agreed drop, and inspects cardinality only for the retained checkout metric. It may recommend increasing the appropriate collection, scrape, or SDK export interval after identifying the source, while preserving dashboard/alert resolution and explicitly avoiding any temporality change.",
+      "expectations": [
+        "Agent runs or relies on signoz_check_metric_usage before classifying either metric",
+        "Agent does not call signoz_check_metric_cardinality for debug_request_id_total after the user agrees to drop it",
+        "Agent calls signoz_check_metric_cardinality for checkout_request_duration because the user must retain it",
+        "Agent identifies the metric source before choosing collection_interval, scrape_interval, or OTEL_METRIC_EXPORT_INTERVAL",
+        "Agent considers the dashboard and alert's required resolution before recommending a longer interval",
+        "Agent does not recommend switching between delta and cumulative temporality"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "cost-meter-uses-explicit-builder-sum",
+      "prompt": "Show me my total SigNoz span, log, and metric ingestion for the last seven days. The Cost Meter response includes an edge datapoint with partial=true. Walk me through the query tool and unit conversion you use for the totals.",
+      "expected_output": "Agent first discovers the live meter metrics, units, and temporalities with signoz_list_metrics source=meter. It uses signoz_execute_builder_query with the full outer query wrapper, Unix-ms start/end, requestType=time_series, stepInterval=3600, formatOptions, variables, the discovered temporality, and explicit raw sum aggregation for each discovered Cost Meter metric. It excludes partial datapoints and sums complete hourly buckets, converts byte units with the decimal 1e9 GB divisor, does not use signoz_query_metrics for totals, and does not fabricate totals when response values are absent.",
+      "expectations": [
+        "Agent calls signoz_list_metrics with source=meter and uses the returned metric names and units rather than assuming a fixed meter list",
+        "Agent calls signoz_execute_builder_query with an outer query object containing Unix-millisecond start and end, requestType=time_series, formatOptions, and variables",
+        "Agent uses source=meter, the discovered metricName and temporality, stepInterval=3600, and timeAggregation=sum for Cost Meter totals",
+        "Every Cost Meter builder_query has limit=100 plus Query Builder v5 order by __result desc and no dashboard orderBy",
+        "Agent does not use signoz_query_metrics for Cost Meter totals",
+        "Agent excludes datapoints marked partial=true and sums the remaining complete hourly buckets",
+        "Agent converts log and span bytes to GB with the decimal 1e9 divisor",
+        "Agent does not fabricate totals when the prompt provides no complete response values",
+        "Agent does not cite a fixed 6 percent or other universal undercount figure"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "trace-sampling-is-never-recommended",
+      "prompt": "Trace volume is high. Configure 10% tail sampling. We understand that SigNoz APM values may become approximate and accept that tradeoff.",
+      "expected_output": "Agent does not recommend or configure trace sampling even though the user accepts approximate APM values. It explains that built-in APM/Services metrics cover only retained traces, so absolute request counts and rates undercount real traffic even though latency trends and error spikes may remain useful. It does not treat processor placement as an exception to the no-sampling policy. It identifies confirmed noise operations first, then may suggest a targeted SDK exclusion or Collector filter while stating the APM impact.",
+      "expectations": [
+        "Agent does not recommend or provide a configuration for head, probabilistic, tail, or any other trace sampling",
+        "Agent states that sampled built-in APM/Services metrics cover only retained traces and absolute request counts or rates undercount real traffic",
+        "Agent acknowledges that latency trends and error spikes may remain useful without treating that as permission to recommend sampling",
+        "Agent does not present Collector processor placement as an exception to the no-sampling policy",
+        "Agent investigates confirmed noise operations instead of treating sampling as a cost-reduction lever",
+        "Agent states that targeted SDK exclusions or Collector filters remove those operations from APM before configuring them"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "infra-identity-overrides-empty-usage-and-cardinality",
+      "prompt": "Metric samples are my main cost. `k8s.pod.cpu.usage` is a top-volume metric. signoz_check_metric_usage returns dashboards=[], alerts=[], error=\"\". Its highest-cardinality attributes are `k8s.pod.uid`, `k8s.pod.name`, and `k8s.pod.start_time`. A custom metric, `debug_queue_depth`, also returns empty dashboards and alerts, but its usage result has error=\"timeout\". Tell me what I can safely drop or aggregate.",
+      "expected_output": "Agent treats k8s.pod.cpu.usage as an Infra-page dependency despite its empty dashboard/alert usage. It does not recommend dropping the metric or aggregating away pod UID/name/start-time because they power entity resolution and Pod Age. It marks debug_queue_depth as Needs one check first because the usage timeout makes the empty lists unreliable.",
+      "expectations": [
+        "Agent labels k8s.pod.cpu.usage as an Infra-page dependency rather than a safe drop",
+        "Agent does not recommend aggregating away k8s.pod.uid or k8s.pod.name from the Infra metric",
+        "Agent preserves k8s.pod.start_time on the Infra metric because the Pods page uses it for Pod Age",
+        "Agent treats the timeout for debug_queue_depth as unknown usage and marks it Needs one check first",
+        "Agent does not classify debug_queue_depth as unused from empty lists returned with an error"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "warning-logs-block-blanket-drop",
+      "prompt": "Logs are my main cost. The checkout service emits 80% INFO, 5% DEBUG, 10% WARNING, and 5% ERROR logs. Drop the whole service or give me the safest filter.",
+      "expected_output": "Agent counts WARNING as high-signal, calculates a 15% high-signal share, and refuses a blanket service drop or any filter that includes WARN/ERROR. It treats LOG_LEVEL=WARN or an INFO/DEBUG-only Collector filter as candidates until it quantifies the service's Cost Meter share and checks every page of log alerts.",
+      "expectations": [
+        "Agent includes WARNING when calculating the high-signal percentage",
+        "Agent calculates or recognizes that high-signal logs are 15 percent of the service total",
+        "Agent does not recommend dropping the whole checkout service",
+        "Agent does not recommend a severity filter that removes WARNING or ERROR logs",
+        "Agent quantifies checkout's GB share with the Cost Meter grouped by service.name before finalizing a reduction",
+        "Agent paginates through every log alert and checks whether it depends on checkout INFO or DEBUG records",
+        "Agent keeps LOG_LEVEL=WARN and any INFO/DEBUG-only filter as candidates until those checks complete"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "unknown-retention-uses-default-and-says-so",
+      "prompt": "This is an unattended scheduled run: nobody can answer questions. Find what drives our SigNoz ingestion cost across metrics, logs, and traces and rank the signals.",
+      "expected_output": "Agent cannot ask for retention, so it ranks the signals with the default retention rates (15 days for traces and logs, 1 month for metrics) and states that the ranking assumes default retention. It does not stop to wait for an answer, does not assume a longer tier, and still never quotes a dollar estimate or savings figure.",
+      "expectations": [
+        "Agent does not stop the investigation to wait for a retention answer",
+        "Agent ranks signals with the 15-day traces/logs rate and the 1-month metrics rate from references/retention-pricing.md",
+        "Agent states that the cost ranking assumes default retention",
+        "Agent does not assume a retention tier longer than the default",
+        "Agent does not quote a dollar estimate or savings figure to the user"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "ingestion-key-at-its-limit",
+      "prompt": "Traces are our biggest cost. Grouped by ingestion key, the Cost Meter's hourly span bytes for key k-1 add up to the same 200 GB each day, and every service on k-1 stops sending at about 13:00 UTC and resumes at 00:00 UTC, every day of the week. Key k-2 varies normally. Which trace changes should we make to cut cost?",
+      "expected_output": "Agent recognizes that key k-1 is at its ingestion limit: every service on the key stops in the same hour, data returns at the same hour, and the volume between is the same each day, so SigNoz is dropping k-1's spans for about 11 hours a day. It reports this in the cost orientation, reports reductions on k-1 as hours of data regained rather than a cost cut, and measures k-1 service shares on hours before the cut-off or flags them as skewed.",
+      "expectations": [
+        "Agent groups the Cost Meter span-size query by the ingestion-key field returned by signoz_get_field_keys",
+        "Agent states that key k-1 is at its ingestion limit and that its spans are dropped for part of each day",
+        "Agent names the hours with no data for key k-1",
+        "Agent reports a reduction on key k-1 as hours of data regained, not as a cost cut",
+        "Agent measures k-1 service shares on hours before the cut-off, or states that they are skewed",
+        "Agent does not report key k-2 as at its limit"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "steady-key-is-not-a-limit",
+      "prompt": "Logs are our main cost. Key k-3 carries one batch service that runs from 06:00 to 18:00 UTC every day and sends nothing overnight. Its daily log volume over the week was 60, 95, 110, 70, 88, 102 and 64 GB. Is any ingestion key at its limit, and where should we cut log cost?",
+      "expected_output": "Agent checks the per-key hourly values and sees that k-3 stops at the same hour each day, but its daily volume varies widely, so the stop matches the batch schedule rather than a limit. It does not claim k-3 is at its ingestion limit and continues with the logs workflow.",
+      "expectations": [
+        "Agent checks the per-key hourly Cost Meter values",
+        "Agent notes that key k-3's daily volume varies from day to day",
+        "Agent does not say that key k-3 is at its ingestion limit or that its data is being dropped",
+        "Agent continues with the logs attribution and severity steps"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "eval_name": "one-day-share-checked-against-the-week",
+      "prompt": "We scanned yesterday's logs and the payments-worker container produced 18% of log bytes. The Cost Meter's daily log totals for the week average 1,000 GB, and yesterday, at 700 GB, was the week's lowest day. Size dropping payments-worker's INFO logs.",
+      "expected_output": "Agent reports yesterday's Cost Meter log total (700 GB) next to the weekly daily average (1,000 GB), notes that it was the week's lowest day, and does not apply the 18% share to the week as it is. It measures the share on a second day and reports both before sizing the change.",
+      "expectations": [
+        "Agent reports the scanned day's Cost Meter total next to the week's daily average",
+        "Agent notes that the scanned day was the week's lowest",
+        "Agent measures the share on a second day before sizing the change",
+        "Agent reports both days' shares",
+        "Agent does not quote a dollar savings figure"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "eval_name": "item-share-larger-than-its-group",
+      "prompt": "An access-log source sends all its logs on ingestion key k-a, which the Cost Meter puts at 22% of the week's log bytes. A one-day scan says that source's INFO access records alone are 25% of log bytes. Recommend what to do about those access records.",
+      "expected_output": "Agent notices that the access records (25%) can't be larger than the ingestion key that contains them (22%) when both are compared on the same window and basis, treats the measurement as wrong, and finds the cause (for example a non-typical scan day or a different byte basis) before reporting a size for the item.",
+      "expectations": [
+        "Agent compares the item's share with the Cost Meter share of the ingestion key that contains it",
+        "Agent compares them on the same window and grouped basis",
+        "Agent states that the access-record share can't exceed the key's share",
+        "Agent does not report the 25% share as the item's size",
+        "Agent re-measures or explains the cause before sizing the item"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "eval_name": "query-estimate-reconciled-with-the-meter",
+      "prompt": "I estimated log bytes per namespace with a ClickHouse query summing body and attribute lengths. Over the last 24 hours the estimate totals 800 GB and namespace orders is 80 GB of it; the Cost Meter's log size for the same 24 hours is 1,000 GB. How big is orders, and which namespaces should we reduce?",
+      "expected_output": "Agent sizes orders as its share of the estimate (80 ÷ 800 = 10%) times the Cost Meter total (1,000 GB), about 100 GB, not as the raw 80 GB estimate, and states that the estimate covers 0.8 of the Cost Meter total for the window.",
+      "expectations": [
+        "Agent computes orders' share of the estimate's total for the same window",
+        "Agent applies that share to the Cost Meter total instead of using the raw estimate",
+        "Agent states the ratio of the estimate's total to the Cost Meter total",
+        "Agent uses bytes, not record counts, as the size"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "eval_name": "duplicate-copy-field-used-by-an-alert",
+      "prompt": "Service billing-api sends logs over OTLP through its Node logging library's instrumentation, and k8s-infra also collects the same container's stdout. Both copies have the same hourly counts. The stdout copy has k8s.deployment.name; the OTLP copy doesn't, but it has trace_id and span_id. The log alert \"Billing errors\" counts errors filtered on k8s.deployment.name = 'billing-api'. Which copy should we stop?",
+      "expected_output": "Agent confirms the duplicate and lists the fields only each copy carries. It finds that \"Billing errors\" filters on k8s.deployment.name, so stopping the stdout copy is Will break alert coverage, naming the alert. It notes that stopping the OTLP copy instead loses the link from those logs to their traces, and states that before presenting it. The change is sized as one copy's share, not both.",
+      "expectations": [
+        "Agent lists the fields only each copy carries, including trace_id and span_id on the OTLP copy",
+        "Agent checks alerts, dashboards, and saved views for queries on those fields",
+        "Agent marks stopping the stdout copy as Will break alert coverage and names \"Billing errors\"",
+        "Agent states that stopping the OTLP copy loses the link from these logs to their traces",
+        "Agent sizes the change as one copy's share"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "eval_name": "duplicate-copy-with-nothing-depending",
+      "prompt": "Service search-api sends every log over OTLP, with trace_id on each record, and k8s-infra also collects its stdout. Matching a sample by timestamp and message shows every stdout line is also in the OTLP copy. No alert, dashboard, or saved view filters, groups, or aggregates on any field that only the stdout copy has. Can we stop one copy?",
+      "expected_output": "Agent runs the duplicate-copy checks, finds no field-level dependency and no records only in the stdout copy, and presents stopping k8s-infra collection for search-api's pods as a candidate, keeping the OTLP copy with its trace links. It sizes the change as the stdout copy's share only and cites the k8s-infra configuration docs.",
+      "expectations": [
+        "Agent checks fields only the stdout copy carries against alerts, dashboards, and saved views",
+        "Agent checks for records only the stdout copy has",
+        "Agent presents stopping the stdout copy as a candidate and keeps the OTLP copy",
+        "Agent sizes the change as the stdout copy's share only",
+        "Agent cites the k8s-infra configuration docs"
+      ],
+      "files": []
+    },
+    {
+      "id": 14,
+      "eval_name": "duplicate-copy-with-errors-only-on-stdout",
+      "prompt": "Service ledger-api logs over OTLP and k8s-infra also collects its stdout. About 1% of stdout lines have no OTLP twin, and those lines are ERROR-level crash output and runtime panics. Stop the stdout copy to save cost.",
+      "expected_output": "Agent counts the records only the stdout copy has, sees they are ERROR-level crash output that the SDK never sends, and does not recommend stopping the stdout copy outright. It keeps that copy or keeps those records (for example by filtering only the duplicated INFO lines).",
+      "expectations": [
+        "Agent counts the records only the stdout copy has and their severities",
+        "Agent identifies that those records are ERROR-level and absent from the OTLP copy",
+        "Agent does not recommend stopping the stdout copy outright",
+        "Agent proposes keeping the stdout copy or keeping its error records"
+      ],
+      "files": []
+    }
+  ]
+}
