@@ -1,0 +1,152 @@
+---
+name: browse
+preamble-tier: 1
+version: 1.0.0
+description: |
+  Headless browser for web QA, screenshots, and interaction. Navigate URLs,
+  interact with page elements, verify state, take annotated screenshots,
+  check responsive layouts, test forms and uploads, handle dialogs. Use when
+  asked to open a page, test a site, take a screenshot, check responsive
+  behavior, or verify a deployment.
+user-invocable: true
+allowed-tools:
+  - Bash
+  - Read
+  - Write
+  - Edit
+  - AskUserQuestion
+---
+
+{{PREAMBLE}}
+
+# browse: headless browser for web QA
+
+Persistent headless Chromium. First call auto-starts the daemon (~3s), then
+~100ms per command. State persists between calls (cookies, tabs, login sessions).
+Server auto-shuts down after 30 minutes of inactivity.
+
+{{BROWSE_SETUP}}
+
+For the rest of this skill, `$B` refers to `$RKSTACK_BROWSE`.
+
+## Core QA patterns
+
+### 1. Verify a page loads correctly
+
+```bash
+$B goto https://yourapp.com
+$B text                          # content loads?
+$B console                       # JS errors?
+$B network                       # failed requests?
+$B is visible ".main-content"    # key elements present?
+```
+
+### 2. Test a user flow
+
+> **Credential safety:** Use environment variables for test credentials.
+> Set them before running: `export TEST_EMAIL="..." TEST_PASSWORD="..."`
+
+```bash
+$B goto https://app.com/login
+$B snapshot -i                   # see all interactive elements
+$B fill @e3 "$TEST_EMAIL"
+$B fill @e4 "$TEST_PASSWORD"
+$B click @e5                     # submit
+$B snapshot -D                   # diff: what changed after submit?
+$B is visible ".dashboard"       # success state present?
+```
+
+### 3. Verify an action worked
+
+```bash
+$B snapshot                      # baseline
+$B click @e3                     # do something
+$B snapshot -D                   # unified diff shows exactly what changed
+```
+
+### 4. Visual evidence for bug reports
+
+```bash
+$B snapshot -i -a -o /tmp/annotated.png   # labeled screenshot
+$B screenshot /tmp/bug.png                # plain screenshot
+$B console                                # error log
+```
+
+After taking screenshots, always use the Read tool on the PNG file so the user
+can see it. Without this, screenshots are invisible.
+
+### 5. Assert element states
+
+```bash
+$B is visible ".modal"
+$B is enabled "#submit-btn"
+$B is disabled "#submit-btn"
+$B is checked "#agree-checkbox"
+$B is editable "#name-field"
+$B is focused "#search-input"
+$B eval "document.body.textContent.includes('Success')"
+```
+
+### 6. Test responsive layouts
+
+```bash
+$B responsive /tmp/layout        # mobile + tablet + desktop screenshots
+$B viewport 375x812              # or set specific viewport
+$B screenshot /tmp/mobile.png
+```
+
+Responsive breakpoints: mobile 375x812, tablet 768x1024, desktop 1280x720.
+
+### 7. Test file uploads
+
+```bash
+$B upload "#file-input" /path/to/file.pdf
+$B is visible ".upload-success"
+```
+
+### 8. Test dialogs
+
+```bash
+$B dialog-accept "yes"           # set up handler
+$B click "#delete-button"        # trigger dialog
+$B snapshot -D                   # verify deletion happened
+```
+
+### 9. Compare environments
+
+```bash
+$B diff https://staging.app.com https://prod.app.com
+```
+
+## The ref system
+
+The `snapshot` command reads the page's accessibility tree and assigns refs
+(`@e1`, `@e2`, ...) to each element. These refs are handles you use with
+`click`, `fill`, `hover`, and other interaction commands.
+
+Refs are **ephemeral**. They are invalidated when:
+- You navigate to a new page (`goto`, `back`, `forward`, `reload`)
+- The DOM changes significantly
+
+Always re-run `snapshot -i` after navigation or after actions that change the page.
+
+## Snapshot Flags
+
+{{SNAPSHOT_FLAGS}}
+
+## Cookie import
+
+Import cookies from your real browser to test authenticated pages:
+
+```bash
+$B cookie-import-browser chrome --domain example.com --domain api.example.com
+```
+
+Supported browsers: Chrome, Arc, Brave, Edge, Chromium.
+macOS and Linux only (Windows not supported in v1).
+
+After importing, navigate to the authenticated page — you should be logged in.
+
+## Full Command List
+
+{{COMMAND_REFERENCE}}

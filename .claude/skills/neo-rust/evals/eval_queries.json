@@ -1,0 +1,58 @@
+[
+  {
+    "query": "Please review this Rust code for any unnecessary clones or security issues.",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to implement a safe state machine in Rust using the Typestate Pattern, can you give me an example?",
+    "should_trigger": true
+  },
+  {
+    "query": "How do I resolve a compile error in Rust where a `MutexGuard` crossing an `await` causes an issue?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a highly efficient serialization module for my .rs project.",
+    "should_trigger": true
+  },
+  {
+    "query": "I am getting compile errors in my Cargo build, here is the log. Please help me debug it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Please help me write a user database Repository with exception handling in C#.",
+    "should_trigger": false
+  },
+  {
+    "query": "What is the Borrow Checker? What role does it play in memory management?",
+    "should_trigger": false
+  },
+  {
+    "query": "Please help me write a Python script to automate deploying compiled Rust binaries to AWS S3.",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I install rustc and cargo?",
+    "should_trigger": false
+  },
+  {
+    "query": "Please write a technical research report comparing the performance between Rust and Go.",
+    "should_trigger": false
+  },
+  {
+    "query": "Help me migrate my Cargo project to edition = \"2024\" and fix RPIT lifetime capture errors and unsafe env::set_var calls.",
+    "should_trigger": true
+  },
+  {
+    "query": "Show me how to use Rust 1.100 Allocator API with Vec::new_in and async closures in Rust 2024.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a TypeScript Express middleware to spawn a compiled Rust CLI subprocess.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize the release history of rustc from 1.0 to 1.100 in a blog post outline.",
+    "should_trigger": false
+  }
+]

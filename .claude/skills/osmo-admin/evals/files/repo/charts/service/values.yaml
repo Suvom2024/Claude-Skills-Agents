@@ -1,0 +1,12 @@
+services:
+  configs:
+    service: {}
+    workflow: {}
+    pools: {}
+    podTemplates: {}
+    resourceValidations: {}
+    backends: {}
+    backendTests: {}
+    groupTemplates: {}
+    roles: {}
+    secretRefs: []

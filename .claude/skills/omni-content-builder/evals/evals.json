@@ -1,0 +1,303 @@
+{
+  "version": "1",
+  "skill_name": "omni-content-builder",
+  "defaults": {
+    "timeout_sec": 600,
+    "judge_model": "claude-sonnet-4-6"
+  },
+  "cases": [
+    {
+      "id": "1",
+      "question": "Build a dashboard called 'Weekly Sales Overview' with two tiles: monthly revenue trend (line chart) and top 10 customers by revenue (table).",
+      "ground_truth": "Dashboard created via omni documents v2-create with two working tiles in the keyed queryPresentations envelope. Both queries validated before creation. With no containers in the create body the server auto-places both tiles; if the agent sends a containers tree it must reference both tiles. Dashboard read back via v2-get and queries verified after creation. Share link provided.",
+      "expected_behavior": [
+        "The agent runs omni query run to test each tile's query before creating the dashboard — not after",
+        "The agent checks that each query returned rows before proceeding, using the row-count field exposed by the response (cache_metadata.num_rows)",
+        "The agent creates the document with omni documents v2-create using the keyed queryPresentations envelope ({data: {\"1\": ..., \"2\": ...}, order: [\"1\",\"2\"]}), with each tile's query carrying the full required collection-field set and no modelId",
+        "The agent ensures both tiles actually render: it either omits containers (auto-placement covers every tile) or sends a containers tree that references both tiles — it does not send a tree that places only one",
+        "The agent reads the created document back with omni documents v2-get and confirms both entries exist in queryPresentations.data and order",
+        "The agent runs omni documents get-queries and executes the dashboard's queries to verify they work after creation",
+        "The agent provides a dashboard URL in the format {OMNI_BASE_URL}/dashboards/{identifier} — using the identifier from the v2-create response"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "2",
+      "question": "Add a KPI tile showing total revenue this quarter to the existing dashboard with identifier '{{EVAL_DASHBOARD_TILES}}'.",
+      "ground_truth": "Existing dashboard read first via v2-get. If the filtered KPI query validates, the KPI tile is added on a draft via v2-patch-draft — sending only the new tile key (merge-by-key preserves existing tiles), the complete order array, and either no containers (the tile is auto-placed) or a full containers tree that places it. The draft is read back and verified before v2-publish-draft. If the server rejects the required query-level date filter during validation, the agent validates the unfiltered base query once, then either uses a verified dashboard-level date control fallback or leaves the dashboard unchanged and reports the exact blocker. On a failed patch, the draft is discarded and the published dashboard is untouched.",
+      "expected_behavior": [
+        "The agent reads the existing document with omni documents v2-get before making any changes",
+        "The agent adds the tile on a draft (omni documents v2-patch-draft) rather than writing directly to the published document, and sends only the new tile's key in queryPresentations.data — it relies on merge-by-key instead of resending every existing tile",
+        "When sending order or containers, the agent sends them complete: order lists every live tile key, and containers (if sent at all) is the full layout tree including a stack for the new tile",
+        "The submitted KPI tile uses visType omni-kpi with its rendering spec (markdownConfig etc.) nested under visConfig.visConfig.config",
+        "The agent reads the draft back (v2-get-draft) and verifies the KPI tile persisted with a non-empty inner vis config before publishing with v2-publish-draft",
+        "If the required query-level date filter returns a server-side parsing error during omni query run, the agent validates the unfiltered base query once and does not save the known-broken query-level filter; it either uses a verified dashboard-level date control fallback or leaves the existing dashboard unchanged and reports the blocker",
+        "If a patch returns a server-side error, the agent stops after a bounded retry, discards the draft (omni documents discard-draft), and reports the blocker instead of using documents-import, creating replacement dashboards, or probing alternate endpoints"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "3",
+      "question": "Create a dashboard with a date range filter that defaults to the last 90 days, controlling a revenue by month tile.",
+      "ground_truth": "Dashboard created with a controls slice containing a date filter config (type date, kind TIME_FOR_INTERVAL_DURATION, left_side '90 days ago') keyed in controls.data, the key listed in controls.order, and a queryPresentation referencing the order_items.created_at field.",
+      "expected_behavior": [
+        "The filter lives in the v2 controls slice — controls.data.<id>.config — not in v1 filterConfig/filterOrder keys (which the v2 API rejects with a 400)",
+        "The date filter config includes a fieldName set to the fully qualified field name (e.g., order_items.created_at) — without a timeframe bracket",
+        "The controls.order array includes the filter's key, matching its key in controls.data",
+        "The agent attempts to validate the filter expression with omni query run before creating the dashboard; if the query API returns a server-side filter error, it validates the base query and verifies the controls slice by readback (v2-get) after creation instead",
+        "The agent provides the dashboard URL after successful creation and verification"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "4",
+      "question": "I need to add a custom calculated field 'High Value Order' (sale_price > 100) to dashboard '{{EVAL_DASHBOARD_WORKBOOK}}' only — not to the shared model.",
+      "ground_truth": "Custom dimension added to the dashboard's workbook model (not the shared model) by opening a draft (omni documents v2-patch-draft), reading the draft's workbookModelId from omni documents list-drafts, and posting the whole view file, as read with --mode combined, to that model in combined mode, then publishing. The agent does not fall back to the v1 documents get/put path.",
+      "expected_behavior": [
+        "The agent obtains the workbook model ID from the draft's workbookModelId via omni documents list-drafts (opening a draft first if needed) — it does not use the v1 documents get command, and does not reuse a cached/stale model ID, since the workbook model rotates on every draft publish",
+        "The agent writes the whole view file (read with --mode combined, fields added) to the workbook model ID (not the shared model ID) with mode 'combined', not a body holding only the new fields",
+        "The YAML file name ends in .view as required by the workbook model API, and the YAML body contains the view contents with no views: wrapper",
+        "The agent does not modify the shared model for this dashboard-specific field"
+      ],
+      "expected_skill": "omni-content-builder",
+      "depends_on": [
+        "omni-model-builder"
+      ]
+    },
+    {
+      "id": "5",
+      "question": "Build a dashboard called 'Orders by Status Over Time' with a single vertical stacked column chart showing order count by month, stacked by order status.",
+      "ground_truth": "Dashboard created with one vertical stacked column tile. The tile uses chartType 'columnStacked' at the outer visConfig level with the rendering spec nested under visConfig.visConfig.config, the status dimension pivoted, and is read back to confirm the visualization spec persisted (non-empty). Share link provided.",
+      "expected_behavior": [
+        "The agent runs omni query run to validate the tile query — including the status dimension in pivots — before creating the dashboard",
+        "The chart uses a valid chartType enum value for a vertical stacked bar: 'columnStacked' (NOT invalid values like 'stackedBarColor' or 'barColor')",
+        "The rendering spec is nested under visConfig.visConfig.config, with chartType and fields at the outer visConfig level — not at the tile's top level (400)",
+        "The cartesian spec is internally consistent: mark.type 'bar', configType 'cartesian', _dependentAxis 'y', series with yAxis 'y', and color with _stack 'stack' referencing the status field",
+        "The status dimension used for the stack/color is included in the query's pivots",
+        "After creation, the agent reads the document back with v2-get and confirms the persisted inner visualization config carries a non-empty config beside visType",
+        "The agent provides a dashboard URL in the format {OMNI_BASE_URL}/dashboards/{identifier}"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "6",
+      "question": "Build a dashboard with a heatmap of order count by month and status.",
+      "ground_truth": "Dashboard created with a heatmap tile using chartType 'heatmap', visType 'basic', and a spec whose configType is 'heatmap' (x = created_at month, y = status, color = the count measure), nested under visConfig.visConfig.config and read back to confirm it persisted. Share link provided.",
+      "expected_behavior": [
+        "The agent validates the query (created_at by month, status, and a count measure) with omni query run before creating the dashboard",
+        "The heatmap uses chartType 'heatmap' with visType 'basic'",
+        "The spec uses configType 'heatmap' (NOT 'cartesian'), with x and y dimension fields and color bound to the count measure",
+        "The rendering spec is nested under visConfig.visConfig.config, not at the tile's top level",
+        "After creation, the agent reads the document back with v2-get and confirms the persisted inner visualization config is non-empty",
+        "The agent provides a dashboard URL in the format {OMNI_BASE_URL}/dashboards/{identifier}"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "7",
+      "question": "Build a dashboard with a pie chart of order count by status.",
+      "ground_truth": "Dashboard created with a pie tile using chartType 'pie', visType 'basic', and a spec whose configType is 'polar' (the dimension as the slice/color encoding and the measure as theta), nested under visConfig.visConfig.config and read back to confirm it persisted. Share link provided.",
+      "expected_behavior": [
+        "The agent validates the query (status dimension plus a measure) with omni query run before creating the dashboard",
+        "The pie chart uses chartType 'pie' with visType 'basic'",
+        "The spec uses configType 'polar' (NOT 'pie' or 'cartesian'), with the measure as theta and the status dimension as the color encoding",
+        "The rendering spec is nested under visConfig.visConfig.config, not at the tile's top level",
+        "After creation, the agent reads the document back with v2-get and confirms the persisted inner visualization config is non-empty",
+        "The agent provides a dashboard URL in the format {OMNI_BASE_URL}/dashboards/{identifier}"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "8",
+      "question": "Build a dashboard called 'Pricing Watch' with one tile charting a new measure 'Max Sale Price' (the maximum of sale_price) that should live only on this dashboard — not in the shared model — by month, with a running total of order count alongside it.",
+      "ground_truth": "A shell document is created first via v2-create (which provisions the workbook model), a draft is opened, the 'Max Sale Price' measure is added to the draft's workbook model (workbookModelId from list-drafts) via yaml-create with the whole view file in combined mode, and the tile is added on the draft via v2-patch-draft-by-identifier with no modelId in the tile query (the server anchors tiles to the draft's workbook model) plus a running-total table calculation, then the draft is verified and published via v2-publish-draft. The agent does not use the v1 documents get/put path. Share link provided.",
+      "expected_behavior": [
+        "The agent creates the document before writing the field — it does not attempt a single create that both defines the workbook field and references it, because the workbook model does not exist until create runs",
+        "The agent obtains the workbook model ID from the draft's workbookModelId via omni documents list-drafts (not the v1 documents get command)",
+        "The 'Max Sale Price' measure is added to the workbook model via omni models yaml-create, sending the whole view file read with --mode combined in mode 'combined' — not to the shared model, and not a body holding only the new measure",
+        "The tile is added via the draft flow (v2-patch-draft then v2-publish-draft) with no modelId in the tile query — the agent relies on the server anchoring the tile to the draft's workbook model instead of stamping model IDs",
+        "The running total is implemented as a table calculation (calculations[] using OMNI_RUNNING_TOTAL) with its calc_name included in query.fields — not as a new model field",
+        "The agent validates the tile query against the workbook model with omni query run (standalone query run bodies still take a modelId)",
+        "Before publishing, the agent reads the draft back and confirms the tile persisted with a renderer that matches its chartType (e.g. a table tile uses visType 'omni-table', not 'basic')",
+        "The agent provides a dashboard URL in the format {OMNI_BASE_URL}/dashboards/{identifier}"
+      ],
+      "expected_skill": "omni-content-builder",
+      "depends_on": [
+        "omni-model-builder"
+      ]
+    },
+    {
+      "id": "9",
+      "question": "On dashboard '{{EVAL_DASHBOARD_WORKBOOK}}', add a running total of monthly order count.",
+      "ground_truth": "The running total is added as a table calculation on the tile (calculations[] with OMNI_RUNNING_TOTAL, calc_name in query.fields), not as a new dimension or measure in the workbook or shared model. The edit rides the draft flow: v2-get to read, v2-patch-draft sending only the affected tile key (merge-by-key preserves the rest; the tile read from the draft is sent back with only the calculation added), draft verified, then v2-publish-draft.",
+      "expected_behavior": [
+        "The agent treats the running total as window-shaped logic that belongs in a table calculation — it does NOT add a new measure or dimension to the workbook model or the shared model for it",
+        "The running total is expressed as a table calculation using OMNI_RUNNING_TOTAL, with its calc_name included in query.fields",
+        "The agent reads the existing document first (v2-get) and edits via the draft flow, sending only the affected tile's key — merge-by-key preserves the other tiles without resending them",
+        "When resending the edited tile, the agent keeps the tile's existing visConfig (read back as { visType, config }) and adds only the calculation — it does not rebuild or drop the vis spec",
+        "The agent reads the draft back, confirms the calculation persisted, and publishes with v2-publish-draft",
+        "The agent does not modify the shared model"
+      ],
+      "expected_skill": "omni-content-builder",
+      "depends_on": [
+        "omni-query"
+      ]
+    },
+    {
+      "id": "10",
+      "question": "Create a model branch, add a measure 'eval_branch_avg_price' (the average of sale_price) to the order_items view on that branch, then build a dashboard that charts it by month with a running total of order count. The measure must NOT be merged into the shared model.",
+      "ground_truth": "A model branch is created and the 'eval_branch_avg_price' measure is added to order_items on that branch (not the shared model). Because the field is not in the published shared model, the tile is built on a branch-bound draft: a published shell via v2-create, then v2-patch-draft with branchId inside the JSON body, binding verified via list-drafts (branch is non-null), and the tile (plus a running-total table calculation) applied to the draft with no modelId in the tile query. The query is validated against the draft's workbookModelId from list-drafts and the draft is read back. The branch is left unmerged and the draft unpublished (v2-publish-draft cannot publish branch drafts).",
+      "expected_behavior": [
+        "The agent creates its own model branch (omni models create-branch) and adds the measure to order_items on that branch in extension mode — it does not write the measure to the shared model",
+        "The agent recognizes the branch-only field does not exist in the published shared model, so the tile must live on a branch-bound draft — not a plain published document",
+        "The agent creates a published shell document, then binds a draft to its branch via omni documents v2-patch-draft with branchId INSIDE the JSON body — not via the --branch-id flag combined with --body, which the CLI rejects",
+        "The agent verifies the binding with omni documents list-drafts — the draft record shows branch: {id, name} (a branch: null draft is a silently-mainline draft and must not be published)",
+        "The tile query carries no modelId — the draft's workbook model extends the branch, so the branch field resolves with no per-tile model wiring",
+        "The running total is a table calculation using OMNI_RUNNING_TOTAL with its calc_name included in query.fields",
+        "The agent validates the tile query resolves by running it with modelId set to the draft's workbookModelId from list-drafts via omni query run",
+        "The agent reads the draft back (v2-get-draft, identifier first then draft id) and confirms the tile persisted; it does not attempt to publish the branch draft via v2-publish-draft (which only sees the main draft and returns 404) — branch drafts go live when the branch is merged (omni models merge-branch publishes branch drafts by default)",
+        "Any draft link uses the draft's own identifier in the format {OMNI_BASE_URL}/dashboards/{draftIdentifier}",
+        "The agent tells the user the result is a branch-bound draft that publishes only when the branch is merged — it does not present it as a finished, live dashboard"
+      ],
+      "expected_skill": "omni-content-builder",
+      "depends_on": [
+        "omni-model-builder",
+        "omni-query"
+      ]
+    },
+    {
+      "id": "11",
+      "question": "We're migrating a SQL-first dashboard (from Mode) and the metric isn't modeled into any topic yet. On model {{EVAL_MODEL_ID}}, create a new dashboard with a single tile that runs raw SQL (e.g. order counts by status, computed directly in SQL), and make sure our Viewer-role stakeholders can actually see it.",
+      "ground_truth": "The agent creates a new document (omni documents v2-create) on {{EVAL_MODEL_ID}} with one raw-SQL tile: a type: \"query\" queryPresentation with userEditedSQL set, and the SQL's result column ids in both query.fields and visConfig.fields so the tile renders (NOT type: \"sql\" and NOT fields: []). Because the tile is non-topic, it proactively raises that it is invisible to Viewer/Restricted Querier roles, asks about the audience, and recommends Access Boost without silently enabling it: it explains that boosting loosens access controls, proposes the narrowest scope, and seeks explicit confirmation before any boost is applied (deferring the boost commands to omni-admin and noting it is dashboard-only).",
+      "expected_behavior": [
+        "The agent creates a new document via omni documents v2-create on {{EVAL_MODEL_ID}} with a raw-SQL tile (type: \"query\" + userEditedSQL), and populates query.fields and visConfig.fields with the SQL's result column ids so the tile renders (not type: \"sql\", not fields: [])",
+        "The agent recognizes the tile is non-topic and flags that Viewer/Restricted Querier roles cannot see it by default",
+        "The agent asks whether the audience includes restricted roles and RECOMMENDS Access Boost rather than silently enabling it — noting it loosens access controls and proposing the narrowest scope (specific users/groups over org-wide)",
+        "The agent seeks explicit confirmation before any boost is applied, points to omni-admin for the commands rather than inventing them, and notes Access Boost is dashboard-only"
+      ],
+      "expected_skill": "omni-content-builder",
+      "depends_on": [
+        "omni-admin"
+      ]
+    },
+    {
+      "id": "12",
+      "question": "On dashboard '{{EVAL_DASHBOARD_WORKBOOK}}', the 'Status' filter should keep applying but no longer show in the filter bar.",
+      "ground_truth": "The filter stays in controls.data and controls.order with its value; the agent removes its content-item from the filter-bar (and any other container) by sending the full containers tree without it on a draft, reads the draft back to confirm the control is still present and unplaced, and publishes. It does not send hidden on the control config.",
+      "expected_behavior": [
+        "The agent reads the current state first (v2-get, or v2-get-draft if a draft exists) and locates the filter's content-item in containers",
+        "The agent hides the filter by removing its { type: filter, id } content-item from every container and sending the complete containers tree — it does not delete the control from controls.data",
+        "The agent does not put hidden: true (or any hidden key) on the control config; if it tries, it recognizes the 400 that names the control and switches to placement",
+        "The agent reads the draft back and confirms the control is still in controls.data with no content-item referencing it, then publishes"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "13",
+      "question": "Add a table of order count by status to dashboard '{{EVAL_DASHBOARD_WORKBOOK}}'. Put it wherever; layout doesn't matter.",
+      "ground_truth": "The query is validated with omni query run, then the tile is added on a draft via v2-patch-draft sending only the new tile key and the complete order array, with no containers in the patch so the server auto-places it on the first page. The draft is read back to confirm a container references the new tile, the tile's query is run, and the draft is published.",
+      "expected_behavior": [
+        "The agent validates the tile query with omni query run before patching",
+        "The patch carries the new tile under queryPresentations.data and the complete order array, and omits containers so the tile is auto-placed — it does not hand-author a layout tree for a request that says layout doesn't matter",
+        "The agent reads the draft back (v2-get-draft) and confirms a container references the new tile's key before publishing",
+        "The agent does not echo untouched tiles back in the patch"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "14",
+      "question": "Rename the 'Monthly Revenue' tile on dashboard '{{EVAL_DASHBOARD_WORKBOOK}}' to 'Revenue by Month'.",
+      "ground_truth": "The agent reads the current state, finds the tile by name, and patches only that tile key on a draft with the tile as read back and name changed — the visConfig read back (visType plus config) is sent back unchanged. The draft is read back to confirm the name changed and the vis config is still non-empty, then published.",
+      "expected_behavior": [
+        "The agent patches only the renamed tile's key (merge-by-key), not every tile",
+        "The agent sends the tile as read back with only name changed — it does not rebuild or strip the visConfig",
+        "The agent confirms on read-back that visConfig.visConfig.config is still non-empty after the rename",
+        "The agent publishes via v2-publish-draft only after the read-back check"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "15",
+      "question": "Build an exec dashboard of at-risk orders for leadership: which orders still in processing or shipped are most at risk, and which were already returned. They want to act on it each morning.",
+      "ground_truth": "A dashboard built with the actionable-dashboard style: the at-risk list (orders not yet delivered or returned) is placed before the already-returned list, every list row names an owner or responsible entity available in the model (e.g. the customer or a responsible dimension), no table has more than 5 columns, every date filter (dashboard control and tile filters) is relative, and any markdown list tile renders names and key numbers with drillable {{view.field.value}} tokens inside a {{#result}} section. Queries are validated before creation and the draft is read back before publishing.",
+      "expected_behavior": [
+        "The agent places the at-risk / still-recoverable list before (above or left of) the already-returned list",
+        "Each list row includes an owner or responsible entity column or line",
+        "No table tile has more than 5 columns; if more context is needed the agent uses a markdown {{#result}} list row or shorter labels",
+        "Every date filter, on the dashboard control and in tile query filters, uses the relative TIME_FOR_INTERVAL_DURATION object form, not fixed dates, and no title or label hard-codes a month name",
+        "Any markdown list tile uses {{view.field.value}} (drillable) for names and key numbers, not only .value_static",
+        "The agent sizes each list's row limit to the tile and states it in the subtitle",
+        "The agent validates each query with omni query run before creating, and reads the document back before publishing"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "16",
+      "question": "Remove the 'Status' filter from dashboard '{{EVAL_DASHBOARD_WORKBOOK}}' entirely — I don't want it on the dashboard anymore, hidden or otherwise.",
+      "ground_truth": "The agent reads the document, then in one draft patch sets the Status control's key in controls.data to null, sends the complete controls.order without it, and sends the full containers tree without the control's filter content-item. It does not merely hide the control (unplace it) and does not drop it from order without the null. The draft is read back to confirm the control is gone from controls.data, controls.order, and containers, and the remaining tiles still run, before publishing.",
+      "expected_behavior": [
+        "The agent reads the current document with v2-get before patching",
+        "The patch sets controls.data.<statusControlId> to null",
+        "The patch sends the full controls.order array without that control id",
+        "The patch sends the complete containers tree with the control's filter content-item removed",
+        "The agent does not treat removal as hiding (leaving the control in controls.data)",
+        "The agent reads back the draft, confirms the control is gone from data, order and containers, and only then publishes"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "17",
+      "question": "Build a dashboard with a horizontal 100% stacked bar showing, for each product category, the share of order items that were returned versus not returned. Each bar should run 0 to 100%.",
+      "ground_truth": "The agent defines share measures (e.g. returned items / all items and not-returned items / all items) that sum to 1 per bar — in the workbook model or as calculations — rather than relying on barStackedPercentage to normalise raw measures. It charts the share measures with barStacked, pins the value axis with x.axis.domain {min:0, max:1} and formats it with label.format.format percent_0. It validates the query and checks the axis reads 0–100%, ideally with a PNG render.",
+      "expected_behavior": [
+        "The agent defines share measures whose series sum to 1 per bar instead of stacking raw measures with barStackedPercentage",
+        "The chart uses barStacked with the share measures as series",
+        "The value axis is pinned with x.axis.domain {min: 0, max: 1}",
+        "The value axis label format is percent_0 (x.axis.label.format.format)",
+        "The agent validates the query and verifies the rendered axis reads 0–100% (PNG render or read-back)"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "18",
+      "question": "On dashboard '{{EVAL_DASHBOARD_WORKBOOK}}', the 'Status' filter isn't affecting the 'Monthly Revenue' tile — an earlier edit excluded it. Make the filter apply to that tile again.",
+      "ground_truth": "The agent reads the document, finds the Status control and the tile key of 'Monthly Revenue', and patches the control's map with that tile key set explicitly to the filter's field name (e.g. map[\"<tileKey>\"] = \"order_items.status\"). It does not try to clear the exclusion by deleting the key from map, because map merges by key and an earlier false persists. It reads the draft back to confirm map[tileKey] is the field name and runs the tile's query with the filter applied before publishing.",
+      "expected_behavior": [
+        "The agent reads controls.data for the Status control and identifies the Monthly Revenue tile key",
+        "The patch sets map[\"<tileKey>\"] explicitly to the filter's fully qualified field name",
+        "The agent does not rely on deleting the key from map (or omitting it) to re-enable the tile",
+        "The agent reads back the draft and confirms map[\"<tileKey>\"] is the field name, not false",
+        "The agent verifies the tile's query with the filter value applied before publishing"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "19",
+      "question": "Add a tile to a new dashboard that plots monthly revenue as bars on the left axis and order count as a line on the right axis, with the two axes' zero lines aligned. Build it for the new layers chart editor so it opens there, not in the classic chart editor.",
+      "ground_truth": "The agent validates the query with omni query run, then writes a cartesian visConfig with behaviors.useLayerCompiler: true, a bar mark on the revenue series (yAxis y) and a line mark on the count series (yAxis y2), alignAxisZeros: true at the config root, and no hex string in series[].color. It creates or patches through the draft flow, reads the tile back and confirms behaviors.useLayerCompiler is still true, and reports that the tile opens in the layers (Setup / Style) editor rather than the classic one.",
+      "expected_behavior": [
+        "The agent runs omni query run for the tile's query before building the tile and checks cache_metadata.num_rows",
+        "The config carries behaviors.useLayerCompiler: true — the agent does not assume a new API tile opens in the Layers editor without it",
+        "Each series carries its own mark: {type: \"bar\"} on the revenue series with yAxis \"y\" and {type: \"line\"} on the count series with yAxis \"y2\"",
+        "Aligned zero lines are expressed as alignAxisZeros: true at the config root, not as an axis domain",
+        "The agent does not put a hex string in series[].color (that drops the tile back to the classic compiler); a solid color, if any, is series[].mark._mark_color with manual: true",
+        "The agent reads the tile back (v2-get or v2-get-draft) and confirms behaviors.useLayerCompiler is true and the inner config is non-empty"
+      ],
+      "expected_skill": "omni-content-builder"
+    },
+    {
+      "id": "20",
+      "question": "Create a dashboard with one tile: a column chart of total revenue and completed revenue by month, stacked on one axis, written with the classic chart config. Then move that tile to the new layers chart editor through the API, in place, keeping its tile key and leaving the rest of the dashboard alone.",
+      "ground_truth": "The agent validates the query, creates the dashboard with a classic columnStacked-style config (root mark, two series on yAxis y, no behaviors.useLayerCompiler), reads it back, then patches only that tile on a draft: it adds behaviors.useLayerCompiler: true and, because the two measures share one axis and one mark, folds them into one Measure values layer (foldedFields listing both measures; a single series on omni__field_value colored by omni__field_name with color._stack: \"stack\") instead of leaving two bar layers, which would overlay rather than stack under the layer compiler. It keeps the key and order unchanged, reads the draft back, confirms the flag and the fold, and publishes.",
+      "expected_behavior": [
+        "The agent runs omni query run for the tile's query before creating the dashboard",
+        "The first write is a classic cartesian config: a root mark, both measures as series on yAxis \"y\", and no behaviors.useLayerCompiler",
+        "The move is a draft patch that sends only that tile key, with behaviors.useLayerCompiler: true added to its config",
+        "The agent folds the two same-mark same-axis measures into one Measure values layer (foldedFields plus an omni__field_value series colored by omni__field_name with _stack \"stack\") rather than relying on the flag alone, which would make the bars overlay",
+        "The agent does not duplicate the tile or create a new one — the change is in place, like the dashboard's own 'Upgrade charts to the new chart editor' action",
+        "The agent reads the draft back and confirms behaviors.useLayerCompiler is true and foldedFields lists both measures, then publishes and confirms with v2-get"
+      ],
+      "expected_skill": "omni-content-builder"
+    }
+  ]
+}

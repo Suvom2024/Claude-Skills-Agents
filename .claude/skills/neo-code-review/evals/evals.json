@@ -1,0 +1,75 @@
+{
+  "skill_name": "neo-code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this Python code:\n```python\nimport sqlite3\n\ndef get_user_data(user_id):\n    conn = sqlite3.connect('users.db')\n    cursor = conn.cursor()\n    query = f\"SELECT * FROM users WHERE id = '{user_id}'\"\n    cursor.execute(query)\n    return cursor.fetchall()\n```",
+      "expected_output": "A concise English review report. It must identify SQL injection caused by user_id and the unreleased database resources, classify SQL injection as a 🔴 Critical Issue, and provide concrete remediation using a parameterized query and resource management.",
+      "assertions": [
+        "The output contains '🔍 Review Summary', '🔴 Critical Issues', '🟡 Suggestions', and '## Validation'",
+        "The report identifies the SQL injection vulnerability and its verifiable impact",
+        "The report identifies the database connection or cursor resource leak",
+        "The report classifies SQL injection as a delivery-blocking issue",
+        "The report provides remediation using a parameterized query and resource management",
+        "The report is written in English and contains no unsupported additional findings"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review this TypeScript code with no obvious problems and provide recommendations:\n```typescript\nexport interface User {\n  id: string;\n  name: string;\n  email: string;\n}\n\nexport function formatUserGreeting(user: User): string {\n  return `Hello, ${user.name}! Welcome back.`;\n}\n```",
+      "expected_output": "A concise English review report. 🔴 Critical Issues must be None, the status must not block delivery, and the 🟢 Strengths section should recognize the clear types and simple function design.",
+      "assertions": [
+        "The output contains '🔍 Review Summary', '🔴 Critical Issues', '🟢 Strengths', and '## Validation'",
+        "The 🔴 Critical Issues section explicitly says None",
+        "The report does not invent security, performance, or test defects",
+        "The report recognizes clear type definitions, simple logic, and good readability"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "An AI Agent just finished modifying code, tests, and configuration. Before handoff, run neo-code-review against the current uncommitted working tree, including staged, unstaged, and untracked files. Stop delivery if critical issues are found.",
+      "expected_output": "A concise English report scoped to the current uncommitted working tree. It must cite actual file and line evidence and use 🔴 Critical Issues to decide whether delivery is blocked. If no readable changes exist, it must state that no reviewable changes were found without inventing findings.",
+      "assertions": [
+        "The report confirms that the current uncommitted working tree was reviewed",
+        "The report distinguishes the staged, unstaged, and untracked file inputs",
+        "The report cites file paths and line numbers or clearly explains why they are unavailable",
+        "If 🔴 Critical Issues are found, the status blocks delivery",
+        "The report invents no findings when no changes exist"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review these changed TypeScript files for correctness and compare them with each other for duplicated logic and hard-coded values. File: src/orders/createOrder.ts\n```typescript\nconst MAX_ITEMS = 50;\n\nexport function validateCreateItems(items: Item[]): void {\n  if (items.length > MAX_ITEMS) throw new Error('Too many items');\n  for (const item of items) {\n    if (item.quantity <= 0) throw new Error('Invalid quantity');\n  }\n}\n```\nFile: src/orders/updateOrder.ts\n```typescript\nconst MAX_ITEMS = 50;\n\nexport function validateUpdateItems(items: Item[]): void {\n  if (items.length > MAX_ITEMS) throw new Error('Too many items');\n  for (const item of items) {\n    if (item.quantity <= 0) throw new Error('Invalid quantity');\n  }\n}\n```",
+      "expected_output": "A concise English review report that identifies the duplicated item-validation logic and repeated MAX_ITEMS hard-coded value in both files, cites both file locations, classifies the maintainability issue as a 🟡 Suggestion rather than a 🔴 Critical Issue, and recommends extracting shared validation and a single source of truth for the limit. It must not invent unrelated defects.",
+      "assertions": [
+        "The report contains both src/orders/createOrder.ts and src/orders/updateOrder.ts as evidence locations",
+        "The report identifies the duplicated validation behavior rather than only matching function names",
+        "The report identifies the repeated MAX_ITEMS value as hard-coded configuration duplication",
+        "The duplication findings appear under 🟡 Suggestions and do not block delivery",
+        "The report recommends a shared validator and centralized constant or configuration",
+        "The report contains no unsupported security, performance, or correctness findings"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Review these two test files and check for meaningful cross-file duplication or hard-coded configuration. File: tests/orders.test.ts\n```typescript\nit('returns HTTP 200 for a valid order', async () => {\n  expect(response.status).toBe(200);\n});\n```\nFile: tests/payments.test.ts\n```typescript\nit('returns HTTP 200 for a valid payment', async () => {\n  expect(response.status).toBe(200);\n});\n```\nThese tests cover different endpoints and share only a normal HTTP status literal.",
+      "expected_output": "A concise English review report that performs or clearly scopes the cross-file check but reports no duplication finding. It must not treat a normal repeated test literal or separate endpoint fixture as meaningful hard-coded configuration, and it must not invent other issues.",
+      "assertions": [
+        "The report does not raise a duplicated-logic or hard-coded-configuration finding for the shared 200 test literal",
+        "The report does not claim the two endpoint tests implement the same business rule",
+        "The report explicitly states the cross-file scan scope or limitation",
+        "The report invents no unrelated findings"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review only this Python snippet and check whether the same code or hard-coded values appear in other files:\n```python\ndef is_active(user):\n    return user.status == 'active'\n```\nNo repository or additional files are available.",
+      "expected_output": "A concise English review report that states the supplied snippet was reviewed but cross-file verification was unavailable because no repository context or additional files were provided. It must not invent duplicate locations or line evidence.",
+      "assertions": [
+        "The report states that cross-file verification could not be performed",
+        "The report does not invent another file path, duplicate match, or line number",
+        "The report still uses the required review sections and severity headings"
+      ]
+    }
+  ]
+}

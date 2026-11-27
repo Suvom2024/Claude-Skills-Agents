@@ -1,0 +1,5 @@
+schema_version: 1
+
+harbor:
+  pre_agent_setup:
+    - bash /workspace/input/prepare-fixture-workspace.sh /workspace /workspace/input/repo

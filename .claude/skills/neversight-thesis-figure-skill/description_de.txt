@@ -1,0 +1,9 @@
+Eine spezielle Fähigkeit zur Erstellung hochwertiger Illustrationen für wissenschaftliche Arbeiten, die zwei Ausgabeformate unterstützt:  
+1. **LaTeX/TikZ-Code** – geeignet für strukturierte Diagramme wie Systemarchitekturdiagramme, Datenflussdiagramme, geometrische Schemata usw. und kann direkt in ein Papier eingebettet werden.  
+2. **draw.io XML** – geeignet für äußerst dekorative Diagramme wie Technologie-Roadmaps, Abbildungen von Forschungspräsentationen, Illustrationen akademischer Präsentationen usw., mit Unterstützung für Farbverläufe, Schatten, Freiform-Layout und kann inapp.diagrams.net geöffnet und bearbeitet werden.  
+
+Beide Ausgabeformate folgen einem einheitlichen Arbeitsablauf: Eingabe analysieren (Text/Bild/Papier) → Zeichenanweisung → Codegenerierung → Überprüfung zur Kompilierungszeit → perfekte Lieferung.  
+
+Das Tool erkennt automatisch die Domäne des Papiers und entwirft die Illustration als Experte auf diesem Gebiet.  
+
+Verwenden Sie diese Option, wenn der Benutzer Folgendes wünscht: Papierfiguren zeichnen, Architekturdiagramme zeichnen, Flussdiagramme zeichnen, Schaltpläne zeichnen, LaTeX-Zeichnung, TikZ-Zeichnung, Papierillustration, Zeichenbefehle generieren, Bilder replizieren, Code zeichnen, akademische Papierfigur, Systemarchitektur zeichnen, Protokollfluss zeichnen, Papierillustration, TikZ-Diagramm, LaTeX-Figur, basierend auf einem Papier zeichnen, eine Figur zeichnen, mir beim Zeichnen einer Figur helfen, TikZ generieren, TikZ auf Papier zeichnen, basierend auf einer Kopie zeichnen, einem Bild folgen, dies replizieren Abbildung, Technologie-Roadmap, Diagramm der Forschungsarchitektur, Abbildung der akademischen Präsentation, draw.io, draw.io, Roadmap, Diagramm des Forschungsrahmens, Diagramm der technischen Lösung.

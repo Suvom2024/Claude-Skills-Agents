@@ -1,0 +1,7 @@
+interface:
+  display_name: "MathType Word Assistant"
+  short_description: "Create and edit Word documents with native MathType equations, numbering, and references."
+  default_prompt: "Use $mathtype-word-assistant to create or edit a Word document with native MathType equations."
+
+policy:
+  allow_implicit_invocation: true

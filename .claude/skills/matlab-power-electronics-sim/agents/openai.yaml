@@ -1,0 +1,4 @@
+interface:
+  display_name: "电子电力仿真skill"
+  short_description: "MATLAB/Simulink 电力电子仿真专用 skill"
+  default_prompt: "使用电子电力仿真skill帮我搭建、修改、仿真或诊断电力电子 Simulink 模型。"
