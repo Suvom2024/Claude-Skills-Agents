@@ -1,0 +1,170 @@
+﻿[CmdletBinding()]
+param([int]$Port = 9335)
+
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+Add-Type -AssemblyName Microsoft.VisualBasic
+. (Join-Path $PSScriptRoot 'common-windows.ps1')
+. (Join-Path $PSScriptRoot 'theme-windows.ps1')
+
+Assert-DreamSkinPort -Port $Port
+$SkillRoot = Split-Path -Parent $PSScriptRoot
+$StateRoot = Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'
+$paths = Initialize-DreamSkinThemeStore -SkillRoot $SkillRoot -StateRoot $StateRoot
+$powershell = (Get-Command powershell.exe -ErrorAction Stop).Source
+$startScript = Join-Path $PSScriptRoot 'start-dream-skin.ps1'
+$restoreScript = Join-Path $PSScriptRoot 'restore-dream-skin.ps1'
+
+$sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$mutex = [System.Threading.Mutex]::new($false, "Local\CodexDreamSkin.$sid.Tray")
+$acquired = $false
+try {
+  try { $acquired = $mutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $acquired = $true }
+  if (-not $acquired) { exit 0 }
+
+  $notify = [System.Windows.Forms.NotifyIcon]::new()
+  $notify.Icon = [System.Drawing.SystemIcons]::Application
+  $notify.Text = 'Codex Dream Skin - 点击打开主题控制'
+  $notify.Visible = $true
+  $menu = [System.Windows.Forms.ContextMenuStrip]::new()
+  $notify.ContextMenuStrip = $menu
+
+  function Show-DreamSkinTrayError {
+    param([string]$Message)
+    [void][System.Windows.Forms.MessageBox]::Show(
+      $Message,
+      'Codex Dream Skin',
+      [System.Windows.Forms.MessageBoxButtons]::OK,
+      [System.Windows.Forms.MessageBoxIcon]::Error
+    )
+  }
+
+  function Start-DreamSkinPowerShell {
+    param([Parameter(Mandatory = $true)][string]$Script, [string[]]$Arguments = @())
+    $scriptToken = ConvertTo-DreamSkinProcessArgument -Value $Script
+    $argumentLine = '-NoProfile -ExecutionPolicy RemoteSigned -File ' + $scriptToken
+    if ($Arguments.Count -gt 0) { $argumentLine += ' ' + ($Arguments -join ' ') }
+    Start-Process -FilePath $powershell -ArgumentList $argumentLine | Out-Null
+  }
+
+  function Add-DreamSkinTrayItem {
+    param(
+      [Parameter(Mandatory = $true)]
+      [AllowEmptyCollection()]
+      [System.Windows.Forms.ToolStripItemCollection]$Items,
+      [Parameter(Mandatory = $true)][string]$Text,
+      [AllowNull()][scriptblock]$Action,
+      [bool]$Enabled = $true
+    )
+    $item = [System.Windows.Forms.ToolStripMenuItem]::new($Text)
+    $item.Enabled = $Enabled
+    if ($null -ne $Action) {
+      $item.add_Click({
+        try { & $Action } catch { Show-DreamSkinTrayError -Message $_.Exception.Message }
+      }.GetNewClosure())
+    }
+    [void]$Items.Add($item)
+    return $item
+  }
+
+  function Rebuild-DreamSkinTrayMenu {
+    $menu.Items.Clear()
+    $paused = Test-DreamSkinPaused -StateRoot $StateRoot
+    $state = $null
+    try { $state = Read-DreamSkinState -Path $paths.State } catch {}
+    $status = if ($paused) { '状态：已暂停' } elseif ($state) { '状态：运行中' } else { '状态：未运行' }
+    $status += ' · CODEX Document'
+    $null = Add-DreamSkinTrayItem -Items $menu.Items -Text $status -Action $null -Enabled $false
+    [void]$menu.Items.Add([System.Windows.Forms.ToolStripSeparator]::new())
+
+    $null = Add-DreamSkinTrayItem -Items $menu.Items -Text '应用或重新应用' -Action {
+      Set-DreamSkinPaused -Paused $false -StateRoot $StateRoot | Out-Null
+      $session = Get-DreamSkinLiveSessionContext -StateRoot $StateRoot
+      $begin = $null
+      if ($null -ne $session) {
+        $begin = Show-DreamSkinOperationUi -Session $session -Phase begin -Kind apply -TimeoutMs 3000
+      }
+      Start-DreamSkinPowerShell -Script $startScript -Arguments @('-Port', "$Port", '-PromptRestart')
+      # start-dream-skin is async; close the in-window loading so it does not stick for 180s.
+      if ($null -ne $session -and $null -ne $begin -and $begin.Ok) {
+        $null = Show-DreamSkinOperationUi -Session $session -Phase finish -Token $begin.Token `
+          -UiState success -Message '已开始应用皮肤' -TimeoutMs 1500
+      }
+      $notify.ShowBalloonTip(1800, 'Codex Dream Skin', '正在应用皮肤…', [System.Windows.Forms.ToolTipIcon]::Info)
+    }
+    # Match macOS menubar: pause = mark + live remove; resume = clear pause + re-apply.
+    if ($paused) {
+      $null = Add-DreamSkinTrayItem -Items $menu.Items -Text '继续显示皮肤' -Action {
+        # Match macOS: clear pause + apply path; show in-window loading when CDP is up.
+        Set-DreamSkinPaused -Paused $false -StateRoot $StateRoot | Out-Null
+        $session = Get-DreamSkinLiveSessionContext -StateRoot $StateRoot
+        $begin = $null
+        if ($null -ne $session) {
+          $begin = Show-DreamSkinOperationUi -Session $session -Phase begin -Kind apply -TimeoutMs 3000
+        }
+        Start-DreamSkinPowerShell -Script $startScript -Arguments @('-Port', "$Port", '-PromptRestart')
+        if ($null -ne $session -and $null -ne $begin -and $begin.Ok) {
+          $null = Show-DreamSkinOperationUi -Session $session -Phase finish -Token $begin.Token `
+            -UiState success -Message '已开始重新应用皮肤' -TimeoutMs 1500
+        }
+        $notify.ShowBalloonTip(
+          1800,
+          'Codex Dream Skin',
+          '正在重新应用皮肤…',
+          [System.Windows.Forms.ToolTipIcon]::Info
+        )
+      }
+    } else {
+      $null = Add-DreamSkinTrayItem -Items $menu.Items -Text '暂停皮肤' -Action {
+        # Match macOS pause: marker + live remove with in-window loading / result.
+        Set-DreamSkinPaused -Paused $true -StateRoot $StateRoot | Out-Null
+        $removal = Invoke-DreamSkinLiveRemove -StateRoot $StateRoot
+        $icon = if ($removal.Removed) {
+          [System.Windows.Forms.ToolTipIcon]::Info
+        } else {
+          [System.Windows.Forms.ToolTipIcon]::Warning
+        }
+        $notify.ShowBalloonTip(2800, 'Codex Dream Skin', $removal.Message, $icon)
+        if (-not $removal.Removed -and $removal.Attempted) {
+          Show-DreamSkinTrayError -Message $removal.Message
+        }
+      }
+    }
+    [void]$menu.Items.Add([System.Windows.Forms.ToolStripSeparator]::new())
+    $null = Add-DreamSkinTrayItem -Items $menu.Items -Text '完全恢复 Codex' -Action {
+      Start-DreamSkinPowerShell -Script $restoreScript -Arguments @(
+        '-Port', "$Port", '-RestoreBaseTheme', '-PromptRestart'
+      )
+      $notify.Visible = $false
+      [System.Windows.Forms.Application]::Exit()
+    }
+    $null = Add-DreamSkinTrayItem -Items $menu.Items -Text '退出托盘' -Action {
+      $notify.Visible = $false
+      [System.Windows.Forms.Application]::Exit()
+    }
+  }
+
+  $menu.add_Opening({ Rebuild-DreamSkinTrayMenu })
+  $showTrayMenu = {
+    try {
+      Rebuild-DreamSkinTrayMenu
+      $menu.Show([System.Windows.Forms.Cursor]::Position)
+    } catch {
+      Show-DreamSkinTrayError -Message $_.Exception.Message
+    }
+  }.GetNewClosure()
+  $notify.add_Click($showTrayMenu)
+  $notify.add_DoubleClick($showTrayMenu)
+  $notify.ShowBalloonTip(
+    2600,
+    'Codex Dream Skin',
+    '点击右下角托盘图标即可打开主题控制。',
+    [System.Windows.Forms.ToolTipIcon]::Info
+  )
+  [System.Windows.Forms.Application]::Run()
+} finally {
+  if ($null -ne $notify) { $notify.Dispose() }
+  if ($acquired) { try { $mutex.ReleaseMutex() } catch {} }
+  $mutex.Dispose()
+}

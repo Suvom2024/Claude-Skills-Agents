@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <style>
+    /* Inter font — Carta's primary typeface. Loaded explicitly so the artifact
+       renders consistently on systems without "Inter var" installed locally. */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: light dark;
+
+      /* === Text === */
+      --ink-color-global-text-default:     light-dark(#1A1A1A, #EDEDED);
+      --ink-color-global-text-subtle:      light-dark(#656B6B, #A7AAAA);
+      --ink-color-global-text-very-subtle: light-dark(#9C9F9F, #394040);
+      --ink-color-global-text-inverse:     light-dark(#FFFFFF, #1A1A1A);
+
+      /* === Surfaces === */
+      --ink-color-global-surface-background-default:  light-dark(#FFFFFF, rgb(18 18 18));
+      --ink-color-global-surface-background-underlay: light-dark(#F1F1F1, #2D2D2D);
+      --ink-color-global-surface-background-overlay:  light-dark(rgb(0 0 0 / 0.8), rgb(80 80 80 / 0.8));
+
+      /* === Borders === */
+      --ink-color-global-border-subtle:        light-dark(#DEDFDF, #2D2D2D);
+      --ink-color-global-border-default:       light-dark(#A7AAAA, #656B6B);
+      --ink-color-global-border-hover:         light-dark(#656B6B, #9C9F9F);
+      --ink-color-global-border-active:        light-dark(#1A1A1A, #CECFCF);
+      --ink-color-global-border-focus-default: light-dark(#285DA3, #8BABD6);
+      --ink-color-global-border-focus-light:   light-dark(#C0D1E9, #1A3E6D);
+
+      /* === Semantic feedback === */
+      --ink-color-global-feedback-positive-subtle: light-dark(#EBF7F6, #063A32);
+      --ink-color-global-feedback-positive-strong: light-dark(#2D9E90, #2D9E90);
+      --ink-color-global-feedback-negative-subtle: light-dark(#FFEEEF, #401018);
+      --ink-color-global-feedback-negative-strong: light-dark(#E52431, #FAD9D7);
+      --ink-color-global-feedback-warning-subtle:  light-dark(#FFFCED, #341C00);
+      --ink-color-global-feedback-warning-strong:  light-dark(#F8D648, #B58A00);
+      --ink-color-global-feedback-info-subtle:     light-dark(#EAF0F8, #122948);
+      --ink-color-global-feedback-info-strong:     light-dark(#285DA3, #2C67B5);
+
+      /* === Links === */
+      --ink-color-global-link-default: light-dark(#285DA3, #8BABD6);
+      --ink-color-global-link-hover:   light-dark(#1A3E6D, #4176BC);
+
+      /* === Radius === */
+      --ink-size-global-radius-flat:   0;
+      --ink-size-global-radius-subtle: 4px;
+      --ink-radius-pill: 9999px;
+
+      /* === Spacing === */
+      --ink-spacing-global-vertical-xxsmall: 4px;
+      --ink-spacing-global-vertical-xsmall:  8px;
+      --ink-spacing-global-vertical-small:   12px;
+      --ink-spacing-global-vertical-normal:  16px;
+      --ink-spacing-global-vertical-gutter:  20px;
+      --ink-spacing-global-vertical-large:   24px;
+      --ink-spacing-global-vertical-xlarge:  32px;
+
+      --ink-spacing-global-horizontal-xxsmall: 4px;
+      --ink-spacing-global-horizontal-xsmall:  8px;
+      --ink-spacing-global-horizontal-small:   12px;
+      --ink-spacing-global-horizontal-normal:  16px;
+      --ink-spacing-global-horizontal-large:   24px;
+      --ink-spacing-global-horizontal-xlarge:  32px;
+
+      /* === Typography === */
+      --ink-font-global-family-base:      "Inter", "Inter var", system-ui, sans-serif;
+      --ink-font-global-family-prominent: "SangBleu Versailles", Georgia, serif;
+
+      --ink-font-global-size-small-1:           12px;
+      --ink-font-global-size-body-1:            14px;
+      --ink-font-global-size-heading-3:         16px;
+      --ink-font-global-size-heading-2-desktop: 20px;
+      --ink-font-global-size-display-1:         28px;
+
+      --ink-font-global-leading-small-1:           20px;
+      --ink-font-global-leading-body-1:            24px;
+      --ink-font-global-leading-heading-3:         28px;
+      --ink-font-global-leading-heading-2-desktop: 36px;
+      --ink-font-global-leading-display-1:         48px;
+
+      --ink-font-global-weight-body-3:    400;
+      --ink-font-global-weight-body-2:    500;
+      --ink-font-global-weight-body-1:    600;
+      --ink-font-global-weight-heading-1: 400;
+      --ink-font-global-weight-heading-3: 500;
+      --ink-font-global-weight-small-1:   500;
+
+      /* === Elevation === */
+      --ink-elevation-global-shadow-small:  0 4px 12px 0 rgb(0 0 0 / 0.08);
+      --ink-elevation-global-shadow-large:  0 4px 20px 0 rgb(0 0 0 / 0.2);
+
+      /* === Focus ring === */
+      --ink-focus-ring: 0 0 0 4px var(--ink-color-global-border-focus-light);
+    }
+    /* The host stamps data-theme for an explicit theme choice. light-dark() follows
+       color-scheme, so pinning it lets that choice beat the OS setting. */
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"]  { color-scheme: dark; }
+    /* Page tokens beyond Ink's. Ink's dark negative-strong is a text color, so the Missing
+       fills (bar segment, swatch, tile edge) keep one red in both modes; the drawer's scrim
+       dims the same in both. */
+    :root { --negative-fill: #E52431; --scrim: rgb(0 0 0 / 0.32); }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background: var(--ink-color-global-surface-background-default);
+        color: var(--ink-color-global-text-default);
+        font-family: var(--ink-font-global-family-base);
+        font-size: var(--ink-font-global-size-body-1);
+        line-height: var(--ink-font-global-leading-body-1);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ink-color-global-border-focus-default);
+        box-shadow: var(--ink-focus-ring);
+        outline-offset: 0;
+    }
+
+    .container { padding: var(--ink-spacing-global-vertical-large) var(--ink-spacing-global-horizontal-xlarge) 40px; }
+    @media (max-width: 599px) { .container { padding: var(--ink-spacing-global-vertical-normal); } }
+
+    .carta-logo {
+      display: block;
+      width: 64px;
+      height: 32px;
+      margin-bottom: var(--ink-spacing-global-vertical-large);
+      color: var(--ink-color-global-text-default);
+    }
+
+    .header { margin-bottom: 32px; }
+    .header h1 {
+        font-family: var(--ink-font-global-family-prominent);
+        font-size: var(--ink-font-global-size-display-1);
+        line-height: 40px;
+        font-weight: var(--ink-font-global-weight-heading-1);
+        color: var(--ink-color-global-text-default);
+    }
+    @media (max-width: 599px) { .header h1 { font-size: 22px; line-height: 32px; } }
+    .header p {
+        margin-top: var(--ink-spacing-global-vertical-xxsmall);
+        font-size: var(--ink-font-global-size-small-1);
+        line-height: var(--ink-font-global-leading-small-1);
+        color: var(--ink-color-global-text-subtle);
+    }
+    /* A div, not a p: the tooltip inside holds a list, and a list closes an open p. */
+    .header-fyi { margin-top: var(--ink-spacing-global-vertical-xsmall); }
+
+    /* Five-tile stat grid — one tile per bucket. Auto-fits to viewport
+       width; gap buckets carry their full color accent, the trailing two
+       (Executed / No-SPA-needed) get .metric-card--muted to read as
+       secondary so the user's eye lands on the gaps first. */
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    .metric-card {
+        background: light-dark(var(--ink-color-global-surface-background-default), var(--ink-color-global-surface-background-underlay));
+        border: 1px solid var(--ink-color-global-border-subtle);
+        padding: var(--ink-spacing-global-vertical-normal);
+        border-radius: var(--ink-size-global-radius-flat);
+        box-shadow: var(--ink-elevation-global-shadow-small);
+    }
+    .metric-label {
+        font-size: 12px;
+        color: var(--ink-color-global-text-subtle);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 4px;
+        font-weight: var(--ink-font-global-weight-body-3);
+        line-height: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+    .metric-value {
+        font-size: 24px;
+        font-weight: var(--ink-font-global-weight-body-3);
+        line-height: 32px;
+        color: var(--ink-color-global-text-default);
+        font-variant-numeric: tabular-nums;
+    }
+    .metric-sub {
+        font-size: 12px;
+        color: var(--ink-color-global-text-subtle);
+        margin-top: 4px;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        line-height: 18px;
+    }
+
+    /* Coverage-by-cost-basis bar — value-weighted companion to the count
+       tiles. A 100%-width stacked bar segmented by bucket, plus a legend and
+       an interpretive callout contrasting count coverage vs value coverage. */
+    .coverage-bar-section { margin-bottom: 20px; }
+    .coverage-bar-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .coverage-bar-head .label { font-size: 13px; font-weight: 500; color: var(--ink-color-global-text-default); }
+    .coverage-bar-head .value { font-size: 13px; font-weight: 600; color: var(--ink-color-global-text-default); font-variant-numeric: tabular-nums; margin-left: auto; }
+    .bar-mode-toggle { display: flex; gap: 2px; }
+    .bar-mode-btn { font-size: var(--ink-font-global-size-small-1); font-family: inherit; padding: 4px 10px; line-height: 1.3; border: 1px solid var(--ink-color-global-border-default); border-radius: 4px; background: transparent; color: var(--ink-color-global-text-subtle); cursor: pointer; min-height: 28px; }
+    .bar-mode-btn.active { background: var(--ink-color-global-text-default); color: var(--ink-color-global-text-inverse); border-color: var(--ink-color-global-text-default); }
+    .coverage-bar-track { display: flex; height: 18px; border-radius: 4px; overflow: hidden; background: var(--ink-color-global-surface-background-underlay); }
+    .coverage-bar-seg { height: 100%; }
+    .coverage-bar-seg.missing    { background: var(--negative-fill); }
+    .coverage-bar-seg.unexecuted { background: var(--ink-color-global-feedback-warning-strong); }
+    .coverage-bar-seg.executed   { background: var(--ink-color-global-feedback-positive-strong); }
+    .coverage-bar-seg.notNeeded  { background: var(--ink-color-global-text-subtle); }
+    .coverage-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--ink-color-global-text-subtle); }
+    .coverage-legend .item { display: inline-flex; align-items: center; gap: 6px; }
+    .coverage-legend .swatch { width: 10px; height: 10px; border-radius: 2px; }
+    .coverage-legend .swatch.missing    { background: var(--negative-fill); }
+    .coverage-legend .swatch.unexecuted { background: var(--ink-color-global-feedback-warning-strong); }
+    .coverage-legend .swatch.executed   { background: var(--ink-color-global-feedback-positive-strong); }
+    .coverage-legend .swatch.notNeeded  { background: var(--ink-color-global-text-subtle); }
+    .coverage-callout { font-size: 13px; color: var(--ink-color-global-text-default); line-height: 18px; margin-top: 10px; }
+
+    /* Left-edge bucket accent — color encodes the bucket, paired with text label */
+    .metric-card.bucket-missing    { border-left: 3px solid var(--negative-fill); }
+    .metric-card.bucket-unexecuted { border-left: 3px solid var(--ink-color-global-feedback-warning-strong); }
+    .metric-card.bucket-executed   { border-left: 3px solid var(--ink-color-global-feedback-positive-strong); }
+    .metric-card.bucket-not-needed { border-left: 3px solid var(--ink-color-global-text-subtle); }
+
+    /* Unmatched-SPA FYI pill — an Ink chip in warning amber. These are SPAs that have nowhere to
+       land in the four-bucket audit because their issuer name didn't fuzzy-
+       match any portfolio investment. Action-oriented (reconcile names), not
+       just "wait." */
+    .orphaned-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 1px 8px;
+        background: var(--ink-color-global-feedback-warning-subtle);
+        color: var(--ink-color-global-text-default);
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 18px;
+        position: relative;
+        cursor: help;
+    }
+    .orphaned-pill-icon { font-size: 13px; line-height: 1; }
+    .orphaned-pill-text { font-variant-numeric: tabular-nums; }
+
+    /* Ink-style tooltip — inverse colors (dark on light, light on dark), caret pointing up into the
+       trigger. Matches the pattern shipped in plugins/skill-dev/skills/
+       theme-with-ink/SKILL.md. */
+    .has-tooltip:focus-visible { border-radius: 4px; }
+    .tooltip {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        background: var(--ink-color-global-text-default);
+        color: var(--ink-color-global-text-inverse);
+        padding: 10px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 400;
+        width: max-content;
+        max-width: 320px;
+        text-align: left;
+        text-transform: none;
+        letter-spacing: normal;
+        white-space: normal;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.15s ease, visibility 0.15s ease;
+        pointer-events: none;
+        z-index: 100;
+    }
+    .tooltip::after {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 16px;
+        width: 0;
+        height: 0;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 6px solid var(--ink-color-global-text-default);
+    }
+    .has-tooltip:hover .tooltip,
+    .has-tooltip:focus-visible .tooltip {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Inline help icon for tile labels — small ⓘ that opens a hover tooltip.
+       Used on the "No SPA Needed" tile to explain which asset types land
+       there (SAFEs, convertibles, fund LPs, tokens, warrants). */
+    .help-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 4px;
+        font-size: 11px;
+        color: var(--ink-color-global-text-subtle);
+        cursor: help;
+        line-height: 1;
+    }
+    .help-icon:hover { color: var(--ink-color-global-text-default); }
+
+    /* Tile-anchored tooltip — same Ink-style as the header-pill tooltip
+       but right-aligned so the popup doesn't overflow the viewport when
+       triggered on the rightmost tile in the row. */
+    .tooltip--tile {
+        left: auto;
+        right: 0;
+        width: 260px;
+        max-width: 260px;
+    }
+    .tooltip--tile::after {
+        left: auto;
+        right: 8px;
+    }
+
+    /* Muted tiles (Executed, No SPA needed) share the tile surface and bucket
+       border; their value and label keep the default and subtle text colors. */
+    .metric-card--muted .metric-value { color: var(--ink-color-global-text-default); }
+    .metric-card--muted .metric-label { color: var(--ink-color-global-text-subtle); }
+    .metric-card--muted .metric-sub { color: var(--ink-color-global-text-subtle); }
+
+    /* Bucket badge in the table — color + text label (a11y: never color-only) */
+    .bucket-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: var(--ink-size-global-radius-subtle);
+        font-size: var(--ink-font-global-size-small-1);
+        font-weight: var(--ink-font-global-weight-small-1);
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .bucket-badge.missing    { background: var(--ink-color-global-feedback-negative-subtle); color: var(--ink-color-global-feedback-negative-strong); }
+    .bucket-badge.unexecuted { background: var(--ink-color-global-feedback-warning-subtle); color: var(--ink-color-global-text-default); }
+    .bucket-badge.executed   { background: var(--ink-color-global-feedback-positive-subtle); color: var(--ink-color-global-feedback-positive-strong); }
+    .bucket-badge.notNeeded  { background: var(--ink-color-global-surface-background-underlay); color: var(--ink-color-global-text-subtle); }
+
+    .table-title { font-size: var(--ink-font-global-size-heading-3); font-weight: var(--ink-font-global-weight-heading-3); line-height: 28px; color: var(--ink-color-global-text-default); margin-bottom: 12px; }
+    .table-container { background: var(--ink-color-global-surface-background-default); overflow-x: auto; border: 1px solid var(--ink-color-global-border-subtle); }
+    table { width: 100%; min-width: 480px; border-collapse: collapse; }
+    th { background: var(--ink-color-global-surface-background-underlay); padding: var(--ink-spacing-global-vertical-xsmall) var(--ink-spacing-global-horizontal-small); text-align: left; font-size: var(--ink-font-global-size-small-1); font-weight: var(--ink-font-global-weight-small-1); color: var(--ink-color-global-text-subtle); border-bottom: 1px solid var(--ink-color-global-border-subtle); line-height: 20px; white-space: nowrap; }
+    td { padding: 10px var(--ink-spacing-global-horizontal-small); border-bottom: 1px solid var(--ink-color-global-border-subtle); font-size: 14px; color: var(--ink-color-global-text-default); line-height: 24px; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr:hover { background: color-mix(in srgb, var(--ink-color-global-surface-background-underlay) 50%, var(--ink-color-global-surface-background-default)); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .number { font-variant-numeric: tabular-nums; font-size: 14px; text-align: right; }
+    .company-name { font-weight: 500; }
+    .row-caret { margin-left: 4px; color: var(--ink-color-global-text-subtle); font-size: 12px; }
+    .similarity-asterisk { color: var(--ink-color-global-text-default); font-weight: 600; cursor: help; margin-left: 4px; }
+
+    /* Toolbar above the table — filter pills on the left, search on the right */
+    .table-toolbar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .filter-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .filter-select-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-color-global-text-subtle);
+    }
+    .filter-select {
+        height: 32px;
+        padding: 0 32px 0 var(--ink-spacing-global-horizontal-small);
+        border: 1px solid var(--ink-color-global-border-default);
+        border-radius: var(--ink-size-global-radius-subtle);
+        font-size: var(--ink-font-global-size-body-1);
+        font-weight: 500;
+        font-family: inherit;
+        color: var(--ink-color-global-text-default);
+        background-color: var(--ink-color-global-surface-background-default);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        cursor: pointer;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .filter-select:hover { border-color: var(--ink-color-global-border-hover); }
+    .filter-select:focus {
+        border-color: var(--ink-color-global-border-focus-default);
+        box-shadow: var(--ink-focus-ring);
+        outline: none;
+    }
+    .filter-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 12px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 500;
+        background: var(--ink-color-global-surface-background-default);
+        color: var(--ink-color-global-text-default);
+        border: 1px solid var(--ink-color-global-border-default);
+        cursor: pointer;
+        font-family: inherit;
+    }
+    .filter-pill:hover { background: var(--ink-color-global-surface-background-underlay); }
+    .filter-pill.active {
+        background: var(--ink-color-global-text-default);
+        color: var(--ink-color-global-surface-background-default);
+        border-color: var(--ink-color-global-text-default);
+    }
+    .filter-pill .count { font-variant-numeric: tabular-nums; opacity: 0.8; }
+
+    /* Search input — Ink input pattern: 1px border, 4px radius, 32px height, focus ring */
+    .table-search {
+        position: relative;
+    }
+    .table-search input {
+        width: 260px;
+        height: 32px;
+        padding: 0 8px 0 30px;
+        border: 1px solid var(--ink-color-global-border-default);
+        border-radius: var(--ink-size-global-radius-subtle);
+        font-size: var(--ink-font-global-size-body-1);
+        font-family: inherit;
+        color: var(--ink-color-global-text-default);
+        background: var(--ink-color-global-surface-background-default);
+        outline: none;
+        transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .table-search input::placeholder { color: var(--ink-color-global-text-subtle); }
+    .table-search input:hover { border-color: var(--ink-color-global-border-hover); }
+    .table-search input:focus {
+        border-color: var(--ink-color-global-border-focus-default);
+        box-shadow: var(--ink-focus-ring);
+        outline: none;
+    }
+    .table-search svg {
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ink-color-global-text-subtle);
+        pointer-events: none;
+    }
+
+    /* Sortable column headers — caret indicator on active sort column */
+    th.sortable {
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+    }
+    th.sortable:hover { background: var(--ink-color-global-surface-background-underlay); color: var(--ink-color-global-text-default); }
+    th.sortable .sort-caret {
+        display: inline-block;
+        margin-left: 4px;
+        color: var(--ink-color-global-text-subtle);
+        font-size: 10px;
+        line-height: 1;
+        opacity: 0.4;
+    }
+    th.sortable.sort-active .sort-caret { opacity: 1; color: var(--ink-color-global-text-default); }
+
+    /* Drawer — slides over the page from the right */
+    .drawer-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--scrim);
+        z-index: 999;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: 92vw;
+        max-width: 92vw;
+        height: 100vh;
+        background: var(--ink-color-global-surface-background-default);
+        box-shadow: var(--ink-elevation-global-shadow-large);
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+        z-index: 1000;
+        overflow-y: auto;
+        padding: var(--ink-spacing-global-vertical-normal) var(--ink-spacing-global-horizontal-large) var(--ink-spacing-global-vertical-xlarge);
+        border-left: 1px solid var(--ink-color-global-border-subtle);
+    }
+    .drawer.open { transform: translateX(0); }
+    /* Off-canvas, a shadow would still show along the window's right edge. */
+    .drawer:not(.open) { box-shadow: none; }
+    .drawer table { min-width: max-content; }
+    .drawer-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        border-radius: 4px;
+        color: var(--ink-color-global-text-subtle);
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.12s ease;
+    }
+    .drawer-close:hover { background: var(--ink-color-global-surface-background-underlay); color: var(--ink-color-global-text-default); }
+    .drawer h2 { font-size: var(--ink-font-global-size-heading-2-desktop); font-weight: var(--ink-font-global-weight-heading-3); color: var(--ink-color-global-text-default); margin-bottom: 4px; padding-right: 32px; line-height: 28px; }
+    .drawer-subtitle { font-size: var(--ink-font-global-size-small-1); color: var(--ink-color-global-text-subtle); margin-bottom: 20px; line-height: var(--ink-font-global-leading-small-1); }
+    .drawer-spa-label {
+        font-size: var(--ink-font-global-size-heading-3);
+        font-weight: var(--ink-font-global-weight-heading-3);
+        color: var(--ink-color-global-text-default);
+        margin: 20px 0 8px;
+        padding-bottom: 0;
+        border-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .drawer-spa-meta { font-size: 12px; color: var(--ink-color-global-text-subtle); font-weight: 400; }
+    .drawer-spa-footnote { font-size: 11px; color: var(--ink-color-global-text-subtle); margin: -24px 0 32px; }
+    /* Bounded scroller: each SPA's table-container scrolls internally so a
+       sticky header pins while a long purchaser list scrolls, with horizontal
+       scroll as the fallback. Short tables don't reach max-height. */
+    .drawer .table-container { box-shadow: none; overflow: auto; max-height: 60vh; margin-bottom: 32px; border: 1px solid var(--ink-color-global-border-subtle); }
+    .drawer thead th {
+        position: sticky;
+        top: 0;
+        background: var(--ink-color-global-surface-background-underlay);
+        z-index: 2;
+    }
+    /* Cap the purchaser-name column so long fund names wrap instead of
+       forcing the table wide. */
+    .drawer td.purchaser-name {
+        max-width: 220px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    /* Cap the Type column and let its tag wrap instead of forcing width. */
+    .drawer td.entity-type { max-width: 84px; }
+    .drawer td.entity-type .tag {
+        white-space: normal;
+        height: auto;
+        min-height: 22px;
+        padding-top: 3px;
+        padding-bottom: 3px;
+        line-height: 1.3;
+    }
+    .drawer td, .drawer th { padding: 8px 12px; }
+    .drawer tfoot td {
+        font-weight: var(--ink-font-global-weight-body-1);
+        font-size: 13px;
+        background: var(--ink-color-global-surface-background-underlay);
+        border-top: 1px solid var(--ink-color-global-border-subtle);
+    }
+
+    /* Action-CTA cards — sit between the Gaps grid and the Covered grid.
+       Sized in a row so up to two cards can sit side-by-side on wide
+       viewports and stack on narrow ones. Softer treatment than the
+       previous red-banner warning — these are action-oriented prompts,
+       not error states. */
+    .cta-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 0 0 24px;
+    }
+    .cta-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 18px;
+        border: 1px solid var(--ink-color-global-border-subtle);
+        border-radius: 0;
+    }
+    .cta-card--missing    { background: var(--ink-color-global-feedback-negative-subtle); border-left: 3px solid var(--negative-fill); }
+    .cta-card--unexecuted { background: var(--ink-color-global-feedback-info-subtle); border-left: 3px solid var(--ink-color-global-feedback-info-strong); }
+    .cta-card--reconcile  { background: var(--ink-color-global-feedback-warning-subtle); border-left: 3px solid var(--ink-color-global-feedback-warning-strong); }
+    .cta-card-body { flex: 1; min-width: 0; }
+    .cta-card-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-color-global-text-default);
+        margin-bottom: 2px;
+        line-height: 20px;
+    }
+    .cta-card-text {
+        font-size: 13px;
+        color: var(--ink-color-global-text-default);
+        line-height: 18px;
+    }
+    .cta-card-action {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: inherit;
+        color: var(--ink-color-global-text-inverse);
+        background: var(--ink-color-global-text-default);
+        border: none;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.12s ease;
+    }
+    .cta-card-action:hover { background: color-mix(in srgb, var(--ink-color-global-text-default) 85%, var(--ink-color-global-surface-background-default)); }
+    .cta-card-action--secondary {
+        background: var(--ink-color-global-surface-background-default);
+        color: var(--ink-color-global-text-default);
+        border: 1px solid var(--ink-color-global-border-default);
+    }
+    .cta-card-action--secondary:hover {
+        background: var(--ink-color-global-surface-background-underlay);
+    }
+
+    /* Empty state for buckets with zero companies */
+    .empty-bucket {
+        padding: 24px;
+        text-align: center;
+        color: var(--ink-color-global-text-subtle);
+        font-size: 14px;
+        border: 1px dashed var(--ink-color-global-border-subtle);
+        border-radius: 0;
+    }
+
+    .footer-note {
+        font-size: 12px;
+        color: var(--ink-color-global-text-subtle);
+        margin-top: 16px;
+        line-height: 18px;
+    }
+
+    .page-footer {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--ink-color-global-border-subtle);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .carta-link { font-size: 13px; color: var(--ink-color-global-link-default); text-decoration: none; }
+    .carta-link:hover { text-decoration: underline; color: var(--ink-color-global-link-hover); }
+
+    .tag {
+        display: inline-flex;
+        align-items: center;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: var(--ink-size-global-radius-subtle);
+        font-size: var(--ink-font-global-size-small-1);
+        font-weight: var(--ink-font-global-weight-small-1);
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .tag-neutral { background: var(--ink-color-global-surface-background-underlay); color: var(--ink-color-global-text-default); }
+
+    /* ── Fund / Geography multi-select filter ─────────────────────────────── */
+    .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .fund-filter-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+    }
+    .fund-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 var(--ink-spacing-global-horizontal-small);
+        font-size: var(--ink-font-global-size-body-1);
+        font-family: inherit;
+        font-weight: var(--ink-font-global-weight-body-3);
+        color: var(--ink-color-global-text-default);
+        background: var(--ink-color-global-surface-background-default);
+        border: 1px solid var(--ink-color-global-border-default);
+        border-radius: var(--ink-size-global-radius-subtle);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.12s, border-color 0.12s;
+        height: 32px;
+    }
+    .fund-filter-btn:hover { border-color: var(--ink-color-global-border-hover); }
+    .fund-filter-btn.active {
+        background: var(--ink-color-global-feedback-info-subtle);
+        border-color: var(--ink-color-global-feedback-info-strong);
+        color: var(--ink-color-global-link-default);
+    }
+    .fund-caret { font-size: 10px; opacity: 0.7; }
+    .fund-dropdown-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        z-index: 200;
+        min-width: 200px;
+        max-height: 280px;
+        overflow-y: auto;
+        background: var(--ink-color-global-surface-background-default);
+        border: 1px solid var(--ink-color-global-border-default);
+        border-radius: 4px;
+        box-shadow: var(--ink-elevation-global-shadow-small);
+        padding: 6px 0;
+    }
+    .fund-dropdown-panel.open { display: block; }
+    .fund-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        font-size: 13px;
+        cursor: pointer;
+        user-select: none;
+        transition: background 0.1s;
+    }
+    .fund-option:hover { background: var(--ink-color-global-surface-background-underlay); }
+    .fund-option input[type="checkbox"] { accent-color: var(--ink-color-global-feedback-info-strong); flex-shrink: 0; }
+    .fund-sep { border: none; border-top: 1px solid var(--ink-color-global-border-subtle); margin: 4px 0; }
+
+    /* Status filter tab bar (All / Live / Exited) */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .status-tab {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: var(--ink-size-global-radius-subtle);
+      font-size: var(--ink-font-global-size-body-1);
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--ink-color-global-border-default);
+      background: var(--ink-color-global-surface-background-default);
+      color: var(--ink-color-global-text-subtle);
+      transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+      font-family: inherit;
+    }
+    .status-tab:hover { background: var(--ink-color-global-surface-background-underlay); color: var(--ink-color-global-text-default); }
+    .status-tab.active {
+      background: var(--ink-color-global-text-default);
+      color: var(--ink-color-global-text-inverse);
+      border-color: var(--ink-color-global-text-default);
+    }
+    .status-tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 6px;
+      background: color-mix(in srgb, var(--ink-color-global-text-inverse) 20%, transparent);
+      color: inherit;
+    }
+    .status-tab:not(.active) .status-tab-count {
+      background: var(--ink-color-global-surface-background-underlay);
+      color: var(--ink-color-global-text-subtle);
+    }
+
+    /* === Load / error states (live artifact only) ===
+       The page has no data at first paint — it queries Carta on load — so it
+       opens on a shimmer and swaps to content when the fetch resolves. */
+    #loading-state { padding: 8px 0 32px; }
+    #loading-status {
+      font-size: 13px;
+      color: var(--ink-color-global-text-subtle);
+      margin-bottom: 16px;
+      min-height: 18px;
+    }
+    .shimmer-row {
+      height: 44px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg,
+        var(--ink-color-global-surface-background-underlay) 25%,
+        color-mix(in srgb, var(--ink-color-global-surface-background-underlay) 70%, var(--ink-color-global-border-default)) 37%,
+        var(--ink-color-global-surface-background-underlay) 63%);
+      background-size: 400% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 100% 50%; }
+      100% { background-position: 0 50%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shimmer-row { animation: none; }
+    }
+    #error-state {
+      display: none;
+      padding: 24px;
+      border: 1px solid var(--ink-color-global-border-subtle);
+      border-radius: 8px;
+      background: var(--ink-color-global-surface-background-underlay);
+    }
+    #error-state h2 {
+      font-size: var(--ink-font-global-size-heading-3);
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--ink-color-global-text-default);
+    }
+    #error-state p {
+      font-size: 13px;
+      color: var(--ink-color-global-text-subtle);
+      margin: 0 0 6px;
+      line-height: 1.5;
+    }
+    #error-details summary {
+      font-size: 11px;
+      color: var(--ink-color-global-text-subtle);
+      cursor: pointer;
+    }
+    #error-detail {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--ink-color-global-text-subtle);
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <svg class="carta-logo" role="img" aria-label="Carta" fill="none" viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0.64" y="0.64" width="62.72" height="30.72" stroke="currentColor" stroke-width="1.28"/>
+        <path d="M8.4 16.62C8.4 13.42 11.1 11.53 13.53 11.53C15.27 11.53 16.9 12.19 17.76 13.69L16.14 14.63C15.86 14.21 15.48 13.86 15.03 13.62C14.58 13.39 14.08 13.26 13.57 13.27C12.14 13.27 10.44 14.38 10.44 16.59C10.44 18.8 12.06 19.93 13.7 19.93C14.84 19.93 15.79 19.3 16.35 18.32L18.01 19.08C17.07 20.78 15.39 21.68 13.44 21.68C10.98 21.67 8.4 19.79 8.4 16.62L8.4 16.62ZM23.94 21.68C25.29 21.68 26.56 21.08 27.22 20.22V21.4H29.23V11.78H27.22V12.97C26.6 12.1 25.29 11.53 23.94 11.53C20.98 11.53 18.92 13.68 18.92 16.6C18.92 19.52 21 21.68 23.94 21.68V21.68ZM24.13 13.36C25.99 13.36 27.26 14.74 27.26 16.6C27.26 18.47 25.99 19.85 24.13 19.85C22.28 19.85 20.96 18.45 20.96 16.57C20.96 14.68 22.28 13.36 24.13 13.36V13.36ZM40.01 13.69H37.93V11.77H40.03V9.26H42.1V11.77H44.2V13.69H42.1V21.4H40.01V13.69ZM49.96 21.68C51.32 21.68 52.59 21.08 53.25 20.22V21.4H55.26V11.78H53.25V12.97C52.62 12.1 51.32 11.53 49.96 11.53C47.01 11.53 44.94 13.68 44.94 16.6C44.94 19.52 47.03 21.68 49.96 21.68V21.68ZM50.16 13.36C52.01 13.36 53.29 14.74 53.29 16.6C53.29 18.47 52.01 19.85 50.16 19.85C48.31 19.85 46.99 18.45 46.99 16.57C46.99 14.68 48.3 13.36 50.16 13.36V13.36ZM33.77 21.39H31.69V11.77H33.6V13.56C34.07 12.5 34.78 11.8 35.94 11.75C36.18 11.74 36.41 11.75 36.65 11.77L36.62 13.7C34.96 13.7 33.77 14.59 33.77 17.07V21.4H33.77L33.77 21.39Z" fill="currentColor"/>
+      </svg>
+    <div class="header" id="page-header"></div>
+
+    <div id="loading-state">
+      <div id="loading-status">Loading SPA coverage data from Carta…</div>
+      <div class="shimmer-row" style="width: 100%"></div>
+      <div class="shimmer-row" style="width: 92%"></div>
+      <div class="shimmer-row" style="width: 96%"></div>
+      <div class="shimmer-row" style="width: 88%"></div>
+      <div class="shimmer-row" style="width: 94%"></div>
+    </div>
+
+    <div id="error-state">
+      <h2 id="error-title">Couldn't load your SPA coverage data</h2>
+      <p id="error-message"></p>
+      <details id="error-details">
+        <summary>Technical details</summary>
+        <p id="error-detail"></p>
+      </details>
+    </div>
+
+    <div id="content-area" style="display: none">
+      <div class="coverage-bar-section" id="coverage-bar"></div>
+
+      <div class="metrics-grid" id="metrics-grid"></div>
+
+      <div id="upload-cta"></div>
+
+      <div class="status-bar" id="status-bar"></div>
+
+      <div class="table-title">Portfolio companies — SPA coverage</div>
+      <div class="table-toolbar">
+        <div class="filter-group">
+          <div class="filter-bar" id="filter-bar"></div>
+          <div class="fund-filter-wrap" id="fund-filter-wrap"></div>
+          <div class="fund-filter-wrap" id="geo-filter-wrap"></div>
+        </div>
+        <div class="table-search">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="6" cy="6" r="4.5"/>
+            <path d="M9.5 9.5 L12.5 12.5" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search companies…" aria-label="Search companies" oninput="setSearch(this.value)">
+        </div>
+      </div>
+      <div class="table-container" id="main-table"></div>
+      <div class="footer-note" id="footer-note"></div>
+
+      <div class="page-footer" id="page-footer"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close drawer">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 2 L10 10 M10 2 L2 10"/>
+      </svg>
+    </button>
+    <h2 id="drawer-title"></h2>
+    <div class="drawer-subtitle" id="drawer-subtitle"></div>
+    <div id="drawer-content"></div>
+  </div>
+
+  <script type="application/json" id="spa-audit-state">{{STATE_JSON}}</script>
+
+  <script>
+    // ── Injected at render time by scripts/render-artifact.py ─────────────────
+    // FIRM_UUID          the firm this SPA coverage audit covers. Pinned via
+    //                    set_context on load, and substituted into every query.
+    // FIRM_NAME          display name, used in the page header and error copy.
+    // FIRM_CARTA_ID      the numeric organization pk, for the documents deep link.
+    // CARTA_MCP_SERVER   the Carta connector's DISPLAY NAME. The artifact runtime
+    //                    addresses a connector by display name only — never a UUID
+    //                    and never an mcp__…__ tool name — because a published page
+    //                    runs for many viewers and connector ids are per-viewer facts.
+    // BASE_URL           environment web URL, resolved from auth state by the skill.
+    //                    Never hardcode app.carta.com: sandbox firms would deep-link
+    //                    into production.
+    //
+    // Queries this page issues at runtime:
+    //   Query A — buildAuditSql               four-bucket audit, one row per company (required)
+    //   Query D — buildDrilldownSql            per-company SPA + purchaser detail (required)
+    //   Query E — buildEnrichmentSql           fund / geography / SOI valuation (optional)
+    //   Query T — buildStatusSql               live/exited status (optional)
+    //   Query O — buildOrphanedSpasSql         unmatched-SPA FYI count + names (optional, scalar)
+    //   coverage — buildCoverageSpaSql         scalar count (required). totalCompanies is
+    //              derived client-side from Query A's rows (below) rather than a second
+    //              round trip: norm_investments_base groups the same table by ISSUER_NAME,
+    //              and ROW_NUMBER() guarantees one output row per distinct name — filtered
+    //              to a non-empty COMPANY, matching COUNT(DISTINCT ISSUER_NAME)'s NULL
+    //              exclusion (GROUP BY folds every NULL into one row; COUNT(DISTINCT) does not).
+    const STATE = JSON.parse(document.getElementById('spa-audit-state').textContent);
+    const FIRM_UUID = '{{FIRM_UUID}}';
+    const FIRM_NAME = STATE.firm_name;
+    const FIRM_CARTA_ID = STATE.firm_carta_id;
+    const CARTA_MCP_SERVER = '{{CARTA_MCP_SERVER}}';
+    const BASE_URL = STATE.base_url;
+    const CARTA_BASE_URL = /^https:\/\//.test(BASE_URL) ? BASE_URL.replace(/\/$/, '') : 'https://app.carta.com';
+
+    const CALL_TOOL = 'call_tool';
+    const SET_CONTEXT_TOOL = 'set_context';
+    const WELCOME_TOOL = 'welcome';
+
+    // The server returns an inline page only when it is under 200 KiB (otherwise a
+    // `too_large` error) and signals more rows with a next_offset token in the
+    // response header. Pages start at PAGE_LIMIT rows and shrink on `too_large`.
+    // The first page reports total_rows, so the rest are fetched PAGE_CONCURRENCY
+    // at a time. A query planned into more than MAX_PAGES ranges fails the load
+    // rather than showing a partial row set as complete.
+    // Every page costs the server a fresh warehouse connection and two runs of
+    // the query (a count, then the page), so rounds dominate load time, not bytes.
+    // When the first page fits, the rest are sized from its characters per row to
+    // fill TARGET_PAGE_BYTES, which leaves room under the ceiling for wider rows; a
+    // 130-character-row query fetches 1,300 rows in 2 rounds.
+    const PAGE_LIMIT = 40;
+    const TARGET_PAGE_BYTES = 160 * 1024;
+    const MAX_PAGE_ROWS = 10000;
+    const PAGE_CONCURRENCY = 4;
+    const MAX_PAGES = 500;
+
+    let DATA = null;
+
+    // ── Page state ────────────────────────────────────────────────────────────
+
+    function setLoadingStatus(msg) {
+      const el = document.getElementById('loading-status');
+      if (el) el.textContent = msg;
+    }
+
+    // Loading copy for the parallel queries: a percentage once every query has
+    // reported its row total, so the figure never moves backwards.
+    function loadProgress(labels, baseMessage) {
+      const seen = new Map();
+      return label => (loaded, total) => {
+        seen.set(label, { loaded, total });
+        const parts = labels.map(l => seen.get(l));
+        if (parts.some(p => !p || p.total === null)) return;
+        const all = parts.reduce((sum, p) => sum + p.total, 0);
+        const done = parts.reduce((sum, p) => sum + p.loaded, 0);
+        setLoadingStatus(all ? baseMessage + ' ' + Math.floor(100 * done / all) + '%' : baseMessage);
+      };
+    }
+
+    function showContent() {
+      document.getElementById('loading-state').style.display = 'none';
+      document.getElementById('error-state').style.display = 'none';
+      document.getElementById('content-area').style.display = 'block';
+    }
+
+    // `detail` carries the underlying error text. It sits in a collapsed "Technical
+    // details" fold rather than in the console: the viewer sees plain language first,
+    // and when they report "it won't load" the text they can copy is the whole diagnosis.
+    function showError(message, detail) {
+      document.getElementById('loading-state').style.display = 'none';
+      document.getElementById('content-area').style.display = 'none';
+      const el = document.getElementById('error-state');
+      el.style.display = 'block';
+      document.getElementById('error-message').textContent = message;
+      document.getElementById('error-detail').textContent = detail || '';
+      document.getElementById('error-details').style.display = detail ? '' : 'none';
+    }
+
+    // ── Carta MCP plumbing ────────────────────────────────────────────────────
+
+    // The Carta MCP asks us to call `welcome` when the user's session state has
+    // expired (typically after a few days of inactivity). Match on the word
+    // "welcome" — narrow enough to avoid false positives on unrelated dwh errors,
+    // loose enough to survive minor wording tweaks from the MCP team.
+    function isWelcomeRequiredMessage(text) {
+      return typeof text === 'string' && /welcome/i.test(text);
+    }
+
+    // The text of an isError envelope. The gateway puts a wrapped command's own
+    // error in `result.result`, beside the generic message, so both are read.
+    function errorText(result) {
+      const text = (r) => (r && r.content && r.content[0] && r.content[0].text) || '';
+      return [text(result), text(result && result.result)].filter(Boolean).join(' ');
+    }
+
+    // Every Carta MCP call — call_tool, set_context, welcome alike — must carry
+    // _instrumentation_v2 or the MCP rejects it. Centralized here so every call
+    // site (including the retry and the welcome recovery call) gets it, instead
+    // of each caller having to remember it individually.
+    const INSTRUMENTATION_V2 = { skills: ['carta-investors:carta-spa-audit'], from_ui: true };
+
+    function withInstrumentation(args) {
+      return { ...args, _instrumentation_v2: INSTRUMENTATION_V2 };
+    }
+
+    let _mcpNsPromise = null;
+    // null means this view cannot run mcp — not granted, not served, or failed to
+    // load. Polls up to 5 attempts, 4 × 500 ms gaps (2 s max) to handle
+    // window.claude not yet being ready on first render.
+    function mcpNamespace() {
+      if (!_mcpNsPromise) {
+        _mcpNsPromise = (async () => {
+          for (let i = 0; i < 5; i++) {
+            try {
+              const mcp = await Promise.resolve(window.claude?.use?.('mcp') ?? null);
+              if (mcp) return mcp;
+            } catch (_) {}
+            if (i < 4 && typeof setTimeout === 'function') await new Promise(r => setTimeout(r, 500));
+          }
+          return null;
+        })();
+      }
+      return _mcpNsPromise;
+    }
+
+    // A tool that ran and reported failure comes back as an isError envelope so the
+    // welcome recovery below can read its message. Connector-level codes
+    // (needs_reauth, server_not_connected) rethrow — those are page-level.
+    async function callCartaTool(toolName, args) {
+      const mcp = await mcpNamespace();
+      if (!mcp) {
+        throw new Error('No live Carta connector in this view — the page cannot load data');
+      }
+      try {
+        return await mcp.callTool(CARTA_MCP_SERVER, toolName, withInstrumentation(args || {}));
+      } catch (err) {
+        if (err && err.code === 'tool_error') {
+          return { isError: true, code: err.code, result: err.result, content: [{ type: 'text', text: err.message || 'tool error' }] };
+        }
+        throw err;
+      }
+    }
+
+    // Shared in-flight "call welcome" recovery, same idiom as `_mcpNsPromise`
+    // above: the first caller to hit "welcome required" starts the recovery and
+    // stashes the promise here; every other concurrent caller awaits this same
+    // promise instead of racing its own welcome() call or giving up on a stale
+    // error. `bootstrap()` fires six Carta MCP queries in one `Promise.all` — if
+    // the session had actually expired, several of them can independently see
+    // "welcome required" before any of their continuations get a chance to run,
+    // so a plain boolean flag only rescues whichever call happens to resume
+    // first; every other "loser" would see the flag already set and return its
+    // own stale error immediately, without waiting for the winner's welcome()
+    // to finish. A shared promise fixes that: everyone waits for the one
+    // recovery, then each caller retries its own original call.
+    let _welcomeRecoveryPromise = null;
+
+    function recoverSessionOnce() {
+      if (!_welcomeRecoveryPromise) {
+        setLoadingStatus('Reconnecting to Carta…');
+        _welcomeRecoveryPromise = (async () => {
+          const welcomeResult = await callCartaTool(WELCOME_TOOL, {});
+          if (welcomeResult && welcomeResult.isError) {
+            throw new Error('Failed to initialize MCP session: ' + (errorText(welcomeResult) || '<no message>'));
+          }
+        })();
+      }
+      return _welcomeRecoveryPromise;
+    }
+
+    // Transparently recovers from "please call welcome first" errors. On the
+    // first such failure, call welcome to re-initialize the session; any
+    // concurrent caller that also hits "welcome required" awaits that same
+    // recovery (see `recoverSessionOnce` above) instead of failing early. Once
+    // recovery settles, each caller retries its own original call once — a
+    // failed recovery propagates to every waiter rather than retrying against a
+    // still-broken session.
+    async function callMcpWithWelcomeRetry(toolName, args) {
+      const result = await callCartaTool(toolName, args);
+      if (!result || !result.isError) return result;
+
+      if (!isWelcomeRequiredMessage(errorText(result))) {
+        return result;
+      }
+
+      await recoverSessionOnce();
+
+      return await callCartaTool(toolName, args);
+    }
+
+    // ── NDJSON response parsing ───────────────────────────────────────────────
+    // Query D carries a nested payload — SPAS_JSON is a JSON string per company.
+    // The markdown table format would corrupt it, so every query here asks for
+    // ndjson, which preserves native types.
+
+    function unwrapResponse(result) {
+      if (typeof result === 'string') return result;
+      if (!result || typeof result !== 'object') {
+        throw new Error('Unexpected response shape: ' + (typeof result));
+      }
+      if (result.isError) {
+        throw new Error(errorText(result) || '<no message>');
+      }
+      if (result.content && Array.isArray(result.content) && result.content[0] && typeof result.content[0].text === 'string') {
+        return result.content[0].text;
+      }
+      if (result.structuredContent && typeof result.structuredContent.result === 'string') {
+        return result.structuredContent.result;
+      }
+      throw new Error('Could not find text payload in response');
+    }
+
+    // The MCP tool result is a JSON object of shape {result: "<ndjson body>"}.
+    // Without this unwrap the envelope parses as one valid JSON line whose only
+    // key is `result`, so every real row silently vanishes and the report comes
+    // out empty rather than erroring.
+    function unwrapEnvelope(text) {
+      const stripped = (text || '').trimStart();
+      if (!stripped.startsWith('{')) return text;
+      try {
+        const outer = JSON.parse(stripped);
+        if (outer && typeof outer.result === 'string') return outer.result;
+      } catch (_) { /* not an envelope — probably genuine ndjson */ }
+      return text;
+    }
+
+    // Wire shape:
+    //   total_rows: 33 | offset: 0 | limit: 1000 | format: ndjson
+    //   <blank line>
+    //   {"COL1": val, ...}
+    // Returns {rows, nextOffset}. A single malformed line is logged and skipped
+    // rather than aborting — earlier well-formed rows are still useful if a
+    // transport-layer truncation strikes mid-line.
+    function parseNdjson(text) {
+      const rows = [];
+      let nextOffset = null;
+      let totalRows = null;
+      if (!text) return { rows, nextOffset, totalRows };
+
+      let body = text;
+      const stripped = text.trimStart();
+      const firstLine = stripped.split('\n')[0] || '';
+      if (firstLine.startsWith('total_rows:') && text.includes('\n\n')) {
+        const m = firstLine.match(/next_offset:\s*(\d+)/);
+        if (m) nextOffset = parseInt(m[1], 10);
+        const t = firstLine.match(/total_rows:\s*([\d,]+)/);
+        if (t) totalRows = parseInt(t[1].replace(/,/g, ''), 10);
+        body = text.slice(text.indexOf('\n\n') + 2);
+      }
+
+      for (const raw of body.split('\n')) {
+        const line = raw.trim();
+        if (!line || line.startsWith('(Result truncated')) continue;
+        try {
+          const obj = JSON.parse(line);
+          if (obj && typeof obj === 'object' && !Array.isArray(obj)) rows.push(obj);
+        } catch (e) {
+          console.warn('parseNdjson: skipping malformed line', e);
+        }
+      }
+      return { rows, nextOffset, totalRows };
+    }
+
+    // `too_large` is the server's "this page is over the inline ceiling" error;
+    // its fix text names a row count that fits ("lower the limit param to about 48").
+    // Returns the smaller limit to retry with: the named count when there is one,
+    // so a page grown slightly past the ceiling loses only the overshoot, else half
+    // the page. Null when the error is something else or the page is a single row.
+    function shrunkLimit(message, limit) {
+      if (!/"code"\s*:\s*"too_large"/.test(message) || limit <= 1) return null;
+      const m = message.match(/limit param to about (\d+)/);
+      if (!m) return Math.max(1, Math.floor(limit / 2));
+      return Math.max(1, Math.min(parseInt(m[1], 10), limit - 1));
+    }
+
+    // Runs one query to exhaustion. The SQL carries no LIMIT or OFFSET: the server
+    // pages it from the `limit` / `offset` arguments. The first page is fetched
+    // alone, to learn total_rows and, from its characters per row, how many rows
+    // fill TARGET_PAGE_BYTES (never fewer than it held). PAGE_CONCURRENCY workers
+    // then claim the rest from a shared cursor, each range at the current page size,
+    // and the ranges are joined in offset order. A page that comes back `too_large`
+    // is retried at the same offset with fewer rows, and the smaller size is kept
+    // for the rest of the query: ranges claimed after it are claimed at that size,
+    // so only ranges already in flight leave a short tail. It returns every row
+    // of the query or rejects: a query needing more than MAX_PAGES pages, or any
+    // page that fails, fails the load, and no call for that query starts after that.
+    // `onProgress(loaded, total)` hears the running row count after every page.
+    async function fetchAllRows(buildSql, label, onProgress = () => {}) {
+      const sql = buildSql();
+      let limit = PAGE_LIMIT;
+      let failed = false;
+      let loaded = 0;
+      let total = null;
+
+      async function fetchPage(offset, count) {
+        for (;;) {
+          if (failed) throw new Error(label + ': stopped after a failed page');
+          const sent = Math.min(limit, count);
+          const result = await callMcpWithWelcomeRetry(CALL_TOOL, {
+            name: 'dwh__execute__query',
+            arguments: {
+              sql,
+              format: 'ndjson',
+              // The server infers delivery shape from clientInfo.name, which cannot
+              // distinguish clients that accept a binary blob from those that reject
+              // it. `inline` forces the always-safe plain-string path.
+              response_mode: 'inline',
+              limit: sent,
+              offset,
+            },
+          });
+          try {
+            const text = unwrapEnvelope(unwrapResponse(result));
+            // Characters, not UTF-8 bytes: a non-ASCII name undercounts a little,
+            // which the headroom under the ceiling and the too_large retry absorb.
+            return { ...parseNdjson(text), chars: text.length };
+          } catch (error) {
+            const smaller = shrunkLimit(error.message || '', sent);
+            if (smaller === null) throw error;
+            // Concurrent pages sent at the old size fail together; only the first
+            // to report shrinks, the rest retry at the size it set.
+            limit = Math.min(limit, smaller);
+          }
+        }
+      }
+
+      // Every row of [start, end), paged at the current size.
+      async function fetchRange(start, end) {
+        const rows = [];
+        let offset = start;
+        while (offset < end) {
+          const page = await fetchPage(offset, end - offset);
+          if (page.rows.length === 0) throw new Error(label + ': empty page at offset ' + offset);
+          rows.push(...page.rows);
+          offset += page.rows.length;
+          loaded += page.rows.length;
+          onProgress(loaded, total);
+        }
+        return rows;
+      }
+
+      const first = await fetchPage(0, Infinity);
+      loaded = first.rows.length;
+      if (first.nextOffset === null) {
+        onProgress(loaded, loaded);
+        return first.rows;
+      }
+      if (first.rows.length === 0) throw new Error(label + ': empty first page with more rows pending');
+      if (first.totalRows === null) throw new Error(label + ': next_offset without total_rows');
+      total = first.totalRows;
+      onProgress(loaded, total);
+      if (limit === PAGE_LIMIT && first.rows.length === PAGE_LIMIT) {
+        const fitting = Math.floor(TARGET_PAGE_BYTES * first.rows.length / first.chars);
+        limit = Math.max(PAGE_LIMIT, Math.min(MAX_PAGE_ROWS, fitting));
+      }
+
+      if (Math.ceil((total - first.nextOffset) / limit) > MAX_PAGES) {
+        throw new Error(label + ': more than ' + MAX_PAGES + ' pages; results incomplete');
+      }
+      let cursor = first.nextOffset;
+      const pages = [];
+      async function worker() {
+        while (cursor < total) {
+          const start = cursor;
+          const end = Math.min(start + limit, total);
+          cursor = end;
+          try {
+            pages.push([start, await fetchRange(start, end)]);
+          } catch (error) {
+            failed = true;
+            throw error;
+          }
+        }
+      }
+      await Promise.all(Array.from({ length: PAGE_CONCURRENCY }, worker));
+      pages.sort((a, b) => a[0] - b[0]);
+      return first.rows.concat(...pages.map(p => p[1]));
+    }
+
+    // Query O and the coverage count each return exactly one row —
+    // no pagination needed, just one call and a column read.
+    async function fetchScalarRow(sql) {
+      const result = await callMcpWithWelcomeRetry(CALL_TOOL, {
+        name: 'dwh__execute__query',
+        arguments: { sql, format: 'ndjson', response_mode: 'inline', limit: 10 },
+      });
+      const { rows } = parseNdjson(unwrapEnvelope(unwrapResponse(result)));
+      return rows[0] || null;
+    }
+
+    async function fetchScalar(sql, columnName) {
+      const row = await fetchScalarRow(sql);
+      return row ? row[columnName] : null;
+    }
+
+    async function fetchOrphaned() {
+      const row = await fetchScalarRow(buildOrphanedSpasSql());
+      if (!row) return { count: 0, names: [] };
+      const names = Array.isArray(row.ORPHANED_SPA_NAMES) ? row.ORPHANED_SPA_NAMES.map(String) : [];
+      // matchedCompanies is the reconciliation figure: equity companies with at
+      // least one SPA match, counted straight off the join. null means the query
+      // did not return it, and the check below stays silent rather than guessing.
+      const mc = row.MATCHED_COMPANIES == null ? null : toInt(row.MATCHED_COMPANIES);
+      return { count: toInt(row.ORPHANED_SPAS) || 0, names, matchedCompanies: mc };
+    }
+
+    // ── SQL ───────────────────────────────────────────────────────────────────
+    // SQL is verbatim — do not retype or "clean up". A retyped string is
+    // how a UUID or join key silently corrupts.
+
+    // Query A — the main four-bucket audit. Identical to Mode B Step B1's query.
+    function buildAuditSql() {
+      return `WITH spa_issuers AS (SELECT ISSUER_NAME, EXECUTED_BY_ISSUER FROM (SELECT CASE WHEN TYPEOF(RAW_JSON:company:name) = 'OBJECT' AND RAW_JSON:company:name:value::STRING IS NOT NULL THEN RAW_JSON:company:name:value::STRING WHEN TYPEOF(RAW_JSON:company:name) = 'VARCHAR' THEN RAW_JSON:company:name::STRING ELSE ATTRIBUTES:name::STRING END AS ISSUER_NAME, CASE WHEN TYPEOF(RAW_JSON:company:executed_by_issuer) = 'OBJECT' AND TRY_TO_BOOLEAN(RAW_JSON:company:executed_by_issuer:value::VARCHAR) IS NOT NULL THEN TRY_TO_BOOLEAN(RAW_JSON:company:executed_by_issuer:value::VARCHAR) WHEN TYPEOF(RAW_JSON:company:executed_by_issuer) = 'BOOLEAN' THEN TRY_TO_BOOLEAN(RAW_JSON:company:executed_by_issuer::VARCHAR) ELSE ATTRIBUTES:executed_by_issuer::BOOLEAN END AS EXECUTED_BY_ISSUER FROM FUND_ADMIN.DOCUMENT_AI_RECORD WHERE FIRM_ID = '${FIRM_UUID}' AND DOCUMENT_TYPE = 'stock_purchase_agreement' AND RECORD_TYPE = 'company') WHERE ISSUER_NAME IS NOT NULL), norm_spa AS (SELECT ISSUER_NAME AS spa_name, TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(UPPER(ISSUER_NAME), ' *[(][^)]*[)].*$', '')), ' +(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?) +.*$', '')), '([ ,]+(INCORPORATED|INC|LLC|LTD|LIMITED|CORPORATION|CORP|L[.]P[.]|LLP|LP|PBC|PLC|CO[.]?|HOLDINGS? +COMPANY|HOLDINGS?|TECHNOLOGIES|TECHNOLOGY|TECH)[.]?)+ *$', '')), '[,.]', '')) AS name_norm, MAX(CASE WHEN EXECUTED_BY_ISSUER = TRUE THEN 1 ELSE 0 END) AS has_executed_spa FROM spa_issuers GROUP BY ISSUER_NAME), norm_investments_base AS (SELECT ISSUER_NAME, MAX(CASE WHEN ASSET_CLASS_TYPE = 'PREFERRED_EQUITY' THEN 1 ELSE 0 END) AS has_preferred, MAX(CASE WHEN ASSET_CLASS_TYPE = 'COMMON_EQUITY' THEN 1 ELSE 0 END) AS has_common, MIN(INVESTMENT_DATE) AS first_invested, SUM(CASE WHEN IS_FOREIGN_CURRENCY_INVESTMENT THEN BASE_CURRENCY_TOTAL_COST ELSE TOTAL_COST END) AS total_cost_basis, COUNT(DISTINCT CURRENCY_CODE) AS currency_count, MAX(CURRENCY_CODE) AS currency_code, TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(UPPER(ISSUER_NAME), ' *[(][^)]*[)].*$', '')), ' +(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?) +.*$', '')), '([ ,]+(INCORPORATED|INC|LLC|LTD|LIMITED|CORPORATION|CORP|L[.]P[.]|LLP|LP|PBC|PLC|CO[.]?|HOLDINGS? +COMPANY|HOLDINGS?|TECHNOLOGIES|TECHNOLOGY|TECH)[.]?)+ *$', '')), '[,.]', '')) AS name_norm, COALESCE(REGEXP_SUBSTR(ISSUER_NAME, '[(] *(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?)[ :]+([^)]+)[)]', 1, 1, 'ie', 3), IFF(REGEXP_LIKE(UPPER(TRIM(REGEXP_SUBSTR(ISSUER_NAME, '[(]([^)]+)[)]', 1, 1, 'e', 1))), '(.{0,2}|[0-9].*|SERIES.*|.*COMPANY|HELD .*|INVESTMENT .*|HOLDINGS?|GROUP|CAYMAN|BVI|PTY|DELAWARE|OFFSHORE|ONSHORE|FEEDER)'), NULL, REGEXP_SUBSTR(ISSUER_NAME, '[(]([^)]+)[)]', 1, 1, 'e', 1)), REGEXP_SUBSTR(ISSUER_NAME, '[ ,]+(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?)[ :]+([^(]+)', 1, 1, 'ie', 3)) AS alias_raw FROM FUND_ADMIN.AGGREGATE_INVESTMENTS WHERE FIRM_ID = '${FIRM_UUID}' GROUP BY ISSUER_NAME), norm_investments AS (SELECT ISSUER_NAME, has_preferred, has_common, first_invested, total_cost_basis, currency_count, currency_code, name_norm, 0 AS is_alias FROM norm_investments_base UNION ALL SELECT ISSUER_NAME, has_preferred, has_common, first_invested, total_cost_basis, currency_count, currency_code, TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(UPPER(alias_raw), '([ ,]+(INCORPORATED|INC|LLC|LTD|LIMITED|CORPORATION|CORP|L[.]P[.]|LLP|LP|PBC|PLC|CO[.]?|HOLDINGS? +COMPANY|HOLDINGS?|TECHNOLOGIES|TECHNOLOGY|TECH)[.]?)+ *$', '')), '[,.]', '')) AS name_norm, 1 AS is_alias FROM norm_investments_base WHERE alias_raw IS NOT NULL AND TRIM(alias_raw) <> ''), fuzzy_matched AS (SELECT i.ISSUER_NAME, i.has_preferred, i.has_common, i.first_invested, i.total_cost_basis, i.currency_count, i.currency_code, s.spa_name, s.has_executed_spa, ROW_NUMBER() OVER (PARTITION BY i.ISSUER_NAME ORDER BY JAROWINKLER_SIMILARITY(i.name_norm, s.name_norm) DESC NULLS LAST, s.has_executed_spa DESC, i.is_alias, s.spa_name) AS rn FROM norm_investments i LEFT JOIN norm_spa s ON JAROWINKLER_SIMILARITY(i.name_norm, s.name_norm) >= 90), best AS (SELECT * FROM fuzzy_matched WHERE rn = 1), labeled AS (SELECT CASE WHEN has_preferred = 0 AND has_common = 0 THEN '4. No SPA needed' WHEN spa_name IS NULL THEN '1. Missing SPA' WHEN has_executed_spa = 0 THEN '2. SPA not executed' ELSE '3. Executed SPA' END AS spa_bucket, ISSUER_NAME AS company, spa_name, first_invested, total_cost_basis, currency_count, currency_code FROM best) SELECT spa_bucket, company, spa_name, first_invested, total_cost_basis, currency_count, currency_code FROM labeled ORDER BY spa_bucket, total_cost_basis DESC NULLS LAST, company`;
+    }
+
+    // Query D — per-company SPA drill-down (batch, all companies). SPAS_JSON
+    // nests every SPA + purchaser breakdown as a compact JSON string, decoded by
+    // buildCompanies() below (short keys num/sc/td/ud/cc/ex/p for SPAs, n/t/sh/pp/a
+    // for purchasers).
+    function buildDrilldownSql() {
+      return `WITH gen_rec AS (SELECT EXTRACTION_ID, RECORD_TYPE, ATTRIBUTES, RAW_JSON, CREATED_AT FROM FUND_ADMIN.DOCUMENT_AI_RECORD WHERE FIRM_ID = '${FIRM_UUID}' AND DOCUMENT_TYPE = 'stock_purchase_agreement'), spa_docs AS (SELECT EXTRACTION_ID, ISSUER_NAME, EXECUTED_BY_ISSUER, CLOSING_DATE, CURRENCY_CODE, UPLOAD_DATE FROM (SELECT c.EXTRACTION_ID, CASE WHEN TYPEOF(c.RAW_JSON:company:name) = 'OBJECT' AND c.RAW_JSON:company:name:value::STRING IS NOT NULL THEN c.RAW_JSON:company:name:value::STRING WHEN TYPEOF(c.RAW_JSON:company:name) = 'VARCHAR' THEN c.RAW_JSON:company:name::STRING ELSE c.ATTRIBUTES:name::STRING END AS ISSUER_NAME, CASE WHEN TYPEOF(c.RAW_JSON:company:executed_by_issuer) = 'OBJECT' AND TRY_TO_BOOLEAN(c.RAW_JSON:company:executed_by_issuer:value::VARCHAR) IS NOT NULL THEN TRY_TO_BOOLEAN(c.RAW_JSON:company:executed_by_issuer:value::VARCHAR) WHEN TYPEOF(c.RAW_JSON:company:executed_by_issuer) = 'BOOLEAN' THEN TRY_TO_BOOLEAN(c.RAW_JSON:company:executed_by_issuer::VARCHAR) ELSE c.ATTRIBUTES:executed_by_issuer::BOOLEAN END AS EXECUTED_BY_ISSUER, TRY_TO_DATE(e.ATTRIBUTES:closing_dates[0]::STRING) AS CLOSING_DATE, IFF(REGEXP_LIKE(e.ATTRIBUTES:currency_code::STRING, '^[A-Z]{3}$'), e.ATTRIBUTES:currency_code::STRING, NULL) AS CURRENCY_CODE, c.CREATED_AT::DATE AS UPLOAD_DATE FROM gen_rec c LEFT JOIN gen_rec e ON e.EXTRACTION_ID = c.EXTRACTION_ID AND e.RECORD_TYPE = 'stock_purchase' WHERE c.RECORD_TYPE = 'company') WHERE ISSUER_NAME IS NOT NULL), gen_purch AS (SELECT EXTRACTION_ID, ATTRIBUTES:name::STRING AS PURCHASER_NAME, ATTRIBUTES:entity_type::STRING AS ENTITY_TYPE, ATTRIBUTES:share_class_name::STRING AS SHARE_CLASS_NAME, ATTRIBUTES:shares_purchased_by_cash::NUMBER AS SHARES_PURCHASED, ATTRIBUTES:price_per_share::NUMBER(38, 6) AS PRICE_PER_SHARE, ATTRIBUTES:total_amount_paid::NUMBER(38, 2) AS TOTAL_AMOUNT_PAID FROM gen_rec WHERE RECORD_TYPE = 'investor'), purchaser_rows AS (SELECT sd.ISSUER_NAME, DENSE_RANK() OVER (PARTITION BY sd.ISSUER_NAME ORDER BY sd.EXTRACTION_ID) AS spa_num, sd.CLOSING_DATE, sd.CURRENCY_CODE, sd.UPLOAD_DATE AS upload_date, gp.SHARE_CLASS_NAME, gp.PURCHASER_NAME, gp.ENTITY_TYPE, gp.SHARES_PURCHASED, gp.PRICE_PER_SHARE, gp.TOTAL_AMOUNT_PAID, sd.EXECUTED_BY_ISSUER FROM spa_docs sd LEFT JOIN gen_purch gp ON gp.EXTRACTION_ID = sd.EXTRACTION_ID AND (gp.ENTITY_TYPE IS NULL OR (gp.ENTITY_TYPE NOT ILIKE '%notice%' AND gp.ENTITY_TYPE NOT ILIKE '%law firm%'))), per_spa AS (SELECT ISSUER_NAME, spa_num, ANY_VALUE(CLOSING_DATE) AS transaction_date, ANY_VALUE(upload_date) AS upload_date, ANY_VALUE(CURRENCY_CODE) AS currency_code, ANY_VALUE(SHARE_CLASS_NAME) AS share_class, MAX(CASE WHEN EXECUTED_BY_ISSUER = TRUE THEN 1 ELSE 0 END) = 1 AS executed, ARRAY_AGG(OBJECT_CONSTRUCT('n', PURCHASER_NAME, 't', ENTITY_TYPE, 'sh', SHARES_PURCHASED, 'pp', PRICE_PER_SHARE, 'a', TOTAL_AMOUNT_PAID)) WITHIN GROUP (ORDER BY SHARES_PURCHASED DESC NULLS LAST, PURCHASER_NAME) AS purchasers FROM purchaser_rows GROUP BY ISSUER_NAME, spa_num) SELECT ISSUER_NAME, TO_JSON(ARRAY_AGG(OBJECT_CONSTRUCT('num', spa_num, 'sc', share_class, 'td', transaction_date, 'ud', upload_date, 'cc', currency_code, 'ex', executed, 'p', purchasers)) WITHIN GROUP (ORDER BY spa_num)) AS SPAS_JSON FROM per_spa GROUP BY ISSUER_NAME ORDER BY ISSUER_NAME`;
+    }
+
+    // Query E — fund / geography / SOI valuation enrichment. Optional: never let
+    // it fail the audit. IS_ACTIVE_INVESTMENT = TRUE scopes to positions with
+    // remaining value, so a fully-exited company returns no row (correctly
+    // degrading to funds=[], regionTag='—', soiValuation=null).
+    function buildEnrichmentSql() {
+      return `SELECT ISSUER_NAME AS COMPANY, ARRAY_AGG(DISTINCT FUND_NAME) WITHIN GROUP (ORDER BY FUND_NAME) AS FUNDS, MAX(GET(GET(TAGS_JSON, '  Region'), 0)::STRING) AS REGION_TAG, SUM(CASE WHEN IS_FOREIGN_CURRENCY_INVESTMENT THEN BASE_CURRENCY_REMAINING_VALUE ELSE REMAINING_VALUE END) AS SOI_VALUATION, COUNT(DISTINCT CURRENCY_CODE) AS SOI_CURRENCY_COUNT, MAX(CURRENCY_CODE) AS SOI_CURRENCY_CODE FROM FUND_ADMIN.AGGREGATE_INVESTMENTS WHERE FIRM_ID = '${FIRM_UUID}' AND IS_ACTIVE_INVESTMENT = TRUE GROUP BY ISSUER_NAME ORDER BY COMPANY`;
+    }
+
+    // Query T — live/exited status per company. Optional: disables the
+    // Live/Exited tabs on failure, never the whole audit.
+    //
+    // Deliberately spans EVERY asset class, not just priced equity. Query A's
+    // universe is every company in AGGREGATE_INVESTMENTS, and the "No SPA
+    // needed" bucket is by definition the part of it that ISN'T preferred or
+    // common equity — SAFEs, convertible notes, fund / LP positions, tokens,
+    // warrants. Scoping this query to PREFERRED_EQUITY / COMMON_EQUITY left
+    // every one of those companies out of the status map, and
+    // `passesStatusFilter` drops anything the map doesn't contain — so they
+    // vanished from BOTH the Live and the Exited tab. That is why "No SPA
+    // needed" counted correctly under All but read 0 under Live and 0 under
+    // Exited. Query T's scope must match Query A's, not a narrower one.
+    //
+    // GROUP BY returns one row per company, so ISSUER_NAME is a unique ORDER BY
+    // key: offset paging returns each row once only when the sort key is unique.
+    //
+    // `IS_ACTIVE_INVESTMENT IS NOT NULL` is load-bearing: a company whose
+    // positions carry no status at all stays absent from the map (unchanged
+    // behaviour) rather than folding to false and being mislabelled as exited.
+    function buildStatusSql() {
+      return `SELECT ISSUER_NAME, MAX(CASE WHEN IS_ACTIVE_INVESTMENT = TRUE THEN 1 ELSE 0 END) AS IS_ACTIVE_INVESTMENT FROM FUND_ADMIN.AGGREGATE_INVESTMENTS WHERE FIRM_ID = '${FIRM_UUID}' AND ISSUER_NAME IS NOT NULL AND IS_ACTIVE_INVESTMENT IS NOT NULL GROUP BY ISSUER_NAME ORDER BY ISSUER_NAME`;
+    }
+
+    // Query O — orphaned-SPA count + names (FYI pill). Scalar, single row, no
+    // pagination.
+    function buildOrphanedSpasSql() {
+      return `WITH norm_spa AS (SELECT ISSUER_NAME, TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(UPPER(ISSUER_NAME), ' *[(][^)]*[)].*$', '')), ' +(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?) +.*$', '')), '([ ,]+(INCORPORATED|INC|LLC|LTD|LIMITED|CORPORATION|CORP|L[.]P[.]|LLP|LP|PBC|PLC|CO[.]?|HOLDINGS? +COMPANY|HOLDINGS?|TECHNOLOGIES|TECHNOLOGY|TECH)[.]?)+ *$', '')), '[,.]', '')) AS name_norm FROM (SELECT ISSUER_NAME FROM (SELECT CASE WHEN TYPEOF(RAW_JSON:company:name) = 'OBJECT' AND RAW_JSON:company:name:value::STRING IS NOT NULL THEN RAW_JSON:company:name:value::STRING WHEN TYPEOF(RAW_JSON:company:name) = 'VARCHAR' THEN RAW_JSON:company:name::STRING ELSE ATTRIBUTES:name::STRING END AS ISSUER_NAME FROM FUND_ADMIN.DOCUMENT_AI_RECORD WHERE FIRM_ID = '${FIRM_UUID}' AND DOCUMENT_TYPE = 'stock_purchase_agreement' AND RECORD_TYPE = 'company') WHERE ISSUER_NAME IS NOT NULL) GROUP BY ISSUER_NAME), norm_inv_base AS (SELECT ISSUER_NAME, MAX(CASE WHEN ASSET_CLASS_TYPE IN ('PREFERRED_EQUITY', 'COMMON_EQUITY') THEN 1 ELSE 0 END) AS is_equity, TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(UPPER(ISSUER_NAME), ' *[(][^)]*[)].*$', '')), ' +(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?) +.*$', '')), '([ ,]+(INCORPORATED|INC|LLC|LTD|LIMITED|CORPORATION|CORP|L[.]P[.]|LLP|LP|PBC|PLC|CO[.]?|HOLDINGS? +COMPANY|HOLDINGS?|TECHNOLOGIES|TECHNOLOGY|TECH)[.]?)+ *$', '')), '[,.]', '')) AS name_norm, COALESCE(REGEXP_SUBSTR(ISSUER_NAME, '[(] *(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?)[ :]+([^)]+)[)]', 1, 1, 'ie', 3), IFF(REGEXP_LIKE(UPPER(TRIM(REGEXP_SUBSTR(ISSUER_NAME, '[(]([^)]+)[)]', 1, 1, 'e', 1))), '(.{0,2}|[0-9].*|SERIES.*|.*COMPANY|HELD .*|INVESTMENT .*|HOLDINGS?|GROUP|CAYMAN|BVI|PTY|DELAWARE|OFFSHORE|ONSHORE|FEEDER)'), NULL, REGEXP_SUBSTR(ISSUER_NAME, '[(]([^)]+)[)]', 1, 1, 'e', 1)), REGEXP_SUBSTR(ISSUER_NAME, '[ ,]+(D[.]?/?B[.]?/?A[.]?|F[.]?/?K[.]?/?A[.]?|N[.]?/?K[.]?/?A[.]?|A[.]?K[.]?A[.]?|FORMERLY( +KNOWN +AS)?)[ :]+([^(]+)', 1, 1, 'ie', 3)) AS alias_raw FROM FUND_ADMIN.AGGREGATE_INVESTMENTS WHERE FIRM_ID = '${FIRM_UUID}' GROUP BY ISSUER_NAME), norm_inv AS (SELECT ISSUER_NAME, is_equity, name_norm FROM norm_inv_base UNION ALL SELECT ISSUER_NAME, is_equity, TRIM(REGEXP_REPLACE(TRIM(REGEXP_REPLACE(UPPER(alias_raw), '([ ,]+(INCORPORATED|INC|LLC|LTD|LIMITED|CORPORATION|CORP|L[.]P[.]|LLP|LP|PBC|PLC|CO[.]?|HOLDINGS? +COMPANY|HOLDINGS?|TECHNOLOGIES|TECHNOLOGY|TECH)[.]?)+ *$', '')), '[,.]', '')) AS name_norm FROM norm_inv_base WHERE alias_raw IS NOT NULL AND TRIM(alias_raw) <> ''), matched AS (SELECT DISTINCT s.ISSUER_NAME FROM norm_spa s JOIN norm_inv i ON JAROWINKLER_SIMILARITY(s.name_norm, i.name_norm) >= 90), matched_inv AS (SELECT DISTINCT i.ISSUER_NAME FROM norm_inv i JOIN norm_spa s ON JAROWINKLER_SIMILARITY(i.name_norm, s.name_norm) >= 90 WHERE i.is_equity = 1) SELECT COUNT(DISTINCT ns.ISSUER_NAME) AS orphaned_spas, ARRAY_AGG(DISTINCT ns.ISSUER_NAME) WITHIN GROUP (ORDER BY ns.ISSUER_NAME) AS orphaned_spa_names, (SELECT COUNT(*) FROM matched_inv) AS matched_companies FROM norm_spa ns LEFT JOIN matched m ON ns.ISSUER_NAME = m.ISSUER_NAME WHERE m.ISSUER_NAME IS NULL`;
+    }
+
+    // Coverage scalar — required. If it fails, the whole audit errors (see
+    // bootstrap): a page that can compute buckets but not the headline coverage
+    // fraction would show a wrong or missing number rather than an honest error.
+    // (totalCompanies is derived from Query A's row count instead of a second
+    // scalar query — see the comment above buildAuditSql's call site.)
+    function buildCoverageSpaSql() {
+      return `SELECT COUNT(DISTINCT ISSUER_NAME) AS spa_companies FROM (SELECT CASE WHEN TYPEOF(RAW_JSON:company:name) = 'OBJECT' AND RAW_JSON:company:name:value::STRING IS NOT NULL THEN RAW_JSON:company:name:value::STRING WHEN TYPEOF(RAW_JSON:company:name) = 'VARCHAR' THEN RAW_JSON:company:name::STRING ELSE ATTRIBUTES:name::STRING END AS ISSUER_NAME FROM FUND_ADMIN.DOCUMENT_AI_RECORD WHERE FIRM_ID = '${FIRM_UUID}' AND DOCUMENT_TYPE = 'stock_purchase_agreement' AND RECORD_TYPE = 'company') WHERE ISSUER_NAME IS NOT NULL`;
+    }
+
+    // ── Transform ─────────────────────────────────────────────────────────────
+
+    const NULL_STRS = new Set(['', 'null', 'NULL', 'Null', '—', '-']);
+
+    function toFloat(v) {
+      if (v === null || v === undefined) return null;
+      const s = String(v).trim().replace(/,/g, '');
+      if (NULL_STRS.has(s)) return null;
+      const n = parseFloat(s);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function toInt(v) {
+      const n = toFloat(v);
+      return n === null ? null : Math.trunc(n);
+    }
+
+    function toBool(v) {
+      if (typeof v === 'boolean') return v;
+      if (v === null || v === undefined) return false;
+      return ['true', '1', 'yes', 't'].includes(String(v).trim().toLowerCase());
+    }
+
+    // Return an ISO-4217 code, or null when the extraction didn't yield one. The
+    // extractor occasionally emits prose instead of a code ("Canadian dollars",
+    // "GBP and USD"). Those are not safe to attach to an amount, so they degrade
+    // to null rather than being guessed at.
+    function cleanCurrency(v) {
+      if (v === null || v === undefined) return null;
+      const s = String(v).trim().toUpperCase();
+      if (NULL_STRS.has(s)) return null;
+      return (s.length === 3 && /^[A-Z]{3}$/.test(s)) ? s : null;
+    }
+
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Parses the first 10 chars as YYYY-MM-DD, mirroring Python's
+    // datetime.fromisoformat(s[:10]). Returns null on failure.
+    function parseIsoDatePrefix(s) {
+      const m = s.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const year = parseInt(m[1], 10), month = parseInt(m[2], 10), day = parseInt(m[3], 10);
+      if (month < 1 || month > 12) return null;
+      const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      const daysInMonth = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+      if (day < 1 || day > daysInMonth) return null;
+      return { year, month, day };
+    }
+
+    // `Mmm yyyy` (month-level — first invested standard).
+    function formatMonthYear(val) {
+      if (val === null || val === undefined) return '—';
+      const s = String(val).trim();
+      if (!s || NULL_STRS.has(s)) return '—';
+      const d = parseIsoDatePrefix(s);
+      if (!d) return s;
+      return MONTHS[d.month - 1] + ' ' + d.year;
+    }
+
+    // `Mmm D, yyyy` (day-level — transaction/upload dates).
+    function formatFullDate(val) {
+      if (val === null || val === undefined) return '—';
+      const s = String(val).trim();
+      if (!s || NULL_STRS.has(s)) return '—';
+      const d = parseIsoDatePrefix(s);
+      if (!d) return s;
+      return MONTHS[d.month - 1] + ' ' + d.day + ', ' + d.year;
+    }
+
+    // Query E assembly — funds array (dedupe/trim empties), regionTag defaulting
+    // to '—', soiValuation as float-or-null.
+    function buildEnrichmentLookup(enrichmentRows) {
+      const out = {};
+      for (const row of enrichmentRows) {
+        const company = (row.COMPANY || '').trim();
+        if (!company) continue;
+        const fundsRaw = row.FUNDS;
+        const regionRaw = (row.REGION_TAG || '').trim();
+        out[company] = {
+          funds: Array.isArray(fundsRaw) ? fundsRaw.map(f => String(f).trim()).filter(Boolean) : [],
+          regionTag: regionRaw ? regionRaw : '—',
+          soiValuation: toFloat(row.SOI_VALUATION),
+          soiCurrency: toInt(row.SOI_CURRENCY_COUNT) === 1 ? cleanCurrency(row.SOI_CURRENCY_CODE) : null,
+        };
+      }
+      return out;
+    }
+
+    // Query T assembly — a company is live if ANY of its positions is active; a
+    // realised tranche does not retire the company. Query T now folds that in
+    // SQL and emits one row per company, so this loop sees a single row each;
+    // the OR is kept because it stays correct either way.
+    function buildCompanyStatus(statusRows) {
+      const out = {};
+      for (const row of statusRows) {
+        const name = (row.ISSUER_NAME || '').trim();
+        if (!name) continue;
+        out[name] = (out[name] || false) || toBool(row.IS_ACTIVE_INVESTMENT);
+      }
+      return out;
+    }
+
+    // Query A assembly — group audit rows into the four bucket arrays, each
+    // sorted by cost basis DESC (null/zero last), then company name ASC. That
+    // tiebreaker is a genuine total ordering because Query A emits exactly one
+    // row per company (see the fuzzy_matched ORDER BY total-ordering note in
+    // references/text-audit.md — the same reasoning applies to this JS-side re-sort).
+    function buildBuckets(auditRows, enrichmentLookup) {
+      const BUCKET_KEY = {
+        '1. Missing SPA': 'missing',
+        '2. SPA not executed': 'unexecuted',
+        '3. Executed SPA': 'executed',
+        '4. No SPA needed': 'notNeeded',
+      };
+      const out = { missing: [], unexecuted: [], executed: [], notNeeded: [] };
+      for (const row of auditRows) {
+        const bucketLabel = (row.SPA_BUCKET || '').trim();
+        const bucketKey = BUCKET_KEY[bucketLabel];
+        if (!bucketKey) {
+          console.warn('unknown bucket label', JSON.stringify(bucketLabel), 'for', row.COMPANY);
+          continue;
+        }
+        const spaName = (row.SPA_NAME || '').trim();
+        const entry = {
+          company: (row.COMPANY || '').trim(),
+          firstInvested: formatMonthYear(row.FIRST_INVESTED),
+          costBasis: toFloat(row.TOTAL_COST_BASIS) || 0.0,
+          // null when the company's rows span more than one currency — render
+          // bare rather than stamping a total with a currency it isn't all in.
+          currency: toInt(row.CURRENCY_COUNT) === 1 ? cleanCurrency(row.CURRENCY_CODE) : null,
+        };
+        if (spaName) entry.drillDownKey = spaName;
+        const enrich = (enrichmentLookup || {})[entry.company] || {};
+        entry.funds = enrich.funds || [];
+        entry.regionTag = enrich.regionTag || '—';
+        entry.soiValuation = enrich.soiValuation !== undefined ? enrich.soiValuation : null;
+        entry.soiCurrency = enrich.soiCurrency !== undefined ? enrich.soiCurrency : null;
+        out[bucketKey].push(entry);
+      }
+      return out;
+    }
+
+    // Query D assembly — decode the short-key SPAS_JSON shape and enrich each
+    // company entry with bucket / firstInvested / costBasis from the audit rows
+    // so the drawer can render its summary header without a second lookup.
+    function buildCompanies(roundsRows, buckets) {
+      // Indexed under BOTH names a bucket row can carry: the investment-side
+      // `company` (Query A's fuzzy-matched ISSUER_NAME) and, when present, the
+      // SPA-side `drillDownKey` (Query A's SPA_NAME). Query D's rows are keyed
+      // by the SPA document's own issuer name — the same name `drillDownKey`
+      // carries — so a company whose SPA was matched under a different
+      // spelling ("Polaris Robotics" investment vs. "Polaris Robotics, Inc."
+      // SPA) still resolves its bucket/firstInvested/costBasis correctly
+      // instead of silently falling through to the ['', '—', 0.0] default.
+      const companyMeta = {};
+      for (const bucketKey of Object.keys(buckets)) {
+        for (const row of buckets[bucketKey]) {
+          const meta = [bucketKey, row.firstInvested, row.costBasis, row.currency];
+          companyMeta[row.company] = meta;
+          if (row.drillDownKey) companyMeta[row.drillDownKey] = meta;
+        }
+      }
+
+      const out = {};
+      for (const row of roundsRows) {
+        const company = (row.ISSUER_NAME || '').trim();
+        if (!company) continue;
+        const spasRaw = row.SPAS_JSON;
+        if (!spasRaw || (typeof spasRaw === 'string' && NULL_STRS.has(spasRaw.trim()))) continue;
+
+        let spasData;
+        try {
+          spasData = typeof spasRaw === 'string' ? JSON.parse(spasRaw) : spasRaw;
+        } catch (e) {
+          console.warn('could not parse SPAS_JSON for ' + company, e);
+          continue;
+        }
+        if (!Array.isArray(spasData)) continue;
+
+        const spas = [];
+        for (const spa of spasData) {
+          const purchasers = [];
+          // Bracket-quoted access, not dot notation — these are the wire
+          // short keys the SQL's OBJECT_CONSTRUCT emits ('num'/'sc'/'td'/
+          // 'ud'/'cc'/'ex'/'p', 'n'/'t'/'sh'/'pp'/'a'), so the contract with
+          // the SQL side stays a literal, greppable string on both ends.
+          for (const p of spa['p'] || []) {
+            purchasers.push({
+              name: p['n'] || '',
+              entityType: p['t'] || '—',
+              shares: toInt(p['sh']),
+              pricePerShare: toFloat(p['pp']),
+              amountPaid: toFloat(p['a']),
+            });
+          }
+          spas.push({
+            num: toInt(spa['num']) || 0,
+            shareClass: spa['sc'] || '—',
+            transactionDate: formatFullDate(spa['td']),
+            uploadDate: formatFullDate(spa['ud']),
+            // null when the document stated no currency. Never coerce to a
+            // default — the renderer marks these amounts as unstated.
+            currency: cleanCurrency(spa['cc']),
+            executed: toBool(spa['ex']),
+            purchasers,
+          });
+        }
+
+        const meta = companyMeta[company] || ['', '—', 0.0, null];
+        out[company] = {
+          bucket: meta[0] || 'missing',
+          firstInvested: meta[1],
+          costBasis: meta[2],
+          currency: meta[3] || null,
+          spas,
+        };
+      }
+      return out;
+    }
+
+    // ── Bootstrap ─────────────────────────────────────────────────────────────
+
+    async function bootstrap() {
+      if (!FIRM_UUID) {
+        showError('This report is missing its firm. Re-run the SPA audit skill to rebuild it.');
+        return;
+      }
+      if (!CARTA_MCP_SERVER) {
+        showError('This report is missing its Carta connection. Re-run the SPA audit skill to rebuild it.');
+        return;
+      }
+
+      // Pin firm context before any query. The warehouse views are firm-scoped
+      // secure views, so an unpinned or wrong context returns zero rows rather
+      // than an error — which would render as "fully covered" or "no SPAs" and
+      // read as fact.
+      try {
+        const contextResult = await callMcpWithWelcomeRetry(SET_CONTEXT_TOOL, { firm_id: FIRM_UUID });
+        if (contextResult && contextResult.isError) {
+          throw new Error(errorText(contextResult) || '<no message>');
+        }
+      } catch (error) {
+        showError(
+          'You may not have access to ' + FIRM_NAME + ' in Carta, or your session has expired. ' +
+          'Try reloading; if it keeps happening, contact your Carta representative.',
+          error.message
+        );
+        return;
+      }
+
+      let auditRows, drilldownRows, enrichmentRows, statusRows, orphaned, coverageSpa;
+      try {
+        const loadingMessage = 'Loading SPA coverage data from Carta…';
+        setLoadingStatus(loadingMessage);
+        const progress = loadProgress(['Query A', 'Query D', 'Query E', 'Query T'], loadingMessage);
+        // Query A, D, and the coverage scalar are required — a failure on any
+        // of them errors the whole page (below). Query E, T, and O each
+        // degrade to a safe default on failure and never fail the audit.
+        [auditRows, drilldownRows, enrichmentRows, statusRows, orphaned, coverageSpa] = await Promise.all([
+          fetchAllRows(buildAuditSql, 'Query A', progress('Query A')),
+          fetchAllRows(buildDrilldownSql, 'Query D', progress('Query D')),
+          fetchAllRows(buildEnrichmentSql, 'Query E', progress('Query E')).catch(err => {
+            console.warn('enrichment query failed; funds/geography/SOI valuation disabled', err);
+            return [];
+          }),
+          fetchAllRows(buildStatusSql, 'Query T', progress('Query T')).catch(err => {
+            console.warn('status query failed; Live/Exited filter disabled', err);
+            return [];
+          }),
+          fetchOrphaned().catch(err => {
+            console.warn('orphaned-SPA query failed; FYI pill disabled', err);
+            return { count: 0, names: [], matchedCompanies: null };
+          }),
+          fetchScalar(buildCoverageSpaSql(), 'SPA_COMPANIES'),
+        ]);
+      } catch (error) {
+        showError(
+          "Couldn't load your SPA coverage data just now. Try reloading in a moment. " +
+          'If it keeps happening, ask Claude to re-publish this audit as it is, or contact your Carta representative.',
+          error.message
+        );
+        return;
+      }
+
+      // Zero rows here is ambiguous — no SPA-relevant investments on file, or a
+      // firm context that resolved to nothing. Say both rather than asserting
+      // the first.
+      if (auditRows.length === 0) {
+        showError(
+          'No SPA documents were found for ' + FIRM_NAME + '. Either no stock purchase ' +
+          'agreements have been uploaded yet, or your account does not have access to ' +
+          "this firm's documents."
+        );
+        return;
+      }
+
+      setLoadingStatus('Building your report…');
+
+      const enrichmentLookup = buildEnrichmentLookup(enrichmentRows);
+      const buckets = buildBuckets(auditRows, enrichmentLookup);
+      const companies = buildCompanies(drilldownRows, buckets);
+      const companyStatus = statusRows.length ? buildCompanyStatus(statusRows) : null;
+
+      const now = new Date();
+      const generatedAt = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      DATA = {
+        meta: {
+          firmId: FIRM_UUID,
+          firmName: FIRM_NAME,
+          firmCartaId: FIRM_CARTA_ID,
+          generatedAt,
+        },
+        coverage: {
+          // One audit row per distinct ISSUER_NAME (see buildAuditSql), matching
+          // a separate COUNT(DISTINCT ISSUER_NAME) query — except GROUP BY folds
+          // every NULL ISSUER_NAME into one row, which COUNT(DISTINCT) excludes.
+          // Filter it out here the same way buildStatusSql's SQL already does
+          // for the identical table.
+          totalCompanies: auditRows.filter(r => (r.COMPANY || '').trim()).length,
+          spaCompanies: toInt(coverageSpa) || 0,
+          orphanedSpas: (orphaned && orphaned.count) || 0,
+          orphanedSpaNames: (orphaned && orphaned.names) || [],
+          matchedCompanies: orphaned && orphaned.matchedCompanies != null
+            ? orphaned.matchedCompanies
+            : null,
+        },
+        buckets,
+        companies,
+      };
+      if (companyStatus) DATA.companyStatus = companyStatus;
+      // byCostBasis reads valueCurrency(), which reads DATA.buckets.
+      for (const key of Object.keys(buckets)) buckets[key].sort(byCostBasis);
+
+      computeDerivedState();
+
+      renderHeader();
+      renderStatusFilterBar();
+      renderMetricsGrid();
+      renderCoverageBar();
+      renderUploadCta();
+      renderFilterBar();
+      renderFundFilter();
+      renderGeographyFilter();
+      renderMainTable();
+      renderFooterNote();
+      renderPageFooter();
+      showContent();
+    }
+
+    // ── UI layer ────────────────────────────────────────────────────────────
+    // All render functions below read from DATA, which bootstrap() assembles
+    // before calling any of them. ALL_FUNDS, ALL_REGIONS, HAS_SOI_VALUATION,
+    // and COLUMNS are computed once in computeDerivedState() for the same reason.
+
+    // ---------- Formatters ----------
+    // Cost basis and SOI valuation carry the holding's own CURRENCY_CODE;
+    // BASE_CURRENCY_CODE is not used because it reads USD or NULL on some
+    // foreign rows. fmtMoneyIn() stamps it; fmtMoney()
+    // stays bare and is used where no currency is in hand — including a company
+    // whose own rows span more than one, which must never be stamped with any
+    // single code. Still never assume USD.
+    // Firm-level totals (stat tiles, coverage bar) never add amounts in
+    // different currencies. They sum only the companies whose cost basis is in
+    // the currency most companies carry; a company in another currency, or
+    // whose own rows span currencies, is left out. Adding one IDR holding into a USD total can lift
+    // a 47% coverage figure to 99%.
+    let VALUE_CCY;
+    function valueCurrency() {
+        if (VALUE_CCY !== undefined) return VALUE_CCY;
+        const counts = {};
+        for (const key of Object.keys(DATA.buckets || {})) {
+            for (const r of DATA.buckets[key] || []) {
+                if (r.costBasis && r.currency) counts[r.currency] = (counts[r.currency] || 0) + 1;
+            }
+        }
+        const ranked = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+        VALUE_CCY = ranked.length ? ranked[0] : null;
+        return VALUE_CCY;
+    }
+    function inValueCurrency(r, ccyKey = 'currency') { const c = valueCurrency(); return c !== null && r[ccyKey] === c; }
+    // Amount order that never ranks one currency against another: value-
+    // currency companies first, then the rest grouped by currency, each group
+    // largest first, ties by company name.
+    const AMOUNT_CURRENCY = { costBasis: 'currency', soiValuation: 'soiCurrency' };
+    function byAmount(key) {
+        const ccyKey = AMOUNT_CURRENCY[key];
+        const inValue = r => inValueCurrency(r, ccyKey);
+        return (a, b) => (inValue(b) - inValue(a))
+            || (a[ccyKey] || '').localeCompare(b[ccyKey] || '')
+            || ((b[key] || 0) - (a[key] || 0))
+            || a.company.localeCompare(b.company);
+    }
+    const byCostBasis = byAmount('costBasis');
+
+    function fmtMoneyIn(n, ccy) {
+        const bare = fmtMoney(n);
+        if (!ccy || bare === '—') return bare;
+        const sym = CCY_SYMBOL[ccy];
+        return sym ? sym + bare : ccy + ' ' + bare;
+    }
+    const CCY_SYMBOL = { USD: '$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'CA$', AUD: 'A$', CHF: 'CHF ', INR: '₹' };
+    function fmtMoney(n) {
+        if (n === null || n === undefined) return '—';
+        if (n === 0) return '0';
+        return Math.round(n).toLocaleString('en-US');
+    }
+    function fmtPrice(n) {
+        if (n === null || n === undefined) return '—';
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtNum(n) {
+        if (n === null || n === undefined) return '—';
+        return n.toLocaleString('en-US');
+    }
+    // Compact variants — used in the drawer to keep the Shares / Amount paid
+    // columns narrow. Full-precision value is surfaced via a `title` tooltip.
+    function compactSuffix(n) {
+        const abs = Math.abs(n);
+        if (abs >= 1e9) return [n / 1e9, 'B'];
+        if (abs >= 1e6) return [n / 1e6, 'M'];
+        if (abs >= 1e3) return [n / 1e3, 'K'];
+        return [n, ''];
+    }
+    function trim1(x) { return x.toFixed(1).replace(/\.0$/, ''); }
+    function fmtMoneyCompact(n) {
+        if (n === null || n === undefined) return '—';
+        if (n === 0) return '0';
+        const [v, suf] = compactSuffix(n);
+        return suf ? trim1(v) + suf : Math.round(v).toLocaleString('en-US');
+    }
+    function fmtNumCompact(n) {
+        if (n === null || n === undefined) return '—';
+        const [v, suf] = compactSuffix(n);
+        return suf ? trim1(v) + suf : Math.round(v).toLocaleString('en-US');
+    }
+    // SPA amounts are denominated in whatever currency the document stated, so
+    // they render with an explicit code rather than a hardcoded '$'. A null
+    // code means the document named no currency: show the bare number and let
+    // the caller footnote it, rather than implying one.
+    function ccyTag(ccy) { return ccy ? ' ' + ccy : '*'; }
+    function fmtAmountCcy(n, ccy) {
+        if (n === null || n === undefined) return '—';
+        return Math.round(n).toLocaleString('en-US') + ccyTag(ccy);
+    }
+    // Seed-stage prices run to four or five decimals ($0.05071); cents alone
+    // would show many of them as 0.05 or 0.00.
+    function fmtPriceCcy(n, ccy) {
+        if (n === null || n === undefined) return '—';
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: Math.abs(n) < 1 ? 6 : 4 }) + ccyTag(ccy);
+    }
+    function fmtAmountCcyCompact(n, ccy) {
+        if (n === null || n === undefined) return '—';
+        if (n === 0) return '0' + ccyTag(ccy);
+        const [v, suf] = compactSuffix(n);
+        return (suf ? trim1(v) + suf : Math.round(v).toLocaleString('en-US')) + ccyTag(ccy);
+    }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function escAttr(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+    }
+
+    // ---------- External links ----------
+    // Cowork Live Artifacts run in a real browser context, so a plain
+    // window.open() works — no save-server / POST /open-url plumbing needed
+    // (that existed only to escape the Claude Desktop preview pane's sandbox).
+    function openExternal(url) {
+        window.open(url, '_blank');
+    }
+
+    // ---------- Bucket metadata ----------
+    // Four bucket tiles.
+    const BUCKETS = [
+        { key: 'executed',   label: 'Executed',   filterLabel: 'Executed SPA',     icon: '✓', cardClass: 'bucket-executed',   muted: true  },
+        { key: 'unexecuted', label: 'Unexecuted', filterLabel: 'SPA not executed', icon: '○', cardClass: 'bucket-unexecuted', muted: false },
+        { key: 'missing',    label: 'Missing',    filterLabel: 'Missing SPA',      icon: '✕', cardClass: 'bucket-missing',    muted: false },
+        { key: 'notNeeded',  label: 'No SPA Needed', filterLabel: 'No SPA needed', icon: '—', cardClass: 'bucket-not-needed', muted: true,
+          helpText: 'Covers investments that don\'t use Stock Purchase Agreements: SAFEs, convertible notes, fund / LP positions, tokens, and warrants. These have their own document types and don\'t need an SPA on file. SAFEs and convertible notes will move into a different bucket if and when they convert into preferred or common equity.' },
+    ];
+
+    // ---------- Status filter (All / Live / Exited) ----------
+    let STATUS_FILTER = 'all';
+
+    function passesStatusFilter(companyName) {
+        if (STATUS_FILTER === 'all') return true;
+        const s = DATA.companyStatus;
+        if (!s || !(companyName in s)) return false;
+        return STATUS_FILTER === 'live' ? s[companyName] === true : s[companyName] === false;
+    }
+
+    function filteredBucketRows(b) {
+        const rows = DATA.buckets[b.key] || [];
+        if (STATUS_FILTER === 'all' || !DATA.companyStatus) return rows;
+        return rows.filter(r => passesStatusFilter(r.company));
+    }
+
+    function filteredBucketRowsByKey(key) {
+        const b = BUCKETS.find(bkt => bkt.key === key);
+        return b ? filteredBucketRows(b) : [];
+    }
+
+    function bucketCount(b) {
+        return filteredBucketRows(b).length;
+    }
+
+    // ---------- Header (firm name + unmatched-SPA pill) ----------
+    function renderHeader() {
+        const m = DATA.meta;
+        const c = DATA.coverage;
+        const orphaned = c.orphanedSpas || 0;
+        const orphanedNames = c.orphanedSpaNames || [];
+        const orphanWord = orphaned === 1 ? 'SPA' : 'SPAs';
+        const orphanedPill = orphaned > 0
+            ? ' · <span class="orphaned-pill has-tooltip" tabindex="0" aria-describedby="orphaned-tooltip">' +
+                '<span class="orphaned-pill-icon" aria-hidden="true">ⓘ</span>' +
+                '<span class="orphaned-pill-text">' + orphaned + ' unmatched ' + orphanWord + '</span>' +
+                '<span class="tooltip" id="orphaned-tooltip" role="tooltip">' +
+                    orphaned + ' ' + orphanWord + ' on file couldn\'t be linked to a portfolio company. ' +
+                    'Typically name mismatches (e.g. SPA filed under "Acme Holdings Inc." vs. investment recorded as "Acme"), ' +
+                    'parent vs. subsidiary entities, or SPAs uploaded for investments not yet booked. ' +
+                    'Compare names in your portfolio against the source SPA documents to reconcile.' +
+                    (orphanedNames.length > 0
+                        ? '<ul style="margin:6px 0 0;padding-left:14px;list-style:disc;">' +
+                            orphanedNames.map(n => '<li>' + esc(n) + '</li>').join('') +
+                          '</ul>'
+                        : '') +
+                '</span>' +
+              '</span>'
+            : '';
+        // Coverage itself is shown in the "Coverage by cost basis" section
+        // below. The unmatched-SPA FYI pill (when present) surfaces as its own
+        // line beneath the title.
+        const fyiPills = orphanedPill.replace(/^ · /, '');
+        const fyiLine = fyiPills ? '<div class="header-fyi">' + fyiPills + '</div>' : '';
+        document.getElementById('page-header').innerHTML =
+            '<h1>SPA Audit</h1>' +
+            '<p>' + esc(m.firmName) + ' · Data as of ' + esc(m.generatedAt) + '</p>' + fyiLine;
+    }
+
+    // ---------- Stat tiles — one per bucket ----------
+    // Four tiles in a single auto-fit row. Gap buckets (Missing / Unexecuted)
+    // read at full visual weight; the trailing two (Executed / No SPA needed)
+    // use muted styling so the user's eye lands on the gaps first.
+    function bucketTotal(key) {
+        return filteredBucketRowsByKey(key).filter(r => inValueCurrency(r)).reduce((s, r) => s + (r.costBasis || 0), 0);
+    }
+    function renderMetricsGrid() {
+        // Grand total across all buckets — each tile's cost basis is shown as
+        // a share of this, rather than an absolute dollar figure.
+        const grandTotal = BUCKETS.reduce((s, b) => s + bucketTotal(b.key), 0);
+        const html = BUCKETS.map((b, i) => {
+            const count = bucketCount(b);
+            const total = bucketTotal(b.key);
+            let sub = '';
+            // grandTotal is 0 when no company carries the value currency, and
+            // then there is no share to show.
+            if (grandTotal > 0 && filteredBucketRows(b).length > 0) {
+                sub = (total / grandTotal * 100).toFixed(1) + '% of ' + valueCurrency() + ' cost basis';
+            }
+            // Optional info icon + hover tooltip — used by tiles whose label
+            // doesn't fully convey what's in the bucket (notably "No SPA
+            // Needed" which covers SAFEs / convertibles / fund LPs / tokens).
+            const helpIcon = b.helpText
+                ? ' <span class="help-icon has-tooltip" tabindex="0" aria-describedby="tile-help-' + b.key + '">' +
+                    'ⓘ' +
+                    '<span class="tooltip tooltip--tile" id="tile-help-' + b.key + '" role="tooltip">' + esc(b.helpText) + '</span>' +
+                  '</span>'
+                : '';
+            return '<div class="metric-card ' + b.cardClass + (b.muted ? ' metric-card--muted' : '') + '">' +
+                '<div class="metric-label">' + b.icon + ' ' + esc(b.label) + helpIcon + '</div>' +
+                '<div class="metric-value">' + count + '</div>' +
+                (sub ? '<div class="metric-sub">' + sub + '</div>' : '') +
+            '</div>';
+        }).join('');
+        document.getElementById('metrics-grid').innerHTML = html;
+    }
+
+    // ---------- Coverage bar — stacked bar with by-value / by-count toggle ----------
+    let BAR_MODE = 'weight'; // 'weight' | 'count'
+    function setBarMode(mode) { BAR_MODE = mode; renderCoverageBar(); }
+
+    function renderCoverageBar() {
+        const grand = BUCKETS.reduce((s, b) => s + bucketTotal(b.key), 0);
+        const totalCos = BUCKETS.reduce((s, b) => s + filteredBucketRows(b).length, 0);
+        if (totalCos === 0) { document.getElementById('coverage-bar').innerHTML = ''; return; }
+
+        const coveredVal = bucketTotal('executed') + bucketTotal('unexecuted');
+        // Priced-equity only, matching the by-count denominator below — cost
+        // basis in "No SPA Needed" (SAFEs, convertible notes, fund LPs) isn't
+        // part of the population this stat measures coverage over.
+        const equityGrand = grand - bucketTotal('notNeeded');
+        const valuePct = equityGrand > 0 ? coveredVal / equityGrand * 100 : 0;
+
+        const covered = filteredBucketRowsByKey('executed').length + filteredBucketRowsByKey('unexecuted').length;
+        const notNeededCount = filteredBucketRowsByKey('notNeeded').length;
+        const equityCos = totalCos - notNeededCount;
+        const countPct = equityCos > 0 ? Math.round(covered / equityCos * 100) : 0;
+
+        const ORDER = [
+            { key: 'executed',   label: 'Executed' },
+            { key: 'unexecuted', label: 'Unexecuted' },
+            { key: 'missing',    label: 'Missing' },
+            { key: 'notNeeded',  label: 'No SPA needed' },
+        ];
+
+        // No value-currency amount in view: there are no value figures, but the
+        // count coverage still holds.
+        const hasValue = grand > 0;
+        const useCount = BAR_MODE === 'count' || !hasValue;
+        const totalForBar = useCount ? totalCos : grand;
+
+        let segs = '', legend = '';
+        ORDER.forEach(o => {
+            const v = useCount ? filteredBucketRowsByKey(o.key).length : bucketTotal(o.key);
+            if (v <= 0) return;
+            const p = v / totalForBar * 100;
+            const titleAttr = useCount
+                ? escAttr(o.label + ': ' + v + ' companies (' + p.toFixed(1) + '%)')
+                : escAttr(o.label + ': ' + fmtMoneyIn(v, valueCurrency()) + ' (' + p.toFixed(1) + '%)');
+            segs += '<div class="coverage-bar-seg ' + o.key + '" style="width:' + p + '%" title="' + titleAttr + '"></div>';
+            legend += '<span class="item"><span class="swatch ' + o.key + '"></span>' +
+                esc(o.label) + ' ' + p.toFixed(1) + '%</span>';
+        });
+
+        const headerValue = useCount
+            ? countPct + '% of companies covered'
+            : valuePct.toFixed(1) + '% of ' + valueCurrency() + ' cost basis covered';
+
+        const toggleHtml =
+            '<div class="bar-mode-toggle">' +
+                (hasValue ? '<button class="bar-mode-btn' + (!useCount ? ' active' : '') + '" onclick="setBarMode(\'weight\')" type="button">By value</button>' : '') +
+                '<button class="bar-mode-btn' + (useCount ? ' active' : '') + '" onclick="setBarMode(\'count\')" type="button">By count</button>' +
+            '</div>';
+
+        document.getElementById('coverage-bar').innerHTML =
+            '<div class="coverage-bar-head">' +
+                '<span class="label">Coverage</span>' +
+                toggleHtml +
+                '<span class="value">' + headerValue + '</span>' +
+            '</div>' +
+            '<div class="coverage-bar-track">' + segs + '</div>' +
+            '<div class="coverage-legend">' + legend + '</div>';
+    }
+
+    // ---------- Upload CTAs — softer, action-oriented, split by gap type ----------
+    // Reconciliation check. The unmatched-SPA count and the buckets reach "does
+    // this company have an SPA?" down two independent paths — the first off the
+    // join directly, the second through a ranked LEFT JOIN. They must agree on
+    // how many equity companies have a SPA. When they don't, the buckets are the
+    // ones understating coverage, and a silent disagreement reads as a genuine
+    // coverage gap. ML-4384 was exactly this: 143 companies matched, 73 shown.
+    // Compare UNFILTERED bucket totals — filteredBucketRowsByKey() honours the
+    // Live/Exited tabs and search box, which would make this fire spuriously.
+    function reconcileMismatch() {
+        const expected = DATA.coverage && DATA.coverage.matchedCompanies;
+        if (expected == null) return null;   // check unavailable, stay silent
+        const shown = ((DATA.buckets.executed || []).length)
+                    + ((DATA.buckets.unexecuted || []).length);
+        return expected === shown ? null : { expected: expected, shown: shown };
+    }
+
+    function renderUploadCta() {
+        const missing = filteredBucketRowsByKey('missing').length;
+        const unexecuted = filteredBucketRowsByKey('unexecuted').length;
+        const el = document.getElementById('upload-cta');
+        const mismatch = reconcileMismatch();
+        if (missing === 0 && unexecuted === 0 && !mismatch) {
+            el.innerHTML = '';
+            return;
+        }
+        const m = DATA.meta;
+        const docsUrl = CARTA_BASE_URL + '/investors/firm/' + esc(m.firmCartaId) + '/portfolio/documents/';
+        let html = '<div class="cta-row">';
+
+        if (mismatch) {
+            const diff = mismatch.expected - mismatch.shown;
+            const companyWord = Math.abs(diff) === 1 ? 'company' : 'companies';
+            html +=
+                '<div class="cta-card cta-card--reconcile">' +
+                    '<div class="cta-card-body">' +
+                        '<div class="cta-card-title">These counts don\u2019t reconcile</div>' +
+                        '<div class="cta-card-text">' +
+                            '<strong>' + mismatch.expected + '</strong> portfolio ' +
+                            (mismatch.expected === 1 ? 'company matches' : 'companies match') +
+                            ' an SPA on file, but only <strong>' + mismatch.shown + '</strong> ' +
+                            (mismatch.shown === 1 ? 'is' : 'are') + ' shown with one' +
+                            (diff > 0
+                                ? ' \u2014 so SPA coverage below is understated by about ' +
+                                  Math.abs(diff) + ' ' + companyWord + '.'
+                                : '.') +
+                            ' Treat the coverage figures as unreliable and report this.' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        if (missing > 0) {
+            const companyWord = missing === 1 ? 'company' : 'companies';
+            html +=
+                '<div class="cta-card cta-card--missing">' +
+                    '<div class="cta-card-body">' +
+                        '<div class="cta-card-title">Close the coverage gap</div>' +
+                        '<div class="cta-card-text">Upload Stock Purchase Agreements for ' +
+                            '<strong>' + missing + ' ' + companyWord + '</strong> ' +
+                            'missing an SPA: drop the files into this chat, or upload them in Carta. ' +
+                            'Unlocks co-investor analysis and more downstream skills.</div>' +
+                    '</div>' +
+                    '<button type="button" class="cta-card-action" onclick="openExternal(\'' + escAttr(docsUrl) + '\')">' +
+                        'Upload in Carta <span aria-hidden="true">↗</span>' +
+                    '</button>' +
+                '</div>';
+        }
+
+        if (unexecuted > 0) {
+            const spaWord = unexecuted === 1 ? 'SPA is' : 'SPAs are';
+            html +=
+                '<div class="cta-card cta-card--unexecuted">' +
+                    '<div class="cta-card-body">' +
+                        '<div class="cta-card-title">Get executed copies on file</div>' +
+                        '<div class="cta-card-text"><strong>' + unexecuted + ' ' + spaWord + '</strong> ' +
+                            'marked unexecuted. If you already have a signed copy, drop it into this chat or upload it in Carta. If not, follow up with the issuer to get it signed.</div>' +
+                    '</div>' +
+                    '<button type="button" class="cta-card-action cta-card-action--secondary" onclick="openExternal(\'' + escAttr(docsUrl) + '\')">' +
+                        'Upload in Carta <span aria-hidden="true">↗</span>' +
+                    '</button>' +
+                '</div>';
+        }
+
+        html += '</div>';
+        el.innerHTML = html;
+    }
+
+    // ---------- Filter pills + search + sort state ----------
+    let ACTIVE_FILTER = 'all';
+    let SEARCH_QUERY = '';
+    // Default sort: cost basis descending (matches what most users want first)
+    let SORT_KEY = 'costBasis';
+    let SORT_DIR = 'desc';
+
+    // Enrichment-backed filters and columns only render when they have something
+    // to show. A dropdown with one option can't narrow anything and a column
+    // that's empty for every company is noise, so both stay hidden — which also
+    // covers Query E being skipped entirely (no funds, no regions, no SOI values).
+    function eachRow(fn) {
+        Object.values(DATA.buckets).forEach(arr => arr.forEach(fn));
+    }
+
+    // Fund multi-select filter (needs 2+ funds to be able to narrow anything).
+    // Geography multi-select filter (needs 2+ populated region tags).
+    // SOI valuation column — hidden when no company has a value.
+    //
+    // These three, plus COLUMNS below, start empty and are filled in by
+    // computeDerivedState() — called once, right after DATA is assembled,
+    // before the first render.
+    let FUND_FILTER = [];       // empty = all funds shown
+    let ALL_FUNDS = [];
+    let GEOGRAPHY_FILTER = [];  // empty = all regions shown
+    let ALL_REGIONS = [];
+    let HAS_SOI_VALUATION = false;
+
+    // Sortable column definitions — keys must match row field names from the
+    // buildBuckets/buildCompanies transform above.
+    const BASE_COLUMNS = [
+        { key: 'rowNum',        label: '#',              align: 'left',  sortable: false },
+        { key: 'company',       label: 'Company',        align: 'left',  sortable: true,  type: 'string' },
+        { key: 'bucketKey',     label: 'Status',         align: 'left',  sortable: true,  type: 'bucket' },
+        { key: 'firstInvested', label: 'First invested', align: 'left',  sortable: true,  type: 'date' },
+        { key: 'costBasis',     label: 'Cost basis',     align: 'right', sortable: true,  type: 'number' },
+        { key: 'soiValuation',  label: 'SOI valuation',  align: 'right', sortable: true,  type: 'number' },
+    ];
+    let COLUMNS = BASE_COLUMNS.filter(c => c.key !== 'soiValuation');
+
+    function computeDerivedState() {
+        const fundsSet = new Set();
+        const regionsSet = new Set();
+        let hasSoi = false;
+        eachRow(r => {
+            (r.funds || []).forEach(f => fundsSet.add(f));
+            if (r.regionTag && r.regionTag !== '—') regionsSet.add(r.regionTag.trim());
+            if (r.soiValuation !== null && r.soiValuation !== undefined) hasSoi = true;
+        });
+        ALL_FUNDS = Array.from(fundsSet).sort();
+        ALL_REGIONS = Array.from(regionsSet).sort();
+        HAS_SOI_VALUATION = hasSoi;
+        COLUMNS = BASE_COLUMNS.filter(c => c.key !== 'soiValuation' || HAS_SOI_VALUATION);
+    }
+
+    // Used for bucket-status sort ordering (lower = listed higher when ASC)
+    const BUCKET_ORDER = { missing: 0, unexecuted: 1, executed: 2, notNeeded: 3 };
+
+    function renderStatusFilterBar() {
+        const s = DATA.companyStatus;
+        // Query T is optional. Without it the Live/Exited tabs would show 0 and
+        // filter the table to nothing, so render no bar when status is absent.
+        if (!s || Object.keys(s).length === 0) {
+            document.getElementById('status-bar').innerHTML = '';
+            return;
+        }
+        const allCount = Object.keys(s).length;
+        const liveCount = Object.values(s).filter(v => v === true).length;
+        const exitedCount = Object.values(s).filter(v => v === false).length;
+
+        function tab(id, label, count) {
+            const active = STATUS_FILTER === id ? ' active' : '';
+            return '<button class="status-tab' + active + '" onclick="setStatusFilter(\'' + id + '\')">' +
+                label + '<span class="status-tab-count">' + count + '</span></button>';
+        }
+
+        document.getElementById('status-bar').innerHTML =
+            tab('all', 'All', allCount) +
+            tab('live', 'Live', liveCount) +
+            tab('exited', 'Exited', exitedCount);
+    }
+
+    function setStatusFilter(filter) {
+        STATUS_FILTER = filter;
+        renderStatusFilterBar();
+        renderMetricsGrid();
+        renderCoverageBar();
+        renderUploadCta();
+        renderFilterBar();
+        renderMainTable();
+    }
+
+    function renderFilterBar() {
+        const total = BUCKETS.reduce((s, b) => s + filteredBucketRows(b).length, 0);
+        let opts = '<option value="all"' + (ACTIVE_FILTER === 'all' ? ' selected' : '') + '>All companies (' + total + ')</option>';
+        BUCKETS.forEach(b => {
+            const count = filteredBucketRows(b).length;
+            const sel = ACTIVE_FILTER === b.key ? ' selected' : '';
+            opts += '<option value="' + b.key + '"' + sel + '>' + esc(b.filterLabel) + ' (' + count + ')</option>';
+        });
+        document.getElementById('filter-bar').innerHTML =
+            '<label class="filter-select-label" for="filter-select">Show</label>' +
+            '<select id="filter-select" class="filter-select" aria-label="Filter by SPA status" onchange="setFilter(this.value)">' + opts + '</select>';
+    }
+    function setFilter(key) {
+        ACTIVE_FILTER = key;
+        renderFilterBar();
+        renderMainTable();
+    }
+    function setSearch(q) {
+        SEARCH_QUERY = (q || '').toLowerCase().trim();
+        renderMainTable();
+    }
+    // ── Fund filter ──────────────────────────────────────────────────────────
+    // Panel markup is built once. Selection changes go through syncFundFilter()
+    // instead of a rebuild: regenerating the panel drops its `open` class, which
+    // would close the dropdown after every checkbox click.
+    function renderFundFilter() {
+        const wrap = document.getElementById('fund-filter-wrap');
+        if (!wrap || ALL_FUNDS.length < 2) return;
+        let items = '<label class="fund-option">'
+            + '<input type="checkbox" data-fund-all onchange="clearFundFilter()">'
+            + 'All funds</label><hr class="fund-sep">';
+        ALL_FUNDS.forEach(f => {
+            items += '<label class="fund-option">'
+                + '<input type="checkbox" data-fund="' + escAttr(f) + '" onchange="toggleFundInput(this)">'
+                + esc(f) + '</label>';
+        });
+        wrap.innerHTML =
+            '<button class="fund-filter-btn" onclick="toggleFundDropdown()" aria-haspopup="listbox"></button>'
+            + '<div class="fund-dropdown-panel" id="fund-dropdown-panel">' + items + '</div>';
+        syncFundFilter();
+    }
+    function syncFundFilter() {
+        const wrap = document.getElementById('fund-filter-wrap');
+        if (!wrap) return;
+        const none = FUND_FILTER.length === 0;
+        const label = none ? 'Fund'
+            : FUND_FILTER.length === 1 ? FUND_FILTER[0]
+            : FUND_FILTER.length + ' funds';
+        const btn = wrap.querySelector('.fund-filter-btn');
+        if (btn) {
+            btn.classList.toggle('active', !none);
+            btn.innerHTML = esc(label) + ' <span class="fund-caret">▾</span>';
+        }
+        const all = wrap.querySelector('input[data-fund-all]');
+        if (all) all.checked = none;
+        wrap.querySelectorAll('input[data-fund]').forEach(cb => {
+            cb.checked = FUND_FILTER.includes(cb.dataset.fund);
+        });
+    }
+    function toggleFundDropdown() {
+        const p = document.getElementById('fund-dropdown-panel');
+        if (p) p.classList.toggle('open');
+    }
+    function toggleFundInput(el) { toggleFund(el.dataset.fund, el.checked); }
+    function toggleFund(fund, checked) {
+        if (checked) { if (!FUND_FILTER.includes(fund)) FUND_FILTER.push(fund); }
+        else { FUND_FILTER = FUND_FILTER.filter(f => f !== fund); }
+        syncFundFilter();
+        renderMainTable();
+    }
+    function clearFundFilter() {
+        FUND_FILTER = [];
+        syncFundFilter();
+        renderMainTable();
+    }
+
+    // ── Geography filter ──────────────────────────────────────────────────────
+    function renderGeographyFilter() {
+        const wrap = document.getElementById('geo-filter-wrap');
+        if (!wrap || ALL_REGIONS.length < 2) return;
+        let items = '<label class="fund-option">'
+            + '<input type="checkbox" data-region-all onchange="clearGeographyFilter()">'
+            + 'All regions</label><hr class="fund-sep">';
+        ALL_REGIONS.forEach(r => {
+            items += '<label class="fund-option">'
+                + '<input type="checkbox" data-region="' + escAttr(r) + '" onchange="toggleRegionInput(this)">'
+                + esc(r) + '</label>';
+        });
+        wrap.innerHTML =
+            '<button class="fund-filter-btn" onclick="toggleGeoDropdown()" aria-haspopup="listbox"></button>'
+            + '<div class="fund-dropdown-panel" id="geo-dropdown-panel">' + items + '</div>';
+        syncGeographyFilter();
+    }
+    function syncGeographyFilter() {
+        const wrap = document.getElementById('geo-filter-wrap');
+        if (!wrap) return;
+        const none = GEOGRAPHY_FILTER.length === 0;
+        const label = none ? 'Geography'
+            : GEOGRAPHY_FILTER.length === 1 ? GEOGRAPHY_FILTER[0]
+            : GEOGRAPHY_FILTER.length + ' regions';
+        const btn = wrap.querySelector('.fund-filter-btn');
+        if (btn) {
+            btn.classList.toggle('active', !none);
+            btn.innerHTML = esc(label) + ' <span class="fund-caret">▾</span>';
+        }
+        const all = wrap.querySelector('input[data-region-all]');
+        if (all) all.checked = none;
+        wrap.querySelectorAll('input[data-region]').forEach(cb => {
+            cb.checked = GEOGRAPHY_FILTER.includes(cb.dataset.region);
+        });
+    }
+    function toggleGeoDropdown() {
+        const p = document.getElementById('geo-dropdown-panel');
+        if (p) p.classList.toggle('open');
+    }
+    function toggleRegionInput(el) { toggleGeography(el.dataset.region, el.checked); }
+    function toggleGeography(region, checked) {
+        if (checked) { if (!GEOGRAPHY_FILTER.includes(region)) GEOGRAPHY_FILTER.push(region); }
+        else { GEOGRAPHY_FILTER = GEOGRAPHY_FILTER.filter(r => r !== region); }
+        syncGeographyFilter();
+        renderMainTable();
+    }
+    function clearGeographyFilter() {
+        GEOGRAPHY_FILTER = [];
+        syncGeographyFilter();
+        renderMainTable();
+    }
+
+    function setSort(key) {
+        if (SORT_KEY === key) {
+            // Toggle direction on repeat click
+            SORT_DIR = SORT_DIR === 'asc' ? 'desc' : 'asc';
+        } else {
+            SORT_KEY = key;
+            // Numeric columns default to descending; string/date default ascending
+            const col = COLUMNS.find(c => c.key === key);
+            SORT_DIR = (col && col.type === 'number') ? 'desc' : 'asc';
+        }
+        renderMainTable();
+    }
+
+    // ---------- Main table ----------
+    function renderMainTable() {
+        // Flatten visible buckets into one sortable list, respecting both the
+        // bucket filter (ACTIVE_FILTER) and the status filter (STATUS_FILTER).
+        let rows = [];
+        BUCKETS.forEach(b => {
+            if (ACTIVE_FILTER === 'all' || ACTIVE_FILTER === b.key) {
+                filteredBucketRows(b).forEach(r => {
+                    rows.push({ ...r, bucketKey: b.key, bucketLabel: b.filterLabel });
+                });
+            }
+        });
+
+        // Apply search filter (substring match on company name, case-insensitive)
+        if (SEARCH_QUERY) {
+            rows = rows.filter(r => r.company.toLowerCase().includes(SEARCH_QUERY));
+        }
+
+        // Apply fund filter (multi-select; empty = all funds shown)
+        if (FUND_FILTER.length > 0) {
+            rows = rows.filter(r => {
+                const rowFunds = r.funds || [];
+                return FUND_FILTER.some(f => rowFunds.includes(f));
+            });
+        }
+
+        // Apply geography filter (multi-select; empty = all regions shown)
+        if (GEOGRAPHY_FILTER.length > 0) {
+            rows = rows.filter(r => GEOGRAPHY_FILTER.includes((r.regionTag || '').trim()));
+        }
+
+        // Apply active sort
+        const col = COLUMNS.find(c => c.key === SORT_KEY) || COLUMNS[4];
+        const dir = SORT_DIR === 'asc' ? 1 : -1;
+        rows.sort((a, b) => {
+            let av, bv;
+            if (col.key in AMOUNT_CURRENCY) {
+                const c = byAmount(col.key)(a, b);
+                if (c !== 0) return c * -dir;
+            } else if (col.type === 'number') {
+                av = a[col.key] || 0;
+                bv = b[col.key] || 0;
+                if (av !== bv) return (av - bv) * dir;
+            } else if (col.type === 'bucket') {
+                av = BUCKET_ORDER[a.bucketKey] ?? 99;
+                bv = BUCKET_ORDER[b.bucketKey] ?? 99;
+                if (av !== bv) return (av - bv) * dir;
+            } else if (col.type === 'date') {
+                // firstInvested is "Mmm yyyy" — parse to a comparable yyyy-mm string
+                av = parseMonthYear(a.firstInvested);
+                bv = parseMonthYear(b.firstInvested);
+                if (av !== bv) return av < bv ? -1 * dir : 1 * dir;
+            } else {
+                av = (a[col.key] || '').toString();
+                bv = (b[col.key] || '').toString();
+                if (av !== bv) return av.localeCompare(bv) * dir;
+            }
+            // Stable tiebreaker: cost basis DESC within a currency, then company ASC
+            return byCostBasis(a, b);
+        });
+
+        if (rows.length === 0) {
+            const empty = SEARCH_QUERY
+                ? 'No companies match "' + esc(SEARCH_QUERY) + '".'
+                : 'No companies in this view.';
+            document.getElementById('main-table').innerHTML =
+                '<div class="empty-bucket">' + empty + '</div>';
+            return;
+        }
+
+        // Header row with sort indicators
+        let html = '<table><thead><tr>';
+        COLUMNS.forEach(c => {
+            const alignStyle = c.align === 'right' ? ' style="text-align:right"' : '';
+            if (!c.sortable) {
+                html += '<th' + alignStyle + '>' + esc(c.label) + '</th>';
+            } else {
+                const active = SORT_KEY === c.key;
+                const caret = active ? (SORT_DIR === 'asc' ? '▲' : '▼') : '↕';
+                const cls = 'sortable' + (active ? ' sort-active' : '');
+                html += '<th class="' + cls + '"' + alignStyle + ' onclick="setSort(\'' + c.key + '\')" aria-sort="' + (active ? SORT_DIR + 'ending' : 'none') + '">' + esc(c.label) + '<span class="sort-caret">' + caret + '</span></th>';
+            }
+        });
+        html += '</tr></thead><tbody>';
+
+        rows.forEach((r, i) => {
+            // Drill-down dict is keyed by the SPA-side ISSUER_NAME, which often
+            // differs from the audit-side company name (e.g. "Polaris Robotics"
+            // vs "Polaris Robotics, Inc."). buildBuckets stamps drillDownKey onto
+            // bucket entries from Query A's SPA_NAME column; fall back to the
+            // company name for exact-match cases.
+            const dKey = r.drillDownKey || r.company;
+            const hasDrillDown = !!DATA.companies[dKey];
+            // A data attribute, not an inline onclick: the browser decodes HTML
+            // entities in an attribute value before an inline onclick's text is
+            // parsed as JS, so escAttr('O’Reilly')'s &#39; would decode back
+            // to a bare ' and break the JS string literal — silently killing the
+            // drawer for any company name containing an apostrophe. Reading the
+            // attribute back via .dataset has no such second parse.
+            const clickAttr = hasDrillDown
+                ? ' class="clickable" data-dkey="' + escAttr(dKey) + '"'
+                : '';
+            const badgeClass = r.bucketKey === 'notNeeded' ? 'notNeeded' : r.bucketKey;
+            html += '<tr' + clickAttr + '>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td class="company-name">' + esc(r.company) + (hasDrillDown ? '<span class="row-caret" aria-hidden="true">›</span>' : '') + '</td>' +
+                '<td><span class="bucket-badge ' + badgeClass + '">' + esc(r.bucketLabel) + '</span></td>' +
+                '<td>' + esc(r.firstInvested) + '</td>' +
+                '<td class="number">' + fmtMoneyIn(r.costBasis, r.currency) + '</td>' +
+                (HAS_SOI_VALUATION ? '<td class="number">' + fmtMoneyIn(r.soiValuation, r.soiCurrency) + '</td>' : '') +
+                '</tr>';
+        });
+        html += '</tbody></table>';
+        document.getElementById('main-table').innerHTML = html;
+    }
+
+    // Parse "Mmm yyyy" → "yyyy-mm" for date sorting. Unparseable values sort first when ASC.
+    function parseMonthYear(s) {
+        if (!s || s === '—') return '0000-00';
+        const m = s.match(/^([A-Za-z]{3})\s+(\d{4})$/);
+        if (!m) return s;
+        const months = { Jan:'01', Feb:'02', Mar:'03', Apr:'04', May:'05', Jun:'06',
+                         Jul:'07', Aug:'08', Sep:'09', Oct:'10', Nov:'11', Dec:'12' };
+        return m[2] + '-' + (months[m[1]] || '00');
+    }
+
+    // ---------- Footer note + page footer ----------
+    function renderFooterNote() {
+        document.getElementById('footer-note').innerHTML =
+            'Click any company with a Status of "Executed SPA" or "SPA not executed" to view the underlying SPA documents and purchaser breakdown.';
+    }
+    function renderPageFooter() {
+        const m = DATA.meta;
+        const docsUrl = CARTA_BASE_URL + '/investors/firm/' + esc(m.firmCartaId) + '/portfolio/documents/';
+        const html = '<a class="carta-link" href="#" onclick="openExternal(\'' + escAttr(docsUrl) + '\'); return false;">View SPA source documents in Carta ↗</a>';
+        document.getElementById('page-footer').innerHTML = html;
+    }
+
+    // ---------- Drawer ----------
+    function openDrawer(company) {
+        const data = DATA.companies[company];
+        if (!data || !data.spas || data.spas.length === 0) return;
+        document.getElementById('drawer-title').textContent = company;
+        const spaWord = data.spas.length === 1 ? 'SPA' : 'SPAs';
+        document.getElementById('drawer-subtitle').textContent =
+            data.spas.length + ' ' + spaWord + ' on file · First invested ' + data.firstInvested + ' · ' + fmtMoneyIn(data.costBasis, data.currency) + ' cost basis';
+
+        let html = '';
+        data.spas.forEach(spa => {
+            const execChip = spa.executed
+                ? '<span class="bucket-badge executed">Executed</span>'
+                : '<span class="bucket-badge unexecuted">Not executed</span>';
+            const meta = [
+                spa.shareClass !== '—' ? spa.shareClass : null,
+                spa.transactionDate !== '—' ? 'Closed ' + spa.transactionDate : null,
+                spa.uploadDate !== '—' ? 'Uploaded ' + spa.uploadDate : null,
+            ].filter(Boolean).join(' · ');
+            html +=
+                '<div class="drawer-spa-label">' +
+                    '<span>SPA #' + spa.num + '</span>' +
+                    execChip +
+                    (meta ? '<span class="drawer-spa-meta">' + esc(meta) + '</span>' : '') +
+                '</div>';
+
+            if (spa.purchasers.length === 0) {
+                html += '<div class="empty-bucket" style="margin: 0 0 12px;">No purchaser rows extracted from this SPA.</div>';
+                return;
+            }
+
+            // Compute totalAmount before the row loop so we can show % of round per purchaser
+            const totalAmount = spa.purchasers.reduce((s, p) => s + (p.amountPaid || 0), 0);
+            html += '<div class="table-container"><table><thead><tr>' +
+                '<th>Purchaser</th>' +
+                '<th>Type</th>' +
+                '<th style="text-align:right">Shares</th>' +
+                '<th style="text-align:right">Price/share</th>' +
+                '<th style="text-align:right">Amount paid</th>' +
+                '<th style="text-align:right">% of round</th>' +
+                '</tr></thead><tbody>';
+            const sorted = [...spa.purchasers].sort((a, b) => (b.shares || 0) - (a.shares || 0));
+            sorted.forEach(p => {
+                const pct = totalAmount > 0 && p.amountPaid != null
+                    ? (p.amountPaid / totalAmount * 100).toFixed(1) + '%'
+                    : '—';
+                html += '<tr>' +
+                    '<td class="purchaser-name">' + esc(p.name) + '</td>' +
+                    '<td class="entity-type"><span class="tag tag-neutral">' + esc(p.entityType || '—') + '</span></td>' +
+                    '<td class="number" title="' + escAttr(fmtNum(p.shares)) + '">' + fmtNumCompact(p.shares) + '</td>' +
+                    '<td class="number">' + fmtPriceCcy(p.pricePerShare, spa.currency) + '</td>' +
+                    '<td class="number" title="' + escAttr(fmtAmountCcy(p.amountPaid, spa.currency)) + '">' + fmtAmountCcyCompact(p.amountPaid, spa.currency) + '</td>' +
+                    '<td class="number">' + pct + '</td>' +
+                    '</tr>';
+            });
+            // Safe to total: every purchaser row within one SPA shares that
+            // SPA's currency. Never total across SPAs.
+            const totalShares = spa.purchasers.reduce((s, p) => s + (p.shares || 0), 0);
+            html += '</tbody><tfoot><tr><td colspan="2">Total raised</td><td class="number" title="' + escAttr(fmtNum(totalShares)) + '">' + fmtNumCompact(totalShares) + '</td><td></td><td class="number" title="' + escAttr(fmtAmountCcy(totalAmount, spa.currency)) + '">' + fmtAmountCcyCompact(totalAmount, spa.currency) + '</td><td class="number">100%</td></tr></tfoot></table></div>';
+            if (!spa.currency) {
+                html += '<div class="drawer-spa-footnote">* currency not stated in the source document</div>';
+            }
+        });
+
+        document.getElementById('drawer-content').innerHTML = html;
+        document.getElementById('drawer').classList.add('open');
+        document.getElementById('backdrop').classList.add('open');
+    }
+    function closeDrawer() {
+        document.getElementById('drawer').classList.remove('open');
+        document.getElementById('backdrop').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeDrawer();
+    });
+
+    // Delegated so it keeps working across every renderMainTable() re-render
+    // (sort/filter/search all replace #main-table's innerHTML) without having
+    // to re-attach a listener per row. See the data-dkey comment above.
+    document.getElementById('main-table').addEventListener('click', e => {
+        const row = e.target.closest('tr[data-dkey]');
+        if (row) openDrawer(row.dataset.dkey);
+    });
+
+    // Close every dropdown the click landed outside of. A click inside a filter
+    // wrap — including on its checkboxes — leaves that wrap's own panel open.
+    document.addEventListener('click', e => {
+        const wrap = e.target.closest('.fund-filter-wrap');
+        document.querySelectorAll('.fund-dropdown-panel').forEach(p => {
+            if (!wrap || !wrap.contains(p)) p.classList.remove('open');
+        });
+    });
+
+    // ---------- Init ----------
+    // Nothing renders synchronously: the page opens on the shimmer and bootstrap
+    // swaps in the content once Carta answers.
+    bootstrap();
+  </script>
+
+</body>
+</html>

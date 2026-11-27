@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "id": "preset-codex-document",
+  "name": "CODEX Document",
+  "mode": "codex-document",
+  "image": "background.jpg",
+  "appearance": "light",
+  "art": {
+    "focusX": 0.5,
+    "focusY": 0.5,
+    "safeArea": "none",
+    "taskMode": "off"
+  },
+  "document": {
+    "masthead": "美国科代克斯技术服务有限公司",
+    "greeting": "尊敬的董事长：",
+    "closing": "此致",
+    "signature": "山姆·奥特曼",
+    "accent": "#8B1E1E",
+    "surface": "#FCFBF7",
+    "text": "#24201D",
+    "border": "#D8D1C6"
+  },
+  "prose": {
+    "enabled": true
+  },
+  "feedback": {
+    "autoSend": true
+  }
+}

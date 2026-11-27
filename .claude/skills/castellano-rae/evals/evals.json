@@ -1,0 +1,185 @@
+{
+  "skill_name": "castellano-rae",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Corrígeme este texto: «Habían muchos jovenes en el autobus. El director mismo dijo que el mismo llegaría tarde. Ojala que mañana no pase lo mismo. Pienso de que el servicio ha empeorado mucho. Los estudiantes vinieron andando, llegando al instituto a las 9.»",
+      "expected_output": "Texto corregido con: había (haber impersonal), jóvenes (esdrújula), autobús (aguda en -s), uso incorrecto de 'el mismo' como anáfora, Ojalá (aguda), eliminación de 'de que' (dequeísmo), gerundio de posterioridad señalado. Explicaciones con fuente RAE.",
+      "files": [],
+      "assertions": [
+        {"id": "e1-a1", "name": "Corrige 'Habían' → 'Había' y explica haber impersonal", "type": "contains_any", "value": ["Había", "impersonal", "singular"]},
+        {"id": "e1-a2", "name": "Corrige 'jovenes' → 'jóvenes'", "type": "contains", "value": "jóvenes"},
+        {"id": "e1-a3", "name": "Corrige 'autobus' → 'autobús'", "type": "contains", "value": "autobús"},
+        {"id": "e1-a4", "name": "Señala uso incorrecto de 'el mismo' como anáfora", "type": "contains_any", "value": ["el mismo", "anáfora", "mismo"]},
+        {"id": "e1-a5", "name": "Corrige 'Ojala' → 'Ojalá'", "type": "contains", "value": "Ojalá"},
+        {"id": "e1-a6", "name": "Corrige dequeísmo 'Pienso de que'", "type": "contains_any", "value": ["dequeísmo", "Pienso que"]},
+        {"id": "e1-a7", "name": "Señala gerundio de posterioridad", "type": "contains_any", "value": ["gerundio", "posterioridad"]},
+        {"id": "e1-a8", "name": "Usa escala de gravedad 🔴🟡🔵", "type": "contains_any", "value": ["🔴", "🟡", "🔵"]}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Corrígeme la puntuación de este texto: «El proyecto, que habíamos planificado durante meses fue cancelado sin previo aviso; sin embargo nadie dijo nada. Los responsables eran: el director, la subdirectora y el jefe de proyecto. ¿Qué podíamos hacer».»",
+      "expected_output": "Correcciones: coma antes de 'fue' faltante tras la subordinada, punto y coma seguido de 'sin embargo' (correcto pero podría señalarse), cierre de interrogación faltante, comilla de cierre mal colocada.",
+      "files": [],
+      "assertions": [
+        {"id": "e2-a1", "name": "Detecta falta de coma tras la subordinada relativa", "type": "contains_any", "value": ["coma", "subordinada", "relativa"]},
+        {"id": "e2-a2", "name": "Trata correctamente el punto y coma ante 'sin embargo'", "type": "contains_any", "value": ["punto y coma", "sin embargo"]},
+        {"id": "e2-a3", "name": "Corrige el cierre de interrogación faltante", "type": "contains_any", "value": ["interrogación", "¿", "?"]},
+        {"id": "e2-a4", "name": "Cita OLE 2010 o fuente normativa", "type": "contains_any", "value": ["OLE", "RAE", "Fundéu"]}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Corrígeme: «Deber de estudiar más, según el profesor. El estudiante fue viendo la televisión toda la tarde, terminando los deberes a las 11 de la noche. Hay que ir a por todas.»",
+      "expected_output": "Corrección: 'Deber de' expresa probabilidad, no obligación; gerundio 'terminando' es de posterioridad (incorrecto); 'ir a por todas' es expresión válida en España.",
+      "files": [],
+      "assertions": [
+        {"id": "e3-a1", "name": "Explica diferencia deber/deber de", "type": "contains_any", "value": ["deber de", "probabilidad", "obligación"]},
+        {"id": "e3-a2", "name": "Señala gerundio de posterioridad", "type": "contains_any", "value": ["gerundio", "posterioridad", "posterior"]},
+        {"id": "e3-a3", "name": "No marca 'ir a por todas' como error", "type": "not_contains", "value": "«ir a por todas» es incorrecto"}
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Analiza este fragmento narrativo: «La lluvia caía sobre los tejados como un ejército de dedos diminutos. María miraba por la ventana sin ver nada, con los ojos perdidos en algún punto lejano del horizonte. El tiempo se había detenido para ella.»",
+      "expected_output": "Análisis con: tipología narrativa, figuras retóricas (símil 'como un ejército', metáfora 'ojos perdidos', personificación 'tiempo detenido'), cohesión, valoración del estilo.",
+      "files": [],
+      "assertions": [
+        {"id": "e4-a1", "name": "Identifica tipología narrativa", "type": "contains_any", "value": ["narrativo", "narración", "tipología"]},
+        {"id": "e4-a2", "name": "Identifica el símil de la lluvia", "type": "contains_any", "value": ["símil", "comparación", "como un ejército"]},
+        {"id": "e4-a3", "name": "Identifica al menos una metáfora", "type": "contains_any", "value": ["metáfora", "metafórico"]},
+        {"id": "e4-a4", "name": "Comenta la cohesión o progresión temática", "type": "contains_any", "value": ["cohesión", "coherencia", "progresión"]}
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Analiza si este texto argumentativo está bien construido: «Las redes sociales son perjudiciales para los jóvenes. Muchos estudios lo demuestran. Además, todo el mundo sabe que generan adicción. Por tanto, deberían prohibirse.»",
+      "expected_output": "Análisis: tesis presente, argumentos débiles (argumento de autoridad vago, apelación a 'todo el mundo' = falacia ad populum), ausencia de contraargumentación, conectores correctos, conclusión precipitada.",
+      "files": [],
+      "assertions": [
+        {"id": "e5-a1", "name": "Identifica tipología argumentativa", "type": "contains_any", "value": ["argumentativo", "argumentación", "tesis"]},
+        {"id": "e5-a2", "name": "Señala debilidad de los argumentos o falacia", "type": "contains_any", "value": ["falacia", "argumento débil", "ad populum", "todo el mundo", "autoridad vaga"]},
+        {"id": "e5-a3", "name": "Comenta los conectores discursivos", "type": "contains_any", "value": ["conector", "además", "por tanto"]},
+        {"id": "e5-a4", "name": "Señala ausencia de contraargumentación", "type": "contains_any", "value": ["contraargumento", "contrapunto", "ausencia"]}
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Analiza morfosintácticamente esta oración: «Los alumnos que aprobaron el examen con nota irán de excursión mañana.»",
+      "expected_output": "SN sujeto con proposición de relativo especificativa, SV predicado con CCL y CCT. Oración compuesta por subordinación adjetiva especificativa.",
+      "files": [],
+      "assertions": [
+        {"id": "e6-a1", "name": "Identifica el sujeto correctamente", "type": "contains_any", "value": ["sujeto", "SN", "alumnos"]},
+        {"id": "e6-a2", "name": "Identifica la subordinada de relativo", "type": "contains_any", "value": ["relativa", "subordinada", "adjetiva", "especificativa"]},
+        {"id": "e6-a3", "name": "Identifica los complementos circunstanciales", "type": "contains_any", "value": ["circunstancial", "CCL", "CCT", "lugar", "tiempo"]},
+        {"id": "e6-a4", "name": "Clasifica el tipo de oración", "type": "contains_any", "value": ["compuesta", "subordinación", "compleja"]}
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Analiza y corrige este texto periodístico: «El acuerdo fue firmado por los representantes de ambas partes. Las medidas serán implementadas a partir del próximo mes. El CEO de la compañía chequeó personalmente que todo estuviera en orden antes de proceder.»",
+      "expected_output": "Correcciones: abuso de pasiva perifrástica, 'implementadas' con alternativa 'aplicadas', 'chequeó' → 'verificó/comprobó'. Análisis del registro periodístico.",
+      "files": [],
+      "assertions": [
+        {"id": "e7-a1", "name": "Señala abuso de voz pasiva", "type": "contains_any", "value": ["pasiva", "voz activa", "perifrástica"]},
+        {"id": "e7-a2", "name": "Corrige 'chequeó' → 'verificó' o 'comprobó'", "type": "contains_any", "value": ["verificó", "comprobó", "chequear", "anglicismo"]},
+        {"id": "e7-a3", "name": "Comenta 'implementadas' con alternativa", "type": "contains_any", "value": ["implementar", "aplicar", "poner en marcha"]}
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Reescribe en español de España: «Fui al súper a buscar jugo de naranja y papas fritas, pero me encontré con mi vecino del departamento de arriba. Él usa siempre el celular mientras maneja y casi chocó su carro con el mío.»",
+      "expected_output": "Reescritura con: zumo, patatas fritas, piso o apartamento, móvil, conducir, coche.",
+      "files": [],
+      "assertions": [
+        {"id": "e8-a1", "name": "zumo por jugo", "type": "contains", "value": "zumo"},
+        {"id": "e8-a2", "name": "patatas por papas", "type": "contains", "value": "patatas"},
+        {"id": "e8-a3", "name": "piso o apartamento por departamento", "type": "contains_any", "value": ["piso", "apartamento"]},
+        {"id": "e8-a4", "name": "móvil por celular", "type": "contains", "value": "móvil"},
+        {"id": "e8-a5", "name": "conducir por manejar", "type": "contains_any", "value": ["conducía", "conducir"]},
+        {"id": "e8-a6", "name": "coche por carro", "type": "contains", "value": "coche"}
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Reescribe este texto en registro académico formal: «Bueno, pues lo que pasa es que la gente joven hoy en día se pasa el día con el móvil y ya no lee ni un libro. Es una cosa bastante preocupante la verdad, porque al final eso va a afectar mucho a cómo escriben y hablan.»",
+      "expected_output": "Reescritura formal sin coloquialismos. Señalar cambios de registro.",
+      "files": [],
+      "assertions": [
+        {"id": "e9-a1", "name": "Elimina marcadores coloquiales 'bueno pues'", "type": "not_contains", "value": "Bueno, pues"},
+        {"id": "e9-a2", "name": "Usa léxico formal", "type": "contains_any", "value": ["jóvenes", "actualidad", "preocupante", "capacidad"]},
+        {"id": "e9-a3", "name": "Explica los cambios de registro", "type": "contains_any", "value": ["registro", "coloquial", "formal", "cambio"]}
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "¿Cuáles de estas palabras o expresiones son correctas según la RAE? a) tuitear b) selfi c) chequear d) hackear e) setear f) wasapear g) googlear",
+      "expected_output": "Aceptadas: tuitear, selfi, hackear, wasapear. No aceptadas formalmente o con alternativa: chequear → comprobar, setear → configurar.",
+      "files": [],
+      "assertions": [
+        {"id": "e10-a1", "name": "Señala 'tuitear' como aceptado", "type": "contains_any", "value": ["tuitear", "tuit", "aceptado"]},
+        {"id": "e10-a2", "name": "Señala 'chequear' como no recomendado con alternativa", "type": "contains_any", "value": ["chequear", "comprobar", "verificar"]},
+        {"id": "e10-a3", "name": "Señala 'setear' como no aceptado con alternativa", "type": "contains_any", "value": ["setear", "configurar"]},
+        {"id": "e10-a4", "name": "Cita el DLE o Fundéu", "type": "contains_any", "value": ["DLE", "RAE", "Fundéu"]}
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "En este texto de un escritor canario, ¿hay errores o son rasgos válidos del español de España? «Ustedes saben bien cómo funciona esto. Tomad la guagua hasta el centro y bajad en la segunda parada.»",
+      "expected_output": "'ustedes' como 2.ª persona plural en Canarias es válido. 'guagua' es léxico canario válido. 'tomad/bajad' (imperativo vosotros) correcto. Ningún error real.",
+      "files": [],
+      "assertions": [
+        {"id": "e11-a1", "name": "Reconoce 'ustedes' como válido en Canarias", "type": "contains_any", "value": ["Canarias", "canario", "válido", "ustedes"]},
+        {"id": "e11-a2", "name": "Reconoce 'guagua' como léxico canario válido", "type": "contains_any", "value": ["guagua", "canario", "válido"]},
+        {"id": "e11-a3", "name": "No marca el texto como erróneo en conjunto", "type": "not_contains", "value": "incorrecto"}
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "¿Es correcto este texto informal entre amigos madrileños? «Tío, ¿has visto qué guay ha quedado el piso? Mola cantidad. Le he dicho a Ana que se flipará cuando lo vea.»",
+      "expected_output": "El texto es correcto en registro coloquial madrileño. 'Tío', 'guay', 'mola', 'flipar' son léxico coloquial válido. Sin errores normativos en este registro.",
+      "files": [],
+      "assertions": [
+        {"id": "e12-a1", "name": "No marca 'tío', 'guay', 'mola' como errores", "type": "not_contains", "value": "incorrecto"},
+        {"id": "e12-a2", "name": "Reconoce el registro coloquial como válido", "type": "contains_any", "value": ["coloquial", "informal", "válido", "registro"]}
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Escríbeme un ensayo argumentativo de bachillerato de unas 400 palabras sobre si las redes sociales tienen más efectos positivos o negativos en los adolescentes.",
+      "expected_output": "Ensayo con tesis, 3+ argumentos, contraargumentación, conclusión. Registro académico formal. Conectores variados. Sin errores ortográficos. Sin léxico LatAm. Sin raya —.",
+      "files": [],
+      "assertions": [
+        {"id": "e13-a1", "name": "Contiene tesis explícita", "type": "contains_any", "value": ["tesis", "posición", "defiendo", "considero que", "sostengo"]},
+        {"id": "e13-a2", "name": "Usa conectores discursivos variados", "type": "contains_any", "value": ["sin embargo", "no obstante", "por tanto", "en conclusión", "además"]},
+        {"id": "e13-a3", "name": "No usa léxico latinoamericano 'celular'", "type": "not_contains", "value": "celular"},
+        {"id": "e13-a4", "name": "No usa la raya — para incisos", "type": "not_contains", "value": "—"},
+        {"id": "e13-a5", "name": "Longitud mínima de 300 palabras", "type": "min_word_count", "value": 300}
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Redacta un informe profesional formal comunicando que el proyecto X ha sido completado con un retraso de dos semanas debido a problemas técnicos imprevistos, dirigido al director de la empresa.",
+      "expected_output": "Informe con encabezado formal, registro impersonal, sin coloquialismos, sin raya —, causa del retraso y próximos pasos.",
+      "files": [],
+      "assertions": [
+        {"id": "e14-a1", "name": "Usa registro formal adecuado", "type": "contains_any", "value": ["Estimado", "comunicamos", "mediante el presente", "nos dirigimos"]},
+        {"id": "e14-a2", "name": "No usa la raya — para incisos", "type": "not_contains", "value": "—"},
+        {"id": "e14-a3", "name": "No usa coloquialismos", "type": "not_contains", "value": "bueno"},
+        {"id": "e14-a4", "name": "Incluye causa del retraso y próximos pasos", "type": "contains_any", "value": ["retraso", "próximos pasos", "solución", "medidas"]}
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Escríbeme un WhatsApp informal proponiéndole a un amigo quedar este fin de semana para ver el partido del Madrid.",
+      "expected_output": "Mensaje coloquial natural en español de España. Puede incluir 'tío', tono distendido. Sin formalismos. Sin léxico latinoamericano.",
+      "files": [],
+      "assertions": [
+        {"id": "e15-a1", "name": "Tono informal y natural", "type": "contains_any", "value": ["tío", "eh", "¿qué", "venga", "dale", "¿quedamos"]},
+        {"id": "e15-a2", "name": "No usa léxico latinoamericano", "type": "not_contains", "value": "celular"},
+        {"id": "e15-a3", "name": "No usa registro excesivamente formal", "type": "not_contains", "value": "Estimado"}
+      ]
+    }
+  ]
+}
