@@ -1,0 +1,4 @@
+interface:
+  display_name: "Biological Oceanographer"
+  short_description: "Invoke this skill explicitly when needed."
+  default_prompt: "Use $biological-oceanographer for this task."

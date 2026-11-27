@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: |
+      One row per completed order. Includes line-item-aggregated revenue and
+      denormalized customer attributes for BI ergonomics.
+
+      Grain: `order_id`. Includes orders in any status, including cancelled —
+      filter on `order_status` for active orders.
+    config:
+      tags: ['daily', 'finance']
+    meta:
+      owner: analytics-team
+      sla: P1
+      refresh_cadence: hourly
+
+    columns:
+      - name: order_id
+        description: "Surrogate primary key from the source."
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Customer who placed the order."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+      - name: customer_email
+        description: "Email at time of order. May not match the customer's current email."
+
+      - name: customer_country_code
+        description: "ISO 3166-1 alpha-2 country code from the customer's billing address at order time."
+
+      - name: customer_signup_date
+        description: "Date the customer first registered."
+
+      - name: order_status
+        description: "{{ doc('order_status') }}"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['pending', 'paid', 'shipped', 'delivered', 'returned', 'cancelled']
+
+      - name: is_paid
+        description: "True if the order has been fully paid (status >= paid)."
+        tests:
+          - not_null
+
+      - name: gross_revenue_usd
+        description: "Total order value in USD, before tax and shipping. Sum of (quantity × unit_price) across line items."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1000000
+              row_condition: "order_status != 'cancelled'"
+
+      - name: item_quantity
+        description: "Total units across all line items in the order."
+        tests:
+          - not_null
+
+      - name: item_count
+        description: "Number of distinct line items in the order."
+        tests:
+          - not_null
+
+      - name: product_ids
+        description: "Comma-separated list of distinct product IDs in the order. Useful for ad hoc filtering; for analytical joins, use the line-items mart instead."
+
+      - name: order_at
+        description: "Timestamp the order was placed (UTC)."
+        tests:
+          - not_null
+
+      - name: order_date
+        description: "Date the order was placed (UTC). Truncated from order_at."
+        tests:
+          - not_null
+
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 1000
+          max_value: 100000000
+      - dbt_expectations.expect_row_values_to_have_recent_data:
+          column_name: order_at
+          datepart: day
+          interval: 1

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aomi Transact"
+  short_description: "Fund, review and reconcile durable Aomi payment Commits"
+  default_prompt: "Use $aomi-transact. Verify installed CLI capabilities, inspect known operational funding positions, review the exact Commit and simulation, then use the authorized signer. Reconcile the same Commit and transaction before retrying; verify receipt and recipient funds before reporting payment completion."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ANSYS Agent"
+  short_description: "Doc-driven ANSYS automation"
+  default_prompt: "Use $ansys-agent to automate an ANSYS simulation task from documentation, scripts, and validated results."

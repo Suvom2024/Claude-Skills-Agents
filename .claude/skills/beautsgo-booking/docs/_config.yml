@@ -1,0 +1,11 @@
+title: BeautsGO 韩国医美预约指南
+description: BeautsGO 平台韩国医疗美容机构预约流程，支持中英日泰多语言
+baseurl: "/beautsgo-booking"
+url: "https://beautsgo.github.io"
+
+# 不处理这些目录
+exclude:
+  - node_modules/
+  - scripts/
+  - api/
+  - core/
