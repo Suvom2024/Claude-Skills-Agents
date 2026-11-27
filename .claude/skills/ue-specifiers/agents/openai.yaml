@@ -1,0 +1,4 @@
+interface:
+  display_name: "UE Specifiers"
+  short_description: "UE C++ reflected declaration specifiers and metadata"
+  default_prompt: "Use $ue-specifiers when writing or reviewing Unreal Engine C++ reflected declarations; prefer minimal UE5.8-valid specifiers and metadata."

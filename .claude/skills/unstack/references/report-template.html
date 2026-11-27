@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Stack Report — {{DOMAIN}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+  <style>
+    /*
+      DESIGN SYSTEM: Swiss Modern + Editorial
+      Fraunces (serif display), Space Grotesk (body), Space Mono (mono/labels)
+      Palette: black, white, red accent
+    */
+    :root {
+      --black: #0a0a0a;
+      --white: #fafafa;
+      --gray-100: #f0f0f0;
+      --gray-200: #e0e0e0;
+      --gray-300: #c4c4c4;
+      --gray-500: #6b6b6b;
+      --gray-700: #3a3a3a;
+      --red: #e5383b;
+      --red-soft: rgba(229, 56, 59, 0.08);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'Space Mono', 'SF Mono', monospace;
+      --fs-hero: clamp(2.4rem, 5vw, 4.5rem);
+      --fs-section: clamp(1.1rem, 2vw, 1.5rem);
+      --fs-body: clamp(0.82rem, 1.2vw, 0.95rem);
+      --fs-small: clamp(0.7rem, 1vw, 0.8rem);
+      --fs-micro: clamp(0.6rem, 0.8vw, 0.7rem);
+      --space: clamp(16px, 3vw, 32px);
+      --radius: 6px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(32px, 6vw, 80px) clamp(20px, 4vw, 48px);
+    }
+    /* Subtle noise grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 9999;
+    }
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      padding-bottom: clamp(28px, 5vw, 48px);
+      border-bottom: 3px solid var(--black);
+      margin-bottom: clamp(32px, 5vw, 56px);
+    }
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: var(--fs-hero);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+    }
+    .hero-meta {
+      text-align: right;
+      font-size: var(--fs-small);
+      color: var(--gray-500);
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+    .hero-meta strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+    /* Stat bar */
+    .stat-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--black);
+      margin-bottom: clamp(40px, 6vw, 64px);
+    }
+    .stat {
+      background: var(--white);
+      padding: clamp(16px, 2.5vw, 28px) clamp(12px, 2vw, 20px);
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    .stat-value.accent { color: var(--red); }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray-500);
+      margin-top: 6px;
+    }
+    /* Section */
+    .section { margin-bottom: clamp(36px, 5vw, 56px); }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 10px;
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: var(--fs-small);
+      color: var(--red);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-section);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    /* Table */
+    .tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+    .tbl thead th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray-500);
+      padding: 0 0 10px 0;
+      border-bottom: 2px solid var(--black);
+    }
+    .tbl tbody td {
+      padding: 14px 16px 14px 0;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
+    }
+    .tbl tbody tr:last-child td { border-bottom: none; }
+    .tbl tbody tr { transition: background 0.2s ease; }
+    .tbl tbody tr:hover { background: var(--red-soft); }
+    .tech { font-weight: 600; white-space: nowrap; }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1.5px solid var(--black);
+      white-space: nowrap;
+    }
+    .badge-core     { border-color: var(--red); color: var(--red); }
+    .badge-infra    { border-color: var(--black); color: var(--black); }
+    .badge-frontend { border-color: var(--gray-700); color: var(--gray-700); background: var(--gray-100); }
+    .badge-service  { border-color: var(--gray-500); color: var(--gray-500); }
+    .badge-privacy  { border-color: var(--red); color: var(--white); background: var(--red); }
+    .evidence {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      color: var(--gray-500);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    /* Notes */
+    .notes {
+      margin-top: clamp(40px, 6vw, 64px);
+      padding-top: clamp(24px, 4vw, 40px);
+      border-top: 3px solid var(--black);
+    }
+    .notes-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-section);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 20px;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 32px;
+    }
+    .note-item {
+      font-size: var(--fs-body);
+      color: var(--gray-700);
+      padding-left: 16px;
+      position: relative;
+    }
+    .note-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      border-radius: 1px;
+    }
+    /* Footer */
+    .footer {
+      margin-top: clamp(40px, 6vw, 64px);
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      color: var(--gray-500);
+      letter-spacing: 0.5px;
+    }
+    /* Responsive */
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-meta { text-align: left; }
+      .stat-bar { grid-template-columns: repeat(2, 1fr); }
+      .notes-grid { grid-template-columns: 1fr; }
+      .tbl thead th:nth-child(4),
+      .tbl tbody td:nth-child(4) { display: none; }
+    }
+    @media (max-width: 480px) {
+      .stat-bar { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!--
+      TEMPLATE INSTRUCTIONS:
+      Replace {{DOMAIN}} with the target domain (e.g., "example.com").
+      Replace {{DATE}} with the audit date.
+      Populate each table body with <tr> rows matching the pattern shown.
+      Adjust stat bar values to reflect the top-level findings.
+      Add/remove note-items as needed.
+      Use the badge classes: badge-core, badge-infra, badge-frontend, badge-service, badge-privacy.
+    -->
+
+    <!-- HERO -->
+    <header class="hero reveal">
+      <div>
+        <div class="hero-label">Tech Stack Audit</div>
+        <h1>{{DOMAIN}}</h1>
+      </div>
+      <div class="hero-meta">
+        <strong>Method</strong> HTTP headers, source inspection,<br>
+        cookie analysis, asset URL patterns<br><br>
+        <strong>Date</strong> {{DATE}}
+      </div>
+    </header>
+
+    <!-- STAT BAR: 4 key metrics. Use .accent class on the most important values. -->
+    <div class="stat-bar reveal">
+      <div class="stat">
+        <div class="stat-value accent"><!-- PRIMARY CMS/FRAMEWORK --></div>
+        <div class="stat-label"><!-- LABEL --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><!-- SECOND KEY TECH --></div>
+        <div class="stat-label"><!-- LABEL --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><!-- THIRD KEY TECH --></div>
+        <div class="stat-label"><!-- LABEL --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-value accent"><!-- COUNT OR KEY METRIC --></div>
+        <div class="stat-label"><!-- LABEL --></div>
+      </div>
+    </div>
+
+    <!-- 01 CORE STACK -->
+    <div class="section reveal">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Core Stack</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Technology</th><th>Layer</th><th>Role</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          <!-- ROW PATTERN:
+          <tr>
+            <td class="tech">Technology Name</td>
+            <td><span class="badge badge-core">CATEGORY</span></td>
+            <td>What it does in this stack.</td>
+            <td class="evidence">The specific signal that identified it</td>
+          </tr>
+          -->
+          <!-- ROWS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 02 INFRASTRUCTURE -->
+    <div class="section reveal">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Infrastructure</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Technology</th><th>Layer</th><th>Role</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          <!-- ROWS (use badge-infra) -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 03 FRONTEND -->
+    <div class="section reveal">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Frontend</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Technology</th><th>Layer</th><th>Role</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          <!-- ROWS (use badge-frontend) -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 04 THIRD-PARTY SERVICES -->
+    <div class="section reveal">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Third-Party Services</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Service</th><th>Category</th><th>Role</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          <!-- ROWS (use badge-service) -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 05 PRIVACY & SECURITY -->
+    <div class="section reveal">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Privacy &amp; Security</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Measure</th><th>Type</th><th>Purpose</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          <!-- ROWS (use badge-privacy) -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ARCHITECTURAL NOTES -->
+    <div class="notes reveal">
+      <div class="notes-title">Architectural Notes</div>
+      <div class="notes-grid">
+        <!-- NOTE PATTERN:
+        <div class="note-item">Observation about the architecture.</div>
+        -->
+        <!-- NOTES -->
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer reveal">
+      <span>{{DOMAIN}} tech stack audit</span>
+      <span>{{DATE}}</span>
+    </footer>
+
+  </div>
+
+  <!-- Scroll reveal via Intersection Observer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const els = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${i * 80}ms`;
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

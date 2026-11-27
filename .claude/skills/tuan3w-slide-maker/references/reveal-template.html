@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRESENTATION_TITLE</title>
+
+  <!-- Reveal.js core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+
+  <!-- Code highlighting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+
+  <!-- KaTeX (math) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <!--
+    Google Fonts — SWAP for your chosen pairing.
+    Font pairing table (pick one row):
+
+    | Vibe            | Heading                  | Body                 | Google Fonts URL snippet                                                                              |
+    |-----------------|--------------------------|----------------------|-------------------------------------------------------------------------------------------------------|
+    | Editorial       | Fraunces (700,900)       | DM Sans (400,500)    | family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;500                          |
+    | Modern Tech     | Space Grotesk (600,700)  | Inter (400,500)      | family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500                                          |
+    | Authoritative   | Playfair Display (700)   | Source Sans 3 (400)  | family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600                                   |
+    | Geometric       | Plus Jakarta Sans (800)  | Plus Jakarta Sans (400,500) | family=Plus+Jakarta+Sans:wght@400;500;800                                                      |
+    | Warm Editorial  | Lora (700 italic)        | Lato (400)           | family=Lora:ital,wght@1,700&family=Lato:wght@400;700                                                |
+
+    Default: Fraunces + DM Sans (editorial, high personality)
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════
+       PALETTE — customize per presentation
+       ═══════════════════════════════════════════ */
+    :root {
+      --color-primary: #1E2761;
+      --color-secondary: #CADCFC;
+      --color-accent: #F96167;
+      --color-bg-light: #F8F9FA;
+      --color-bg-dark: #0a0a1a;
+      --color-text-dark: #1a1a2e;
+      --color-text-light: #F0F0F5;
+      --color-text-muted: #6c757d;
+
+      --font-heading: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    /* ═══════════════════════════════════════════
+       BASE TYPOGRAPHY
+       ═══════════════════════════════════════════ */
+    .reveal {
+      font-family: var(--font-body);
+      font-size: 26px;
+      color: var(--color-text-dark);
+      font-weight: 400;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: var(--font-heading);
+      text-transform: none;
+      text-wrap: balance;
+      line-height: 1.15;
+    }
+
+    .reveal h1 {
+      font-size: 3em;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .reveal h2 {
+      font-size: 1.7em;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6em;
+    }
+
+    .reveal h3 {
+      font-size: 1em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+    }
+
+    .reveal ul, .reveal ol { text-align: left; }
+    .reveal li {
+      margin-bottom: 0.5em;
+      line-height: 1.5;
+      font-size: 0.88em;
+    }
+    .reveal li::marker { color: var(--color-accent); }
+
+    .reveal strong { color: var(--color-primary); font-weight: 600; }
+
+    .reveal a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    /* ═══════════════════════════════════════════
+       IMAGES & MEDIA
+       ═══════════════════════════════════════════ */
+    .reveal img {
+      max-height: 55vh;
+      border-radius: 12px;
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.07),
+        0 4px 8px rgba(0,0,0,0.07),
+        0 16px 32px rgba(0,0,0,0.07);
+    }
+
+    /* ═══════════════════════════════════════════
+       CODE
+       ═══════════════════════════════════════════ */
+    .reveal code {
+      font-family: var(--font-mono);
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 0.15em 0.4em;
+      border-radius: 5px;
+      font-size: 0.82em;
+    }
+
+    .reveal pre code {
+      padding: 1.2em;
+      border-radius: 12px;
+      font-size: 0.65em;
+      line-height: 1.6;
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.1),
+        0 16px 32px rgba(0,0,0,0.1);
+    }
+
+    /* ═══════════════════════════════════════════
+       BLOCKQUOTE / PULL QUOTE
+       ═══════════════════════════════════════════ */
+    .reveal blockquote {
+      border-left: 5px solid var(--color-accent);
+      background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+      padding: 1em 1.5em;
+      font-style: italic;
+      font-size: 1.15em;
+      width: 85%;
+      margin: 0.8em auto;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+    }
+
+    .pull-quote {
+      border: none;
+      background: none;
+      font-family: var(--font-heading);
+      font-size: 1.5em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      text-align: center;
+      max-width: 18ch;
+      margin: 0 auto;
+      padding: 0;
+      color: var(--color-primary);
+    }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT COMPONENTS
+       ═══════════════════════════════════════════ */
+
+    /* — Two-column — */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5em;
+      align-items: center;
+      text-align: left;
+    }
+
+    /* — Three-column — */
+    .three-column {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2em;
+      text-align: left;
+    }
+
+    /* — Icon grid (3-4 items) — */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.8em;
+      text-align: center;
+    }
+    .icon-grid .item {
+      padding: 1.2em 0.8em;
+    }
+    .icon-grid .item .icon {
+      font-size: 2.5em;
+      margin-bottom: 0.4em;
+      display: block;
+    }
+    .icon-grid .item h4 {
+      margin: 0.3em 0 0.2em;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+    .icon-grid .item p {
+      font-size: 0.72em;
+      color: var(--color-text-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* — Stat callout — */
+    .stat-callout { text-align: center; }
+    .stat-callout .number {
+      font-family: var(--font-heading);
+      font-size: 5em;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--color-accent);
+      line-height: 1;
+    }
+    .stat-callout .label {
+      font-size: 1em;
+      color: var(--color-text-muted);
+      margin-top: 0.3em;
+    }
+
+    /* — Comparison (side by side) — */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2em;
+    }
+    .comparison .side {
+      background: var(--color-bg-light);
+      padding: 1.8em;
+      border-radius: 16px;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .comparison .side h3 {
+      margin-top: 0;
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+
+    /* — Glass card (for dark backgrounds) — */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 1.8em;
+      text-align: left;
+    }
+
+    /* — Timeline — */
+    .timeline {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.6em 2em;
+      align-items: baseline;
+      text-align: left;
+    }
+    .timeline .year {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-accent);
+      font-size: 1em;
+      white-space: nowrap;
+    }
+    .timeline .event {
+      font-size: 0.88em;
+      line-height: 1.4;
+      padding-bottom: 0.5em;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-text-muted) 20%, transparent);
+    }
+
+    /* — Half-bleed image (full left/right + text) — */
+    section.half-image {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      padding: 0 !important;
+      height: 100%;
+    }
+    .half-image .image-side {
+      background-size: cover;
+      background-position: center;
+      min-height: 100%;
+    }
+    .half-image .text-side {
+      padding: 3em;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+
+    /* — Big statement (single impactful sentence) — */
+    .statement {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+    }
+    .statement p {
+      font-family: var(--font-heading);
+      font-size: 2.4em;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      text-align: center;
+      max-width: 16ch;
+      text-wrap: balance;
+    }
+
+    /* — Chapter break / section divider — */
+    .chapter-label {
+      font-family: var(--font-body);
+      font-size: 0.7em;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 0.5em;
+    }
+
+    /* — Tag / chip — */
+    .tag {
+      display: inline-block;
+      padding: 0.2em 0.7em;
+      border-radius: 100px;
+      font-size: 0.6em;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--color-accent);
+      color: white;
+      vertical-align: middle;
+    }
+
+    /* — Source / citation footer — */
+    .source {
+      font-size: 0.6em;
+      color: var(--color-text-muted);
+      margin-top: 1.5em;
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════
+       DARK SLIDE OVERRIDES
+       ═══════════════════════════════════════════ */
+    section[data-background-color] h1,
+    section[data-background-color] h2,
+    section[data-background-color] h3,
+    section[data-background-color] p,
+    section[data-background-color] li,
+    section[data-background-color] .chapter-label {
+      color: var(--color-text-light);
+    }
+    section[data-background-color] strong {
+      color: var(--color-secondary);
+    }
+    section[data-background-color] li::marker {
+      color: var(--color-secondary);
+    }
+    section[data-background-color] .glass-card h3,
+    section[data-background-color] .glass-card h4,
+    section[data-background-color] .glass-card p,
+    section[data-background-color] .glass-card li {
+      color: var(--color-text-light);
+    }
+
+    /* ═══════════════════════════════════════════
+       ANIMATIONS
+       ═══════════════════════════════════════════
+
+       Usage: add class="fragment [animation]" to elements.
+
+       Built-in reveal.js fragments:
+         .fragment              — simple fade in
+         .fragment.fade-up      — slide up + fade in
+         .fragment.fade-down    — slide down + fade in
+         .fragment.fade-left    — slide left + fade in
+         .fragment.fade-right   — slide right + fade in
+         .fragment.grow         — scale up
+         .fragment.shrink       — scale down
+         .fragment.highlight-red/green/blue — color highlight
+
+       Custom animations below:
+       ═══════════════════════════════════════════ */
+
+    /* Fade up with slight scale (premium entrance) */
+    .fragment.rise {
+      opacity: 0;
+      transform: translateY(30px) scale(0.97);
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fragment.rise.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Blur in (dramatic reveal) */
+    .fragment.blur-in {
+      opacity: 0;
+      filter: blur(10px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fragment.blur-in.visible {
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    /* Scale pop (for numbers, stats, key words) */
+    .fragment.pop {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .fragment.pop.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Typewriter (reveal text character by character — use on short text) */
+    .typewriter {
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid var(--color-accent);
+      width: 0;
+      animation: typing 2s steps(40) forwards, blink 0.8s step-end infinite;
+    }
+    @keyframes typing { to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Staggered children (add to parent, children auto-stagger) */
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: stagger-in 0.5s ease forwards;
+    }
+    .stagger > *:nth-child(1) { animation-delay: 0.1s; }
+    .stagger > *:nth-child(2) { animation-delay: 0.2s; }
+    .stagger > *:nth-child(3) { animation-delay: 0.3s; }
+    .stagger > *:nth-child(4) { animation-delay: 0.4s; }
+    .stagger > *:nth-child(5) { animation-delay: 0.5s; }
+    .stagger > *:nth-child(6) { animation-delay: 0.6s; }
+    @keyframes stagger-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gradient text shimmer (for title slides) */
+    .shimmer {
+      background: linear-gradient(
+        120deg,
+        var(--color-secondary) 0%,
+        var(--color-text-light) 50%,
+        var(--color-secondary) 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 200% center; }
+      50% { background-position: 0% center; }
+    }
+
+    /* Count-up number animation (use with JS below) */
+    .count-up {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pulse glow (subtle attention on key elements) */
+    .pulse-glow {
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 40%, transparent); }
+      50% { box-shadow: 0 0 20px 8px color-mix(in srgb, var(--color-accent) 20%, transparent); }
+    }
+
+    /* Draw-in border (for cards, highlights) */
+    .draw-border {
+      position: relative;
+    }
+    .draw-border::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--color-accent);
+      border-radius: 12px;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .draw-border.visible::after,
+    .fragment.draw-border.visible::after {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* ═══════════════════════════════════════════
+       SLIDE SPACING & CHROME
+       ═══════════════════════════════════════════ */
+    .reveal .slides section {
+      padding: 2.5em;
+    }
+
+    /* Clean slide numbers (replaces ugly progress bar) */
+    .reveal .slide-number {
+      font-family: var(--font-body);
+      font-size: 0.55em;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      background: transparent;
+      bottom: 1.2em;
+      right: 1.5em;
+    }
+
+    /* Gradient mesh background (use on dark slides) */
+    .mesh-bg {
+      background:
+        radial-gradient(ellipse at 20% 50%, color-mix(in srgb, var(--color-primary) 60%, black) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--color-accent) 30%, black) 0%, transparent 50%),
+        var(--color-bg-dark) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ══════════════════════════════════════
+           TITLE SLIDE — mesh background + shimmer
+           ══════════════════════════════════════ -->
+      <section class="mesh-bg" data-background-color="var(--color-bg-dark)">
+        <h1 class="shimmer">Presentation Title</h1>
+        <h3 style="color: var(--color-text-muted);">Subtitle or tagline</h3>
+        <aside class="notes">Speaker notes: introduce the topic</aside>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           CHAPTER BREAK — section divider
+           ══════════════════════════════════════ -->
+      <section data-background-color="var(--color-bg-dark)">
+        <p class="chapter-label">Part 01</p>
+        <h2>Chapter Title</h2>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           TWO-COLUMN — text + image
+           ══════════════════════════════════════ -->
+      <section>
+        <h2>Insight Headline</h2>
+        <div class="two-column">
+          <div>
+            <ul>
+              <li class="fragment rise"><strong>Key point</strong> — supporting detail</li>
+              <li class="fragment rise">Another point with evidence</li>
+              <li class="fragment rise">Third point that drives it home</li>
+            </ul>
+          </div>
+          <div>
+            <img src="images/placeholder.png" alt="Description" class="fragment blur-in">
+          </div>
+        </div>
+        <aside class="notes">Speaker notes go here</aside>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           STAT CALLOUT — big number
+           ══════════════════════════════════════ -->
+      <section>
+        <h2>A Striking Number</h2>
+        <div class="stat-callout">
+          <div class="number fragment pop">92%</div>
+          <div class="label fragment rise">of something important</div>
+        </div>
+        <p class="source">Source: Citation, 2025</p>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           ICON GRID — 3-4 items with stagger
+           ══════════════════════════════════════ -->
+      <section>
+        <h2>Key Components</h2>
+        <div class="icon-grid stagger">
+          <div class="item">
+            <span class="icon">⚡</span>
+            <h4>Speed</h4>
+            <p>Brief description of this component</p>
+          </div>
+          <div class="item">
+            <span class="icon">🔒</span>
+            <h4>Security</h4>
+            <p>Brief description of this component</p>
+          </div>
+          <div class="item">
+            <span class="icon">📊</span>
+            <h4>Analytics</h4>
+            <p>Brief description of this component</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           GLASS CARD — on dark background
+           ══════════════════════════════════════ -->
+      <section class="mesh-bg" data-background-color="var(--color-bg-dark)">
+        <h2>Glass Card Layout</h2>
+        <div class="two-column">
+          <div class="glass-card fragment rise">
+            <h4>First Insight</h4>
+            <p style="font-size: 0.85em;">Detail that supports the insight with real evidence</p>
+          </div>
+          <div class="glass-card fragment rise">
+            <h4>Second Insight</h4>
+            <p style="font-size: 0.85em;">Another detail with specific numbers or data</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           COMPARISON — side by side
+           ══════════════════════════════════════ -->
+      <section>
+        <h2>Before vs After</h2>
+        <div class="comparison">
+          <div class="side fragment rise">
+            <h3>Before</h3>
+            <ul>
+              <li>Pain point one</li>
+              <li>Pain point two</li>
+            </ul>
+          </div>
+          <div class="side fragment rise">
+            <h3>After</h3>
+            <ul>
+              <li>Improvement one</li>
+              <li>Improvement two</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           TIMELINE
+           ══════════════════════════════════════ -->
+      <section>
+        <h2>How We Got Here</h2>
+        <div class="timeline stagger">
+          <span class="year">2017</span>
+          <span class="event">The paper that started it all</span>
+          <span class="year">2020</span>
+          <span class="event">Scaling revealed the pattern</span>
+          <span class="year">2024</span>
+          <span class="event">Production deployment at scale</span>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           STATEMENT — single impactful sentence
+           ══════════════════════════════════════ -->
+      <section data-background-color="var(--color-bg-dark)">
+        <div class="statement">
+          <p class="fragment blur-in" style="color: var(--color-text-light);">
+            The best interface is no interface.
+          </p>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           QUOTE
+           ══════════════════════════════════════ -->
+      <section>
+        <blockquote class="fragment rise">
+          "The best way to predict the future is to invent it."
+        </blockquote>
+        <p class="source">— Alan Kay</p>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           AUTO-ANIMATE — morph between slides
+           Two consecutive sections with data-auto-animate.
+           Matching elements (by data-id or text) morph smoothly.
+           ══════════════════════════════════════ -->
+      <section data-auto-animate>
+        <h2 data-id="morph-title" style="font-size: 1.5em;">Start Small</h2>
+        <div data-id="morph-box" style="background: var(--color-accent); width: 100px; height: 100px; margin: 1em auto; border-radius: 8px;"></div>
+      </section>
+      <section data-auto-animate>
+        <h2 data-id="morph-title" style="font-size: 2.5em; color: var(--color-accent);">Think Big</h2>
+        <div data-id="morph-box" style="background: var(--color-primary); width: 300px; height: 200px; margin: 1em auto; border-radius: 50px;"></div>
+        <p class="fragment rise">Elements morph automatically between slides</p>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           CODE — syntax highlighting with line-by-line reveal
+           Pipe-separated line numbers create step-through.
+           ══════════════════════════════════════ -->
+      <section>
+        <h2>Code Walkthrough</h2>
+        <pre><code class="language-python" data-trim data-line-numbers="1-2|3-4|5-6">
+def attention(Q, K, V):
+    """Scaled dot-product attention"""
+    d_k = Q.size(-1)
+    scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(d_k)
+    weights = F.softmax(scores, dim=-1)
+    return torch.matmul(weights, V)
+        </code></pre>
+        <aside class="notes">Each press highlights the next group of lines</aside>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           R-STACK — layered image reveal
+           Stack images on top of each other,
+           reveal progressively with fragments.
+           ══════════════════════════════════════ -->
+      <section>
+        <h2>Progressive Reveal</h2>
+        <div class="r-stack">
+          <img src="images/placeholder.png" alt="Step 1" width="500">
+          <img class="fragment" src="images/placeholder.png" alt="Step 2" width="500">
+          <img class="fragment" src="images/placeholder.png" alt="Step 3" width="500">
+        </div>
+        <aside class="notes">r-stack layers images; fragments reveal them one by one</aside>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           R-FIT-TEXT — auto-sized text
+           Text grows to fill available space.
+           ══════════════════════════════════════ -->
+      <section data-background-color="var(--color-bg-dark)">
+        <h2 class="r-fit-text" style="color: var(--color-text-light);">FIT TEXT</h2>
+        <aside class="notes">r-fit-text makes text fill the slide — great for impact</aside>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           BACKGROUND IMAGE — with opacity overlay
+           ══════════════════════════════════════ -->
+      <section data-background-image="images/placeholder.png"
+               data-background-size="cover"
+               data-background-opacity="0.3">
+        <h2>Image Background</h2>
+        <p>Content sits on top of a dimmed background image</p>
+        <aside class="notes">data-background-opacity controls the dim level</aside>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           BACKGROUND GRADIENT
+           ══════════════════════════════════════ -->
+      <section data-background-gradient="linear-gradient(135deg, #1E2761 0%, #065A82 50%, #02C39A 100%)">
+        <h2 style="color: white;">Gradient Background</h2>
+        <p style="color: rgba(255,255,255,0.8);">CSS gradients as slide backgrounds — no images needed</p>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           VERTICAL SLIDE STACK — drill-down content
+           Wrap in an outer <section>. Down arrow dives in,
+           right arrow skips the stack.
+           ══════════════════════════════════════ -->
+      <section>
+        <section>
+          <h2>Vertical Stack: Overview</h2>
+          <p>Press ↓ to dive deeper, → to skip</p>
+        </section>
+        <section>
+          <h2>Detail Level 1</h2>
+          <ul>
+            <li>Supporting detail that not everyone needs</li>
+            <li>Appendix-style deep dive content</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Detail Level 2</h2>
+          <p>Even deeper — data tables, methodology, etc.</p>
+        </section>
+      </section>
+
+      <!-- ══════════════════════════════════════
+           BACKGROUND VIDEO — looping ambient video
+           ══════════════════════════════════════ -->
+      <!--
+      <section data-background-video="video.mp4"
+               data-background-video-loop
+               data-background-video-muted
+               data-background-opacity="0.2">
+        <h2 style="color: white;">Video Background</h2>
+        <p style="color: rgba(255,255,255,0.8);">Ambient looping video behind content</p>
+      </section>
+      -->
+
+      <!-- ══════════════════════════════════════
+           IFRAME BACKGROUND — live webpage
+           ══════════════════════════════════════ -->
+      <!--
+      <section data-background-iframe="https://example.com"
+               data-background-interactive>
+        <div style="background: rgba(0,0,0,0.7); padding: 1em 2em; border-radius: 12px;">
+          <h2 style="color: white;">Live Demo</h2>
+          <p style="color: rgba(255,255,255,0.8);">Interactive webpage as background</p>
+        </div>
+      </section>
+      -->
+
+      <!-- ══════════════════════════════════════
+           CLOSING — key takeaways
+           ══════════════════════════════════════ -->
+      <section class="mesh-bg" data-background-color="var(--color-bg-dark)">
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li class="fragment rise">First insight the audience should remember</li>
+          <li class="fragment rise">Second insight with a concrete number</li>
+          <li class="fragment rise">Third insight — the call to action</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS
+       ═══════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/search/search.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/zoom/zoom.js"></script>
+
+  <script>
+    Reveal.initialize({
+      // Navigation
+      hash: true,
+      history: true,           // browser back/forward navigates slides
+      controls: true,
+      progress: false,         // disabled — slide numbers are cleaner
+      slideNumber: 'c/t',      // "3/12" format
+      navigationMode: 'default',
+      jumpToSlide: true,       // press G to jump to slide
+
+      // Layout
+      center: true,
+      width: 960,
+      height: 700,
+      margin: 0.04,
+
+      // Transitions
+      transition: 'fade',      // fade > slide for premium feel
+      transitionSpeed: 'default',
+      backgroundTransition: 'fade',
+
+      // Auto-animate (morph between slides)
+      autoAnimate: true,
+      autoAnimateEasing: 'ease',
+      autoAnimateDuration: 0.8,
+      autoAnimateUnmatched: true,
+
+      // PDF export: add ?print-pdf to URL, then Ctrl+P
+      pdfSeparateFragments: false,  // consolidate fragments on one page
+
+      // Scroll view: add ?view=scroll to URL for scrollable version
+      scrollActivationWidth: 435,   // auto-scroll on mobile
+
+      // Math
+      math: { renderer: 'KaTeX' },
+
+      // Plugins
+      plugins: [RevealNotes, RevealHighlight, RevealMath.KaTeX, RevealSearch, RevealZoom]
+    });
+
+    // Count-up animation for numbers with class="count-up" data-target="92"
+    Reveal.on('slidetransitionend', () => {
+      document.querySelectorAll('.count-up[data-target]').forEach(el => {
+        if (el.dataset.counted) return;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(target * eased) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.dataset.counted = 'true';
+        }
+        requestAnimationFrame(tick);
+      });
+    });
+  </script>
+</body>
+</html>

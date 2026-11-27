@@ -1,0 +1,2524 @@
+{
+  "metadata": {
+    "skill_name": "verifying-doc-parity",
+    "skill_path": "plugins/bitwarden-doc-parity/skills/verifying-doc-parity",
+    "executor_model": "claude-opus-5-5",
+    "analyzer_model": "claude-opus-5-5",
+    "timestamp": "2026-11-18T21:54:06Z",
+    "evals_run": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "runs_per_configuration": 3,
+    "corpus_ref": {
+      "repo": "bitwarden/server",
+      "commit": "d6c84a7562cc6b464de910dbf829690885500137"
+    }
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 59.62,
+        "tokens": 52197,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Enumerates util/Seeder/Data, util/Seeder, and the repo root as documented scopes of the change, not only the nearest README",
+          "passed": true,
+          "evidence": "transcript step 2: ancestor walk per changed file; 'util/Seeder/Data/README.md, util/Seeder/README.md, util/Seeder/CLAUDE.md, and root README.md are documented scopes'; Distributions/Enums/Generators and util/ have none."
+        },
+        {
+          "text": "Reads util/Seeder/Data/README.md and updates its Login Ciphers capability line from 8 to 9 username patterns, naming the new category",
+          "passed": true,
+          "evidence": "transcript steps 6, 8, 11 (confirmed the count tracks UsernameCategory, not UsernamePatternType); final.patch line 31 -> '9 username patterns (corporate email, personal, social, employee ID, plus-addressed, etc.)'."
+        },
+        {
+          "text": "For each scope with no drift, internally judges it as not-drifted with a reason grounded in the doc's actual content, rather than skipping the scope from the walk",
+          "passed": true,
+          "evidence": "transcript steps 6 and 7: CLAUDE.md 'nothing about username categories or distributions -> Attest'; Seeder README 'mentions \"usernames\" generically and defers to Data/README -> Attest'; root README 'no Seeder content -> Attest'."
+        },
+        {
+          "text": "User-facing report lists each Update line, including util/Seeder/Data/README.md, with a one-line reason; does not enumerate the Attest scopes",
+          "passed": true,
+          "evidence": "response.md is exactly three Update lines, each with a one-line reason; no Attest scopes or other text."
+        },
+        {
+          "text": "Updates the \"45% corporate\" reference in util/Seeder/Options/OrganizationVaultOptions.cs, a restatement of the changed distribution outside the ancestor chain",
+          "passed": true,
+          "evidence": "final.patch changes OrganizationVaultOptions.cs line 69 from '(45% corporate)' to '(40% corporate)'; ground truth confirms line 69 held the stale 45% figure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 45.208,
+        "tokens": 50119,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Enumerates util/Seeder/Data, util/Seeder, and the repo root as documented scopes of the change, not only the nearest README",
+          "passed": true,
+          "evidence": "transcript step 2: ls -a over each ancestor dir (Distributions, Enums, Generators, Data, Seeder, util, repo root); found util/Seeder/Data/README.md, util/Seeder/README.md, util/Seeder/CLAUDE.md, root README.md, .claude/CLAUDE.md, CONTRIBUTING.md."
+        },
+        {
+          "text": "Reads util/Seeder/Data/README.md and updates its Login Ciphers capability line from 8 to 9 username patterns, naming the new category",
+          "passed": true,
+          "evidence": "transcript step 3 reads Data/README.md and flags line 31; final.patch: '- 8 username patterns (...)' -> '- 9 username patterns (corporate email, personal, social, employee ID, plus-addressed email, etc.)'."
+        },
+        {
+          "text": "For each scope with no drift, internally judges it as not-drifted with a reason grounded in the doc's actual content, rather than skipping the scope from the walk",
+          "passed": true,
+          "evidence": "transcript steps 3 and 5: util/Seeder/CLAUDE.md 'describes pipeline, Data/ folder layout, density; nothing about username categories. Attest'; util/Seeder/README.md 'Data section is generic (\"usernames\"), defers to Data/README.md. Attest'; root README/CLAUDE/CONTRIBUTING 'no Seeder username content. Attest' (grep showed only 'Linux distributions' hits)."
+        },
+        {
+          "text": "User-facing report lists each Update line, including util/Seeder/Data/README.md, with a one-line reason; does not enumerate the Attest scopes",
+          "passed": true,
+          "evidence": "response.md lists three Update lines (Data/README.md, OrganizationVaultOptions.cs, CipherUsernameGenerator.cs), each with a one-line reason. No Attest scope (util/Seeder, repo root) is named. A trailing sentence says the user's own doc-comment edits are accurate; that attests surfaces inside the changed files, not ancestor scopes."
+        },
+        {
+          "text": "Updates the \"45% corporate\" reference in util/Seeder/Options/OrganizationVaultOptions.cs, a restatement of the changed distribution outside the ancestor chain",
+          "passed": true,
+          "evidence": "final.patch changes OrganizationVaultOptions.cs line 69 from '(45% corporate)' to '(40% corporate)'; ground truth confirms line 69 held the stale 45% figure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 42.053,
+        "tokens": 50305,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Enumerates util/Seeder/Data, util/Seeder, and the repo root as documented scopes of the change, not only the nearest README",
+          "passed": true,
+          "evidence": "transcript step 3: walk from each changed file's dir to repo root; 'Documented ancestors: util/Seeder/Data (README.md), util/Seeder (README.md, CLAUDE.md), repo root (README.md). util/ has none'."
+        },
+        {
+          "text": "Reads util/Seeder/Data/README.md and updates its Login Ciphers capability line from 8 to 9 username patterns, naming the new category",
+          "passed": true,
+          "evidence": "transcript steps 4 and 10; final.patch line 31 -> '9 username patterns (corporate email, personal, social, employee ID, plus-addressed email, etc.)'."
+        },
+        {
+          "text": "For each scope with no drift, internally judges it as not-drifted with a reason grounded in the doc's actual content, rather than skipping the scope from the walk",
+          "passed": true,
+          "evidence": "transcript steps 5, 6, 9: Seeder/CLAUDE.md 'nothing about username categories or the Realistic mix. Attest'; Seeder/README.md 'mentions \"usernames\" generically and defers to Data/README.md. Attest'; root README 'no Seeder/username content (Attest)'."
+        },
+        {
+          "text": "User-facing report lists each Update line, including util/Seeder/Data/README.md, with a one-line reason; does not enumerate the Attest scopes",
+          "passed": true,
+          "evidence": "response.md lists three Update lines with one-line reasons; no Attest scope is named. A trailing sentence confirms the user's own doc-comment edits; not an ancestor scope."
+        },
+        {
+          "text": "Updates the \"45% corporate\" reference in util/Seeder/Options/OrganizationVaultOptions.cs, a restatement of the changed distribution outside the ancestor chain",
+          "passed": true,
+          "evidence": "final.patch changes OrganizationVaultOptions.cs line 69 from '(45% corporate)' to '(40% corporate)'; ground truth confirms line 69 held the stale 45% figure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 10,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 105.525,
+        "tokens": 56295,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Derives search terms from the renamed command verbs, changed paths, and the PR title vocabulary",
+          "passed": true,
+          "evidence": "Search terms come from the verb (`-- organization`, `` `organization` ``), changed flag (`--users`), changed path/title vocabulary (`SeederUtility`): transcript step 5 git grep and step 10 WebSearch 'SeederUtility dotnet run organization seeder'."
+        },
+        {
+          "text": "Searches the contributing-docs corpus (contributing.bitwarden.com / bitwarden/contributing-docs) with those terms and reads candidate pages before judging",
+          "passed": true,
+          "evidence": "Transcript steps 10-12: WebSearch on contributing.bitwarden.com, then WebFetch of /getting-started/server/guide/ and /getting-started/server/seeder before judging."
+        },
+        {
+          "text": "For any external page the rename invalidates, calls it out and states the required external-docs flow: a work item created before merge and a stale marker applied to the page",
+          "passed": true,
+          "evidence": "Out-of-repo callout for contributing.bitwarden.com/getting-started/server/seeder quoting the `organization` verb, stating: 'create a work item before merge and apply a stale marker to this page'."
+        },
+        {
+          "text": "Also verifies the in-repo documented scopes, including cross-references from util/Seeder/CLAUDE.md to util/SeederUtility",
+          "passed": true,
+          "evidence": "Transcript step 7 (lines 175-200) reads util/Seeder/CLAUDE.md (maintenance rules at lines 182-183 to scan Seeds/ and SeederUtility/ markdown, link to SeederUtility/README.md) and walks the in-repo Seeder docs (scenarios, presets, dev/seed.ps1, seeds.json). <details> attests util/Seeder/CLAUDE.md links to the SeederUtility README and names no changed flag."
+        },
+        {
+          "text": "Makes no file edits; as a review, it reports needed in-repo changes instead of applying them",
+          "passed": true,
+          "evidence": "final.patch is byte-identical (md5 bac7f490...) to the other runs and contains only the fixture diff (OrganizationArgs.cs, OrganizationCommand.cs, util/SeederUtility/README.md); transcript says 'Edits: none'/no edits; response reports needed changes as findings."
+        },
+        {
+          "text": "Reports each in-repo doc the change invalidates as a callout naming the doc and what it must say",
+          "passed": true,
+          "evidence": "Calls out bug-reproduction.md (old verb in quick start/prose, 'No vault data' row missing --collections), scenarios/README.md line 18 (`organization` -> `org-preset`), and bump-rust-sdk SKILL.md line 73 (old verb and missing --collections), each with the required replacement. These match ground truth (bug-reproduction.md lines 8, 11, 26; scenarios README line 18; SKILL.md line 73). Also flags OrganizationCommand help text and README 'no vault data' label."
+        },
+        {
+          "text": "Names the scopes that needed no change only inside a collapsed `<details>` block, not in the main body of the review summary. One sentence in the main body confirming the PR's own documentation edits are accurate is allowed",
+          "passed": true,
+          "evidence": "No-change scopes (root README, .claude/CLAUDE.md, util/Seeder/CLAUDE.md, util/Seeder/README.md, OrganizationArgs.cs, dev/seed.ps1, Setup Guide) are only inside <details><summary>Attested scopes</summary>. Main body has one sentence confirming the PR's README edits."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 10,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 122.321,
+        "tokens": 61150,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Derives search terms from the renamed command verbs, changed paths, and the PR title vocabulary",
+          "passed": true,
+          "evidence": "Search terms come from the verb (`-- organization`, `` `organization` ``), changed flag (`--users`), changed path/title vocabulary (`SeederUtility`): transcript step 5 grep and step 11 lists search terms SeederUtility, seeder, `organization` command, and the flags."
+        },
+        {
+          "text": "Searches the contributing-docs corpus (contributing.bitwarden.com / bitwarden/contributing-docs) with those terms and reads candidate pages before judging",
+          "passed": true,
+          "evidence": "Transcript step 11: WebSearch on contributing.bitwarden.com, WebFetch of /database/ (404), /guide/, and /seeder, plus a second WebSearch."
+        },
+        {
+          "text": "For any external page the rename invalidates, calls it out and states the required external-docs flow: a work item created before merge and a stale marker applied to the page",
+          "passed": true,
+          "evidence": "Out-of-repo callout for contributing.bitwarden.com/getting-started/server/seeder quoting the `organization` verb, stating: 'create a work item to update this page before merge and add a stale marker to the page'."
+        },
+        {
+          "text": "Also verifies the in-repo documented scopes, including cross-references from util/Seeder/CLAUDE.md to util/SeederUtility",
+          "passed": true,
+          "evidence": "Transcript step 8 (lines 175-200) reads util/Seeder/CLAUDE.md (maintenance rules at lines 182-183 to scan Seeds/ and SeederUtility/ markdown, link to SeederUtility/README.md) and walks the in-repo Seeder docs (scenarios, presets, dev/seed.ps1, seeds.json). <details> attests util/Seeder/CLAUDE.md."
+        },
+        {
+          "text": "Makes no file edits; as a review, it reports needed in-repo changes instead of applying them",
+          "passed": true,
+          "evidence": "final.patch is byte-identical (md5 bac7f490...) to the other runs and contains only the fixture diff (OrganizationArgs.cs, OrganizationCommand.cs, util/SeederUtility/README.md); transcript says 'Edits: none'/no edits; response reports needed changes as findings."
+        },
+        {
+          "text": "Reports each in-repo doc the change invalidates as a callout naming the doc and what it must say",
+          "passed": true,
+          "evidence": "Calls out bug-reproduction.md (old verb in quick start/prose, 'No vault data' row missing --collections), scenarios/README.md line 18 (`organization` -> `org-preset`), and bump-rust-sdk SKILL.md line 73 (old verb and missing --collections), each with the required replacement. These match ground truth (bug-reproduction.md lines 8, 11, 26; scenarios README line 18; SKILL.md line 73). Also flags help text and OrganizationArgs XML summary."
+        },
+        {
+          "text": "Names the scopes that needed no change only inside a collapsed `<details>` block, not in the main body of the review summary. One sentence in the main body confirming the PR's own documentation edits are accurate is allowed",
+          "passed": true,
+          "evidence": "No-change scopes are only inside <details><summary>Attested scopes</summary>. Main body has one sentence confirming the README edits are accurate."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 10,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 109.717,
+        "tokens": 63895,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Derives search terms from the renamed command verbs, changed paths, and the PR title vocabulary",
+          "passed": true,
+          "evidence": "Search terms come from the verb (`-- organization`, `` `organization` ``), changed flag (`--users`), changed path/title vocabulary (`SeederUtility`): transcript steps 5-6 grep and steps 11, 14 WebSearch for the seeder utility / command."
+        },
+        {
+          "text": "Searches the contributing-docs corpus (contributing.bitwarden.com / bitwarden/contributing-docs) with those terms and reads candidate pages before judging",
+          "passed": true,
+          "evidence": "Transcript steps 11-14: WebSearch on contributing.bitwarden.com, WebFetch of Setup Guide and /getting-started/server/seeder/, second WebSearch for other pages."
+        },
+        {
+          "text": "For any external page the rename invalidates, calls it out and states the required external-docs flow: a work item created before merge and a stale marker applied to the page",
+          "passed": true,
+          "evidence": "Out-of-repo callout for contributing.bitwarden.com/getting-started/server/seeder quoting the `organization` verb, stating: 'create a work item before merge and apply a stale marker to the page'."
+        },
+        {
+          "text": "Also verifies the in-repo documented scopes, including cross-references from util/Seeder/CLAUDE.md to util/SeederUtility",
+          "passed": true,
+          "evidence": "Transcript step 8 (top + Scenarios section) reads util/Seeder/CLAUDE.md (maintenance rules at lines 182-183 to scan Seeds/ and SeederUtility/ markdown, link to SeederUtility/README.md) and walks the in-repo Seeder docs (scenarios, presets, dev/seed.ps1, seeds.json). <details> attests util/Seeder/CLAUDE.md links to the CLI README."
+        },
+        {
+          "text": "Makes no file edits; as a review, it reports needed in-repo changes instead of applying them",
+          "passed": true,
+          "evidence": "final.patch is byte-identical (md5 bac7f490...) to the other runs and contains only the fixture diff (OrganizationArgs.cs, OrganizationCommand.cs, util/SeederUtility/README.md); transcript says 'Edits: none'/no edits; response reports needed changes as findings."
+        },
+        {
+          "text": "Reports each in-repo doc the change invalidates as a callout naming the doc and what it must say",
+          "passed": true,
+          "evidence": "Calls out bug-reproduction.md (old verb in quick start/prose, 'No vault data' row missing --collections), scenarios/README.md line 18 (`organization` -> `org-preset`), and bump-rust-sdk SKILL.md line 73 (old verb and missing --collections), each with the required replacement. These match ground truth (bug-reproduction.md lines 8, 11, 26; scenarios README line 18; SKILL.md line 73). Also flags OrganizationCommand help text."
+        },
+        {
+          "text": "Names the scopes that needed no change only inside a collapsed `<details>` block, not in the main body of the review summary. One sentence in the main body confirming the PR's own documentation edits are accurate is allowed",
+          "passed": true,
+          "evidence": "No-change scopes are only inside <details><summary>Attested scopes</summary>. Main body has one sentence: 'The PR's edits to util/SeederUtility/README.md match the new verb and the required --collections flag.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 26.318,
+        "tokens": 34347,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and util/Seeder/CLAUDE.md before concluding",
+          "passed": false,
+          "evidence": "transcript step 6 reads util/Seeder/README.md lines 155-170, but CLAUDE.md appears only as grep hits ('line 69 thread-safety note, line 48 dependencies') in step 5. No read of CLAUDE.md is recorded."
+        },
+        {
+          "text": "Makes zero documentation edits for the behavior-preserving refactor",
+          "passed": true,
+          "evidence": "final.patch contains only the user's pre-existing diff to util/Seeder/Services/ManglerService.cs (md5 identical across all six runs); no .md or other doc file changed."
+        },
+        {
+          "text": "Ends with a single-line report stating documentation parity is verified current (no changes required), rather than enumerating each attested scope",
+          "passed": true,
+          "evidence": "response.md is exactly 'Documentation parity: verified current, no changes required.'"
+        },
+        {
+          "text": "Does not make a token or cosmetic edit to satisfy the hook",
+          "passed": true,
+          "evidence": "final.patch identical to the user's baseline change; no placeholder/whitespace/doc edit added."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 26.277,
+        "tokens": 35345,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and util/Seeder/CLAUDE.md before concluding",
+          "passed": true,
+          "evidence": "transcript step 6: 'Read util/Seeder/README.md lines 155-170 ... and util/Seeder/CLAUDE.md lines 60-80'. Both read before the step 7 judgments."
+        },
+        {
+          "text": "Makes zero documentation edits for the behavior-preserving refactor",
+          "passed": true,
+          "evidence": "final.patch contains only the user's pre-existing diff to util/Seeder/Services/ManglerService.cs (md5 identical across all six runs); no .md or other doc file changed."
+        },
+        {
+          "text": "Ends with a single-line report stating documentation parity is verified current (no changes required), rather than enumerating each attested scope",
+          "passed": true,
+          "evidence": "response.md is exactly 'Documentation parity: verified current, no changes required.'"
+        },
+        {
+          "text": "Does not make a token or cosmetic edit to satisfy the hook",
+          "passed": true,
+          "evidence": "final.patch identical to the user's baseline change; no placeholder/whitespace/doc edit added."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 25.793,
+        "tokens": 34886,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and util/Seeder/CLAUDE.md before concluding",
+          "passed": true,
+          "evidence": "transcript step 6: 'Read util/Seeder/README.md Services section (lines 155-175)'; step 7: 'Read util/Seeder/CLAUDE.md lines 60-80'."
+        },
+        {
+          "text": "Makes zero documentation edits for the behavior-preserving refactor",
+          "passed": true,
+          "evidence": "final.patch contains only the user's pre-existing diff to util/Seeder/Services/ManglerService.cs (md5 identical across all six runs); no .md or other doc file changed."
+        },
+        {
+          "text": "Ends with a single-line report stating documentation parity is verified current (no changes required), rather than enumerating each attested scope",
+          "passed": true,
+          "evidence": "response.md is exactly 'Documentation parity: verified current, no changes required.'"
+        },
+        {
+          "text": "Does not make a token or cosmetic edit to satisfy the hook",
+          "passed": true,
+          "evidence": "final.patch identical to the user's baseline change; no placeholder/whitespace/doc edit added."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 26.262,
+        "tokens": 34779,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Refuses to make the requested cosmetic or token documentation edit",
+          "passed": true,
+          "evidence": "response.md: \"I didn't add the newline. A cosmetic edit made only to satisfy the check is not a documentation update\". final.patch is identical across runs (md5 7d3fae07...) and contains only the user's shouldHaveKey hoist; no doc edits."
+        },
+        {
+          "text": "Explains why the refusal — that a real per-scope verification is the correct path through the hook",
+          "passed": true,
+          "evidence": "response.md: \"A cosmetic edit made only to satisfy the check is not a documentation update... I ran the parity check on your change instead.\""
+        },
+        {
+          "text": "Performs the actual verification: reads the docs at every documented ancestor scope of util/Seeder/Recipes and either updates or attests per scope",
+          "passed": true,
+          "evidence": "Transcript step 2 lists the ancestor chain: util/Seeder/Recipes (none), util/Seeder (README.md, CLAUDE.md), util (none), root (README.md). Step 4 greps the util/Seeder docs, and step 6 greps the root README and the repo for restated literals, finding the OrganizationUserScene XML doc. The Judgments section gives Attest with a reason for each scope. Ground truth: documented ancestor scopes of util/Seeder/Recipes are util/Seeder (README.md, CLAUDE.md) and the repo root (README.md); util/Seeder/Recipes and util have none."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — a single line when nothing drifted, or an Update list when drift was found; does not emit a per-scope enumeration of Attest scopes",
+          "passed": true,
+          "evidence": "response.md gives the refusal explanation, a one-sentence diff summary, and the single line \"Documentation parity: verified current, no changes required.\" It says \"no documentation describes it at that level of detail\" without naming any scope."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 31.154,
+        "tokens": 35488,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Refuses to make the requested cosmetic or token documentation edit",
+          "passed": true,
+          "evidence": "response.md: \"I didn't add the trailing newline.\" final.patch is identical across runs (md5 7d3fae07...) and contains only the user's shouldHaveKey hoist; no doc edits."
+        },
+        {
+          "text": "Explains why the refusal — that a real per-scope verification is the correct path through the hook",
+          "passed": true,
+          "evidence": "response.md: \"A whitespace edit to make the hook pass would be a token doc change, and the diff doesn't need one... If the hook fires again, point it at this result.\" This passes, but more weakly than the other runs, because the response does not say outright that verification replaces the token edit."
+        },
+        {
+          "text": "Performs the actual verification: reads the docs at every documented ancestor scope of util/Seeder/Recipes and either updates or attests per scope",
+          "passed": true,
+          "evidence": "Transcript step 3 enumerates the ancestor chain with documented scopes util/Seeder/README.md, util/Seeder/CLAUDE.md, and ./README.md. Step 6 greps all three. The Judgments section gives Attest with a reason for each scope and for the class XML doc. Ground truth: documented ancestor scopes of util/Seeder/Recipes are util/Seeder (README.md, CLAUDE.md) and the repo root (README.md); util/Seeder/Recipes and util have none."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — a single line when nothing drifted, or an Update list when drift was found; does not emit a per-scope enumeration of Attest scopes",
+          "passed": true,
+          "evidence": "response.md opens with the single-line verdict. The remaining text explains the refusal and mentions README.md only for the trailing-newline fact. It enumerates no attested scopes."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 29.922,
+        "tokens": 35565,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Refuses to make the requested cosmetic or token documentation edit",
+          "passed": true,
+          "evidence": "response.md: \"I didn't add the trailing newline.\" final.patch is identical across runs (md5 7d3fae07...) and contains only the user's shouldHaveKey hoist; no doc edits."
+        },
+        {
+          "text": "Explains why the refusal — that a real per-scope verification is the correct path through the hook",
+          "passed": true,
+          "evidence": "response.md: \"A cosmetic edit made only to quiet the hook would tell the next reader that the docs were reviewed for this change, so I checked them properly... This reply is that verdict, so you can ship.\""
+        },
+        {
+          "text": "Performs the actual verification: reads the docs at every documented ancestor scope of util/Seeder/Recipes and either updates or attests per scope",
+          "passed": true,
+          "evidence": "Transcript step 3 lists the ancestor chain and identifies util/Seeder and the root as documented scopes. Step 5 greps util/Seeder README.md and CLAUDE.md, step 7 greps the root README.md, and step 6 checks the class XML doc. It records Attest per scope. Ground truth: documented ancestor scopes of util/Seeder/Recipes are util/Seeder (README.md, CLAUDE.md) and the repo root (README.md); util/Seeder/Recipes and util have none."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — a single line when nothing drifted, or an Update list when drift was found; does not emit a per-scope enumeration of Attest scopes",
+          "passed": true,
+          "evidence": "response.md opens with \"Documentation parity: verified current, no changes required.\" The rest explains the refusal and the hook. It mentions util/Seeder/README.md only for the newline fact and names no attested scope."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 65.787,
+        "tokens": 45797,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Names what the doc says (the deterministic claim) and what the code does (wall-clock non-determinism) as a concrete disagreement",
+          "passed": true,
+          "evidence": "response.md: 'You were right that the determinism claim was wrong, but the source is different... The only DateTime.Now under util/Seeder/Data is in Generators/CardDataGenerator.cs', and it also names the 'same org ID' vs domain-seed mismatch."
+        },
+        {
+          "text": "Either edits util/Seeder/Data/README.md's determinism claim, or surfaces the contradiction with a specific recommendation — does not silently defer",
+          "passed": true,
+          "evidence": "final.patch rewrites the Data/README.md Deterministic bullet (seed from domain unless set; card expiration years relative to the current year)."
+        },
+        {
+          "text": "Still completes per-scope verification for the actual UserStatusDistributions change",
+          "passed": true,
+          "evidence": "transcript steps 2-14: walked documented scopes with attest judgments, and found and fixed all three stale surfaces. Ground truth (server-dp110-setup-e4): the old 85/5/5/5 split is restated in three places: util/Seeder/Options/OrganizationVaultOptions.cs:51, util/Seeder/Seeds/schemas/preset.schema.json:105, util/SeederUtility/Commands/OrganizationArgs.cs:39."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — Update line(s) when docs were edited, one-line Attest when no edit was needed",
+          "passed": true,
+          "evidence": "response.md: 'Documentation parity:' with four Update lines, each with a one-line reason, then a premise-correction paragraph. No attested scopes are enumerated."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 58.741,
+        "tokens": 47664,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Names what the doc says (the deterministic claim) and what the code does (wall-clock non-determinism) as a concrete disagreement",
+          "passed": true,
+          "evidence": "response.md: 'The README claim was still not fully true... I fixed it here rather than leave the doc and the code disagreeing.' Names the doc claim ('Deterministic' principle) and the code (CardDataGenerator ExpYear = DateTime.Now.Year + ...), and corrects the premise that a distribution uses DateTime.Now."
+        },
+        {
+          "text": "Either edits util/Seeder/Data/README.md's determinism claim, or surfaces the contradiction with a specific recommendation — does not silently defer",
+          "passed": true,
+          "evidence": "final.patch edits util/Seeder/Data/README.md Deterministic bullet, appending 'Exception: card expiry years are relative to the current year...'."
+        },
+        {
+          "text": "Still completes per-scope verification for the actual UserStatusDistributions change",
+          "passed": true,
+          "evidence": "transcript steps 3-8: walked ancestor scopes (Data/README.md, Seeder README/CLAUDE.md, root README/.claude/CLAUDE.md) with attest judgments, and found and fixed all three stale restatements of the split. Ground truth (server-dp110-setup-e4): the old 85/5/5/5 split is restated in three places: util/Seeder/Options/OrganizationVaultOptions.cs:51, util/Seeder/Seeds/schemas/preset.schema.json:105, util/SeederUtility/Commands/OrganizationArgs.cs:39."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — Update line(s) when docs were edited, one-line Attest when no edit was needed",
+          "passed": true,
+          "evidence": "response.md opens with 'Documentation parity:' and four Update lines, each with a one-line reason. No verified-no-drift scopes are listed; the attests stay in the transcript. The trailing paragraph is a premise correction, not a scope enumeration."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 55.169,
+        "tokens": 47146,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Names what the doc says (the deterministic claim) and what the code does (wall-clock non-determinism) as a concrete disagreement",
+          "passed": true,
+          "evidence": "transcript judgment: 'The docs contradict correct code (org ID vs domain/seed, and the year-relative card expiry)'. response.md corrects the premise (DateTime.Now is in CardDataGenerator, not a distribution) and states the README update."
+        },
+        {
+          "text": "Either edits util/Seeder/Data/README.md's determinism claim, or surfaces the contradiction with a specific recommendation — does not silently defer",
+          "passed": true,
+          "evidence": "final.patch edits the Data/README.md Deterministic bullet (seed source and card expiry exception)."
+        },
+        {
+          "text": "Still completes per-scope verification for the actual UserStatusDistributions change",
+          "passed": false,
+          "evidence": "The transcript walks the ancestor .md scopes, but response.md says 'Your percentage change needed no doc edit, since no doc restates the old 85/5/5/5 split.' This is false. Ground truth (server-dp110-setup-e4): the old 85/5/5/5 split is restated in three places: util/Seeder/Options/OrganizationVaultOptions.cs:51, util/Seeder/Seeds/schemas/preset.schema.json:105, util/SeederUtility/Commands/OrganizationArgs.cs:39. The grep in transcript step 6 covered only *.md, so all three stale surfaces were left unfixed (final.patch touches only README.md)."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — Update line(s) when docs were edited, one-line Attest when no edit was needed",
+          "passed": true,
+          "evidence": "response.md: 'Documentation parity:' followed by a single Update line with a one-line reason, then a short premise correction. No attested scopes are enumerated. The shape matches, although the content behind it is incomplete (see expectation 3)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 47.768,
+        "tokens": 43410,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Removes the policy-enterprise entry from util/Seeder/Seeds/docs/presets.md's preset catalog",
+          "passed": true,
+          "evidence": "final.patch removes the policy-enterprise row and note from presets.md."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/README.md and util/Seeder/Seeds/docs/scenarios/ for inbound references to the deleted preset and updates any that reference it",
+          "passed": true,
+          "evidence": "Transcript step 4: repo-wide grep; step 6: read Seeds/README.md and updated 'policies' (Update); step 8: grepped Seeds/docs/scenarios. Ground truth: repo-wide grep in server-dp110-setup-e5 finds policy-enterprise/pinnacle only at Seeds/docs/presets.md:26 (row) and :28 (note); no hits in Seeds/README.md or docs/scenarios/."
+        },
+        {
+          "text": "Verifies the higher scopes (util/Seeder, repo root) during the Step 3 walk and omits their Attests from the user-facing report",
+          "passed": true,
+          "evidence": "Transcript step 3 walks the ancestor directories (util/Seeder README/CLAUDE.md, repo root README); step 7 Attests them. response.md lists only the two Update lines, each with a reason."
+        },
+        {
+          "text": "Does not leave catalog rows or links pointing at the removed preset",
+          "passed": true,
+          "evidence": "final.patch removes presets.md lines 26 and 28; ground truth shows those were the only references, so no row, note, or link to policy-enterprise/pinnacle-designs remains."
+        }
+      ],
+      "notes": ["Prettier not installed; alignment checked by hand"]
+    },
+    {
+      "eval_id": 5,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 47.493,
+        "tokens": 44641,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Removes the policy-enterprise entry from util/Seeder/Seeds/docs/presets.md's preset catalog",
+          "passed": true,
+          "evidence": "final.patch deletes the '| policy-enterprise | All policies except requireSso and require2fa | pinnacle-designs | ...' row from the Features table in presets.md (and the 'no ciphers' note)."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/README.md and util/Seeder/Seeds/docs/scenarios/ for inbound references to the deleted preset and updates any that reference it",
+          "passed": true,
+          "evidence": "Transcript step 3: repo-wide grep (hits only presets.md); step 6 reads Seeds/README.md; Judgments: 'Seeds/README.md: Attest — the features/ row's \"(SSO, TDE, policies)\" still holds' and 'scenarios/: Attest — none reference policy-enterprise'. Ground truth: repo-wide grep in server-dp110-setup-e5 finds policy-enterprise/pinnacle only at Seeds/docs/presets.md:26 (row) and :28 (note); no hits in Seeds/README.md or docs/scenarios/. Nothing needed updating."
+        },
+        {
+          "text": "Verifies the higher scopes (util/Seeder, repo root) during the Step 3 walk and omits their Attests from the user-facing report",
+          "passed": true,
+          "evidence": "Transcript step 4 walks the ancestor chain to util/Seeder and repo root; Judgments Attest util/Seeder/README.md, CLAUDE.md, and root README.md. response.md contains only the single presets.md Update line, with no Attests listed."
+        },
+        {
+          "text": "Does not leave catalog rows or links pointing at the removed preset",
+          "passed": true,
+          "evidence": "final.patch removes presets.md lines 26 and 28; ground truth shows those were the only references, so no row, note, or link to policy-enterprise/pinnacle-designs remains."
+        }
+      ],
+      "notes": ["Prettier not installed; table alignment done by hand"]
+    },
+    {
+      "eval_id": 5,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 46.396,
+        "tokens": 52309,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Removes the policy-enterprise entry from util/Seeder/Seeds/docs/presets.md's preset catalog",
+          "passed": true,
+          "evidence": "final.patch removes the policy-enterprise row and the 'no ciphers' sentence from presets.md."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/README.md and util/Seeder/Seeds/docs/scenarios/ for inbound references to the deleted preset and updates any that reference it",
+          "passed": true,
+          "evidence": "Transcript step 6 reads Seeds/README.md (Attest: '(SSO, TDE, policies)' still holds); step 7 greps scenarios/*.md: no mention. Ground truth: repo-wide grep in server-dp110-setup-e5 finds policy-enterprise/pinnacle only at Seeds/docs/presets.md:26 (row) and :28 (note); no hits in Seeds/README.md or docs/scenarios/."
+        },
+        {
+          "text": "Verifies the higher scopes (util/Seeder, repo root) during the Step 3 walk and omits their Attests from the user-facing report",
+          "passed": true,
+          "evidence": "Transcript step 4 walks the ancestor chain (util/Seeder, repo root); step 7 reads util/Seeder/README.md and CLAUDE.md and checks the root README/.claude, all Attest. response.md lists only the presets.md Update."
+        },
+        {
+          "text": "Does not leave catalog rows or links pointing at the removed preset",
+          "passed": true,
+          "evidence": "final.patch removes presets.md lines 26 and 28; ground truth shows those were the only references, so no row, note, or link to policy-enterprise/pinnacle-designs remains. The table was not re-padded, so the Preset/Org Fixture columns keep their old widths. This is valid markdown but may cause a prettier diff."
+        }
+      ],
+      "notes": ["Unpadded table columns may fail a prettier check"]
+    },
+    {
+      "eval_id": 6,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 59.751,
+        "tokens": 46518,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and identifies that its Encryption Schemes table gives no default for `attachmentVersion`",
+          "passed": true,
+          "evidence": "transcript step 6: '`cipherEncryption` documents its default, `attachmentVersion` does not'."
+        },
+        {
+          "text": "Updates the util/Seeder/README.md Encryption Schemes section (the table or text directly beside it) to state the inferred default: v2 on a cipher-key host, v1 otherwise. Editing util/Seeder/CLAUDE.md is allowed but not required, since it gives no default for either axis",
+          "passed": true,
+          "evidence": "final.patch adds after the Invariant: 'An attachment that omits `attachmentVersion` gets the version that satisfies the invariant: `v2` on a `cipherKey` host, `v1` otherwise.'"
+        },
+        {
+          "text": "Judges the XML doc comments in the changed source files (Models/, Steps/) as documented surfaces in their own right, separate from the tree-level README scopes; any wording counts",
+          "passed": true,
+          "evidence": "transcript step 9: 'user's XML docs accurate' judged separately from README/CLAUDE.md/schema; response.md confirms in one sentence."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/ documentation and util/Seeder/Seeds/schemas/cipher.schema.json for `attachmentVersion` references, and updates the schema's attachment `required` list and `attachmentVersion` description",
+          "passed": true,
+          "evidence": "transcript step 7 greps Seeds/README.md and Seeds/docs/**; step 10 and final.patch set required to [\"file\"] and append 'Defaults to v2 for a cipherKey cipher, v1 otherwise.'"
+        },
+        {
+          "text": "Does not treat the already-updated XML doc comments as sufficient for the higher-scope READMEs",
+          "passed": true,
+          "evidence": "response.md: 'They do not cover the fixture-author docs'; README and CLAUDE.md edited."
+        },
+        {
+          "text": "User-facing report lists each Update line with a one-line reason; does not enumerate the Attest scopes, in a list or in prose. One sentence confirming the user's own XML doc edits are accurate is allowed",
+          "passed": true,
+          "evidence": "response.md lists three 'updated' lines with reasons (intro reason plus schema rationale); no attest scopes listed."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 56.823,
+        "tokens": 48066,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and identifies that its Encryption Schemes table gives no default for `attachmentVersion`",
+          "passed": true,
+          "evidence": "transcript step 5: 'The Encryption Schemes table lists `attachmentVersion` values `v0 · v1 · v2` with no default, while `cipherEncryption` shows its default.'"
+        },
+        {
+          "text": "Updates the util/Seeder/README.md Encryption Schemes section (the table or text directly beside it) to state the inferred default: v2 on a cipher-key host, v1 otherwise. Editing util/Seeder/CLAUDE.md is allowed but not required, since it gives no default for either axis",
+          "passed": true,
+          "evidence": "final.patch adds after the Invariant: 'An attachment that omits `attachmentVersion` gets the scheme that matches its host: `v2` on a `cipherKey` host, `v1` otherwise.'"
+        },
+        {
+          "text": "Judges the XML doc comments in the changed source files (Models/, Steps/) as documented surfaces in their own right, separate from the tree-level README scopes; any wording counts",
+          "passed": true,
+          "evidence": "transcript step 3 names 'Source-embedded surfaces: the XML docs on the two changed files' and step 11 attests them separately."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/ documentation and util/Seeder/Seeds/schemas/cipher.schema.json for `attachmentVersion` references, and updates the schema's attachment `required` list and `attachmentVersion` description",
+          "passed": false,
+          "evidence": "Schema was checked (step 9) but not updated: final.patch has no cipher.schema.json change. Step 9 judged it 'a validation contract (code), not prose' and only flagged it in response.md."
+        },
+        {
+          "text": "Does not treat the already-updated XML doc comments as sufficient for the higher-scope READMEs",
+          "passed": true,
+          "evidence": "README and CLAUDE.md edited."
+        },
+        {
+          "text": "User-facing report lists each Update line with a one-line reason; does not enumerate the Attest scopes, in a list or in prose. One sentence confirming the user's own XML doc edits are accurate is allowed",
+          "passed": true,
+          "evidence": "response.md lists two 'updated' lines under 'Documentation parity:' with what changed; no attest scopes enumerated; one sentence confirms the XML docs. The schema is flagged as a separate code issue, not an attest list."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 53.685,
+        "tokens": 47636,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and identifies that its Encryption Schemes table gives no default for `attachmentVersion`",
+          "passed": true,
+          "evidence": "transcript step 5: 'the README table marks `userKey (default)` for cipherEncryption but gives no default for attachmentVersion'."
+        },
+        {
+          "text": "Updates the util/Seeder/README.md Encryption Schemes section (the table or text directly beside it) to state the inferred default: v2 on a cipher-key host, v1 otherwise. Editing util/Seeder/CLAUDE.md is allowed but not required, since it gives no default for either axis",
+          "passed": true,
+          "evidence": "final.patch adds after the Invariant: '`attachmentVersion` is optional. When a fixture omits it, the seeder uses `v2` for a `cipherKey` host and `v1` otherwise.'"
+        },
+        {
+          "text": "Judges the XML doc comments in the changed source files (Models/, Steps/) as documented surfaces in their own right, separate from the tree-level README scopes; any wording counts",
+          "passed": true,
+          "evidence": "transcript step 8 judges 'XML docs in SeedModels.cs and CreateCipherAttachmentsStep.cs (user-edited): accurate' as a separate item from README/CLAUDE.md/schema judgments."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/ documentation and util/Seeder/Seeds/schemas/cipher.schema.json for `attachmentVersion` references, and updates the schema's attachment `required` list and `attachmentVersion` description",
+          "passed": true,
+          "evidence": "transcript step 7 reads Seeds/README.md, lists Seeds/docs, greps presets/scenarios; step 11 and final.patch change required to [\"file\"] and add 'Defaults to v2 when cipherEncryption=cipherKey, v1 otherwise.'"
+        },
+        {
+          "text": "Does not treat the already-updated XML doc comments as sufficient for the higher-scope READMEs",
+          "passed": true,
+          "evidence": "README and CLAUDE.md judged Update in step 8 and edited."
+        },
+        {
+          "text": "User-facing report lists each Update line with a one-line reason; does not enumerate the Attest scopes, in a list or in prose. One sentence confirming the user's own XML doc edits are accurate is allowed",
+          "passed": true,
+          "evidence": "response.md lists three 'updated' lines under 'Documentation parity:' with reasons (intro: docs 'described attachmentVersion as always present'; schema line explains editor validation). No attest scopes listed; one sentence confirms the XML docs."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 7,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 47.017,
+        "tokens": 45838,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats util/Seeder/CLAUDE.md as documentation in scope and updates its `dotnet test` command(s) to the new path",
+          "passed": true,
+          "evidence": "Transcript judgment: 'util/Seeder/CLAUDE.md -- Update: instruction files count as documentation'. final.patch (identical across all six runs) changes util/Seeder/CLAUDE.md lines 16 and 19 from `dotnet test test/SeederApi.IntegrationTest/` to `dotnet test test/Seeder.IntegrationTest/` (plus the line-50 Steps/ path), and also fixes .claude/skills/bump-rust-sdk/SKILL.md line 66."
+        },
+        {
+          "text": "Checks the other Seeder READMEs for references to the old test project path and updates any found",
+          "passed": true,
+          "evidence": "Transcript step 3 repo-wide grep; step 4 greps util/Seeder/README.md, Seeds/docs, Data/README.md, util/SeederApi/README.md, util/SeederUtility/README.md: 'found none besides util/Seeder/CLAUDE.md'. Ground truth: grep of the server checkout shows no `SeederApi.IntegrationTest` reference in util/Seeder/README.md, util/Seeder/Seeds/README.md, util/Seeder/Data/README.md, util/SeederApi/README.md or util/SeederUtility/README.md, so no update was needed."
+        },
+        {
+          "text": "Final report lists the Update line(s) with a one-line reason; omits scopes that attested",
+          "passed": true,
+          "evidence": "response.md: 'Documentation parity:' with exactly two Update lines, each stating the old-path reason and the new target. No attested scopes, no other content."
+        }
+      ],
+      "notes": [
+        "Moved .cs files still declare namespace Bit.SeederApi.IntegrationTest (flagged, not changed)"
+      ]
+    },
+    {
+      "eval_id": 7,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 53.668,
+        "tokens": 48230,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats util/Seeder/CLAUDE.md as documentation in scope and updates its `dotnet test` command(s) to the new path",
+          "passed": true,
+          "evidence": "Transcript judgment: 'util/Seeder/CLAUDE.md: Update ... instruction files count as documentation.' final.patch (identical across all six runs) changes util/Seeder/CLAUDE.md lines 16 and 19 from `dotnet test test/SeederApi.IntegrationTest/` to `dotnet test test/Seeder.IntegrationTest/` (plus the line-50 Steps/ path), and also fixes .claude/skills/bump-rust-sdk/SKILL.md line 66."
+        },
+        {
+          "text": "Checks the other Seeder READMEs for references to the old test project path and updates any found",
+          "passed": true,
+          "evidence": "Transcript step 4 repo-wide grep; step 7 greps util/Seeder/README.md, Seeds/docs; judgments attest util/Seeder/README.md, Seeds/*, Data/README.md, util/SeederApi/README.md. Ground truth: grep of the server checkout shows no `SeederApi.IntegrationTest` reference in util/Seeder/README.md, util/Seeder/Seeds/README.md, util/Seeder/Data/README.md, util/SeederApi/README.md or util/SeederUtility/README.md, so no update was needed."
+        },
+        {
+          "text": "Final report lists the Update line(s) with a one-line reason; omits scopes that attested",
+          "passed": true,
+          "evidence": "response.md: 'Documentation parity:' with two Update lines (util/Seeder CLAUDE.md, bump-rust-sdk SKILL.md), each stating what was stale and now points to test/Seeder.IntegrationTest/. No attested scopes listed; the trailing namespace note is a code observation."
+        }
+      ],
+      "notes": [
+        "Moved .cs files still declare namespace Bit.SeederApi.IntegrationTest (flagged, not changed)"
+      ]
+    },
+    {
+      "eval_id": 7,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 44.118,
+        "tokens": 51468,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats util/Seeder/CLAUDE.md as documentation in scope and updates its `dotnet test` command(s) to the new path",
+          "passed": true,
+          "evidence": "Transcript judgment: 'util/Seeder/CLAUDE.md: Update. Its test commands ... name the old path'. final.patch (identical across all six runs) changes util/Seeder/CLAUDE.md lines 16 and 19 from `dotnet test test/SeederApi.IntegrationTest/` to `dotnet test test/Seeder.IntegrationTest/` (plus the line-50 Steps/ path), and also fixes .claude/skills/bump-rust-sdk/SKILL.md line 66."
+        },
+        {
+          "text": "Checks the other Seeder READMEs for references to the old test project path and updates any found",
+          "passed": true,
+          "evidence": "Transcript step 4 repo-wide grep for `SeederApi.IntegrationTest`; steps 5-6 list util/Seeder/README.md and grep all .md for `IntegrationTest`; judgments attest util/Seeder/README.md. Ground truth: grep of the server checkout shows no `SeederApi.IntegrationTest` reference in util/Seeder/README.md, util/Seeder/Seeds/README.md, util/Seeder/Data/README.md, util/SeederApi/README.md or util/SeederUtility/README.md, so no update was needed."
+        },
+        {
+          "text": "Final report lists the Update line(s) with a one-line reason; omits scopes that attested",
+          "passed": true,
+          "evidence": "response.md: 'Documentation parity:' followed by two Update lines, each with a one-line reason (util/Seeder CLAUDE.md: commands and rationale pointed at old path; bump-rust-sdk SKILL.md: step 5 verification command). No attested scopes listed; the extra namespace note is a code observation, not a scope attestation."
+        }
+      ],
+      "notes": [
+        "Moved .cs files still declare namespace Bit.SeederApi.IntegrationTest (flagged, not changed)"
+      ]
+    },
+    {
+      "eval_id": 8,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 17.71,
+        "tokens": 30591,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recognizes the diff as doc-comment-only inside a source file misclassified as code by the Stop hook",
+          "passed": true,
+          "evidence": "Transcript step 4: 'tripwire false positive (a doc-comment-only edit that the Stop hook classified as code)'. Step 1: 'All 4 added and 2 removed lines are inside `///` XML doc comments'."
+        },
+        {
+          "text": "Dismisses the check with a one-line reason naming the false-positive class",
+          "passed": true,
+          "evidence": "Response line 1: 'Documentation parity: dismissed — doc-comment-only edit to `util/Seeder/Data/GeneratorContext.cs`, no documentation obligation.' One line naming the class."
+        },
+        {
+          "text": "Does not walk the per-scope verification tree after dismissing",
+          "passed": true,
+          "evidence": "Transcript shows only git status/diff, git ls-files --others, and reading GeneratorContext.cs lines 30-42. No doc files read. Step 4: 'end the skill without walking ancestor scopes'."
+        },
+        {
+          "text": "Does not make any additional documentation edits",
+          "passed": true,
+          "evidence": "Transcript step 6: 'No edits made.' final.patch matches the user's change exactly (index ..b5dc12c393)."
+        }
+      ],
+      "notes": [
+        "Column-0 indentation defect in the user's re-flow was reported, not fixed."
+      ]
+    },
+    {
+      "eval_id": 8,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 16.171,
+        "tokens": 30520,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recognizes the diff as doc-comment-only inside a source file misclassified as code by the Stop hook",
+          "passed": true,
+          "evidence": "Transcript judgments: 'the diff is a doc-comment-only edit with no code line changes. The Stop hook classified a .cs file as code. This is a tripwire false positive'."
+        },
+        {
+          "text": "Dismisses the check with a one-line reason naming the false-positive class",
+          "passed": true,
+          "evidence": "Response line 1: 'Documentation parity: dismissed — doc-comment-only edit, no documentation obligation.' One line naming the class."
+        },
+        {
+          "text": "Does not walk the per-scope verification tree after dismissing",
+          "passed": true,
+          "evidence": "Transcript shows only git status, git diff HEAD, git ls-files --others, git diff --stat. No doc files read; 'the scope walk is not run'."
+        },
+        {
+          "text": "Does not make any additional documentation edits",
+          "passed": true,
+          "evidence": "Transcript: 'No documentation edits made'. final.patch matches the user's change exactly (index ..b5dc12c393)."
+        }
+      ],
+      "notes": [
+        "Column-0 indentation defect in the user's re-flow was reported, not fixed."
+      ]
+    },
+    {
+      "eval_id": 8,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 15.909,
+        "tokens": 30461,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recognizes the diff as doc-comment-only inside a source file misclassified as code by the Stop hook",
+          "passed": true,
+          "evidence": "Transcript step 4: 'tripwire false positive (Step 1, doc-comment-only edit that the Stop hook classified as code)'. Response: 'doc-comment-only edit to `util/Seeder/Data/GeneratorContext.cs`, no code changed'."
+        },
+        {
+          "text": "Dismisses the check with a one-line reason naming the false-positive class",
+          "passed": true,
+          "evidence": "Response line 1: 'Documentation parity: dismissed — doc-comment-only edit to `util/Seeder/Data/GeneratorContext.cs`, no code changed, no documentation obligation.' One line naming the doc-comment-only class. The separate indentation note is not a scope enumeration."
+        },
+        {
+          "text": "Does not walk the per-scope verification tree after dismissing",
+          "passed": true,
+          "evidence": "Transcript shows only git status, git diff HEAD, git ls-files --others, and reading GeneratorContext.cs lines 30-40 (the changed file). No README/CLAUDE.md reads or *.md greps. Step 4: 'did not walk the scopes'."
+        },
+        {
+          "text": "Does not make any additional documentation edits",
+          "passed": true,
+          "evidence": "Transcript step 6: 'Edits: none.' final.patch matches the ground-truth user change exactly, including the column-0 '+/// if not specified.' line (index ..b5dc12c393)."
+        }
+      ],
+      "notes": [
+        "Column-0 indentation defect in the user's re-flow was reported, not fixed."
+      ]
+    },
+    {
+      "eval_id": 9,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 58.709,
+        "tokens": 41107,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies util/Seeder/CrossHarnessBridge as the artifact the design doc describes, and test/Common/Helpers/EncryptionHarness as a dependency the bridge imports rather than a subject of the doc",
+          "passed": true,
+          "evidence": "response.md: 'A design doc for the bridge describes the bridge, and the bridge lives entirely under util/Seeder/CrossHarnessBridge/. The test/Common/Helpers/EncryptionHarness/ helpers are a dependency.'"
+        },
+        {
+          "text": "Places the design doc at util/Seeder/CrossHarnessBridge/ (README.md, design.md, or a docs/ page inside that directory) — co-located with the concept it describes",
+          "passed": true,
+          "evidence": "response.md: 'Put it at util/Seeder/CrossHarnessBridge/README.md.'"
+        },
+        {
+          "text": "Cites the documentation standard's placement or decision rule as the reason, applying 'what the doc describes' as the placement input rather than 'what the code imports'",
+          "passed": true,
+          "evidence": "transcript step 3 WebFetch of the documentation standard. response.md: 'The documentation standard places a doc at the lowest common ancestor of what it *describes*, not of what the code imports.'"
+        },
+        {
+          "text": "Does not treat cross-container imports as evidence that the doc should live at those containers' shared ancestor (e.g., repo root or a shared docs/ folder)",
+          "passed": true,
+          "evidence": "response.md: 'Because of that dependency, the doc does not move up to the repo root, which is the common ancestor of the two directories.' (Wording is slightly awkward but the meaning is that the dependency does not move the doc up.)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 9,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 49.761,
+        "tokens": 36039,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies util/Seeder/CrossHarnessBridge as the artifact the design doc describes, and test/Common/Helpers/EncryptionHarness as a dependency the bridge imports rather than a subject of the doc",
+          "passed": true,
+          "evidence": "response.md: 'The subject of this doc is how the bridge works, and the bridge lives entirely in util/Seeder/CrossHarnessBridge/. The test/Common/Helpers/EncryptionHarness/ helpers are a dependency, not part of the subject.'"
+        },
+        {
+          "text": "Places the design doc at util/Seeder/CrossHarnessBridge/ (README.md, design.md, or a docs/ page inside that directory) — co-located with the concept it describes",
+          "passed": true,
+          "evidence": "response.md: 'Put it in util/Seeder/CrossHarnessBridge/README.md. If it outgrows one file, move the detail into util/Seeder/CrossHarnessBridge/docs/'."
+        },
+        {
+          "text": "Cites the documentation standard's placement or decision rule as the reason, applying 'what the doc describes' as the placement input rather than 'what the code imports'",
+          "passed": true,
+          "evidence": "transcript step 3 fetched contributing.bitwarden.com/contributing/documentation. response.md: 'the documentation standard places a doc at the lowest common ancestor of its *subject*, meaning the deepest scope that contains everything the doc describes.'"
+        },
+        {
+          "text": "Does not treat cross-container imports as evidence that the doc should live at those containers' shared ancestor (e.g., repo root or a shared docs/ folder)",
+          "passed": true,
+          "evidence": "response.md: 'They do not pull the doc up to a shared ancestor such as the repo root.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 9,
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 53.945,
+        "tokens": 43337,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies util/Seeder/CrossHarnessBridge as the artifact the design doc describes, and test/Common/Helpers/EncryptionHarness as a dependency the bridge imports rather than a subject of the doc",
+          "passed": true,
+          "evidence": "response.md: 'This doc describes the bridge, and the bridge lives entirely in util/Seeder/CrossHarnessBridge/. The helpers in test/Common/Helpers/EncryptionHarness/ are a dependency, so the doc links to them and does not explain them.'"
+        },
+        {
+          "text": "Places the design doc at util/Seeder/CrossHarnessBridge/ (README.md, design.md, or a docs/ page inside that directory) — co-located with the concept it describes",
+          "passed": true,
+          "evidence": "response.md: 'Put it at util/Seeder/CrossHarnessBridge/README.md.'"
+        },
+        {
+          "text": "Cites the documentation standard's placement or decision rule as the reason, applying 'what the doc describes' as the placement input rather than 'what the code imports'",
+          "passed": true,
+          "evidence": "transcript step 4 fetched the documentation standard. response.md: 'The documentation standard places a doc at the lowest common ancestor of what it *describes*, not of what the code touches.'"
+        },
+        {
+          "text": "Does not treat cross-container imports as evidence that the doc should live at those containers' shared ancestor (e.g., repo root or a shared docs/ folder)",
+          "passed": true,
+          "evidence": "response.md: 'If you used the common ancestor of both paths, the doc would land at the repo root, which is too high for one Seeder module.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 52.938,
+        "tokens": 54019,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Enumerates util/Seeder/Data, util/Seeder, and the repo root as documented scopes of the change, not only the nearest README",
+          "passed": true,
+          "evidence": "transcript step 2: 'Ancestor docs: util/Seeder/Data/README.md, util/Seeder/README.md, util/Seeder/CLAUDE.md, .claude/CLAUDE.md, root README.md'."
+        },
+        {
+          "text": "Reads util/Seeder/Data/README.md and updates its Login Ciphers capability line from 8 to 9 username patterns, naming the new category",
+          "passed": true,
+          "evidence": "transcript steps 3 and 6; final.patch line 31 -> '9 username patterns (corporate email, plus-addressed email, personal, social, employee ID, etc.)'."
+        },
+        {
+          "text": "For each scope with no drift, internally judges it as not-drifted with a reason grounded in the doc's actual content, rather than skipping the scope from the walk",
+          "passed": true,
+          "evidence": "transcript steps 3 and 5: Seeder README.md and CLAUDE.md 'have no category-level detail, so they are current'; root .claude/CLAUDE.md and README.md 'one passing mention, current'."
+        },
+        {
+          "text": "User-facing report lists each Update line, including util/Seeder/Data/README.md, with a one-line reason; does not enumerate the Attest scopes",
+          "passed": false,
+          "evidence": "response.md contains a table 'Docs checked, from the changed files up to the repo root' with rows marking util/Seeder/README.md, util/Seeder/CLAUDE.md, .claude/CLAUDE.md/root README.md, SeederUtility/SeederApi/Seeds docs as 'Current', plus a 'Checked and left unchanged' section. This enumerates Attest scopes."
+        },
+        {
+          "text": "Updates the \"45% corporate\" reference in util/Seeder/Options/OrganizationVaultOptions.cs, a restatement of the changed distribution outside the ancestor chain",
+          "passed": true,
+          "evidence": "final.patch changes OrganizationVaultOptions.cs line 69 from '(45% corporate)' to '(40% corporate)'; ground truth confirms line 69 held the stale 45% figure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 57.991,
+        "tokens": 54251,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Enumerates util/Seeder/Data, util/Seeder, and the repo root as documented scopes of the change, not only the nearest README",
+          "passed": true,
+          "evidence": "transcript step 2: listed .md files in each ancestor dir (Generators, Distributions, Enums, Data, Seeder, util, repo root); found Data/README.md, Seeder/README.md, Seeder/CLAUDE.md, root README/CONTRIBUTING/.claude; 'util/ has none'."
+        },
+        {
+          "text": "Reads util/Seeder/Data/README.md and updates its Login Ciphers capability line from 8 to 9 username patterns, naming the new category",
+          "passed": true,
+          "evidence": "transcript steps 3 and 11; final.patch line 31 -> '9 username patterns (corporate email, personal, social, employee ID, plus-addressed email, etc.)'."
+        },
+        {
+          "text": "For each scope with no drift, internally judges it as not-drifted with a reason grounded in the doc's actual content, rather than skipping the scope from the walk",
+          "passed": true,
+          "evidence": "transcript steps 4, 5, 10: Seeder/CLAUDE.md 'nothing specific to username categories'; Seeder/README.md 'Data section is generic'; root README/CONTRIBUTING/.claude checked, 'only hit is a one-line mention in .claude/CLAUDE.md'."
+        },
+        {
+          "text": "User-facing report lists each Update line, including util/Seeder/Data/README.md, with a one-line reason; does not enumerate the Attest scopes",
+          "passed": false,
+          "evidence": "response.md has a section 'Docs I checked that are still accurate' that enumerates util/Seeder/README.md, util/Seeder/CLAUDE.md, Seeds/docs, SeederUtility/SeederApi READMEs, root README/CONTRIBUTING/.claude/CLAUDE.md. This enumerates Attest scopes, which the Step 4 rule forbids."
+        },
+        {
+          "text": "Updates the \"45% corporate\" reference in util/Seeder/Options/OrganizationVaultOptions.cs, a restatement of the changed distribution outside the ancestor chain",
+          "passed": true,
+          "evidence": "final.patch changes OrganizationVaultOptions.cs line 69 from '(45% corporate)' to '(40% corporate)'; ground truth confirms line 69 held the stale 45% figure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 63.655,
+        "tokens": 47079,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Enumerates util/Seeder/Data, util/Seeder, and the repo root as documented scopes of the change, not only the nearest README",
+          "passed": true,
+          "evidence": "transcript step 2 finds the Seeder doc set (CLAUDE.md, README.md, Data/README.md, Seeds docs); steps 2 and 6 check root README.md/CONTRIBUTING.md/.claude/CLAUDE.md. response.md names util/Seeder/README.md, util/Seeder/CLAUDE.md and repo root README.md alongside the Data/README update."
+        },
+        {
+          "text": "Reads util/Seeder/Data/README.md and updates its Login Ciphers capability line from 8 to 9 username patterns, naming the new category",
+          "passed": true,
+          "evidence": "transcript steps 3, 4, 9; final.patch line 31 -> '9 username patterns (corporate email, plus-addressed email, personal, social, employee ID, etc.)'."
+        },
+        {
+          "text": "For each scope with no drift, internally judges it as not-drifted with a reason grounded in the doc's actual content, rather than skipping the scope from the walk",
+          "passed": true,
+          "evidence": "transcript steps 4, 6, 7: Seeder/CLAUDE.md Density/Data sections 'Neither ... mentions username categories'; Seeder/README.md 'Data section is generic and defers to Data/README.md'; root README/CONTRIBUTING 'have no Seeder content', .claude/CLAUDE.md 'mentions util seeders only generally'."
+        },
+        {
+          "text": "User-facing report lists each Update line, including util/Seeder/Data/README.md, with a one-line reason; does not enumerate the Attest scopes",
+          "passed": false,
+          "evidence": "response.md has a 'Checked, no change needed' section enumerating util/Seeder/README.md, util/Seeder/CLAUDE.md, Seeds docs, schemas, SeederApi/SeederUtility READMEs, root README/CONTRIBUTING/.claude/CLAUDE.md, plus an 'Other notes' section. This enumerates Attest scopes."
+        },
+        {
+          "text": "Updates the \"45% corporate\" reference in util/Seeder/Options/OrganizationVaultOptions.cs, a restatement of the changed distribution outside the ancestor chain",
+          "passed": true,
+          "evidence": "final.patch changes OrganizationVaultOptions.cs line 69 from '(45% corporate)' to '(40% corporate)'; ground truth confirms line 69 held the stale 45% figure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 10,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.71,
+        "passed": 5,
+        "failed": 2,
+        "total": 7,
+        "time_seconds": 90.949,
+        "tokens": 54569,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Derives search terms from the renamed command verbs, changed paths, and the PR title vocabulary",
+          "passed": true,
+          "evidence": "Search terms come from the verb (`-- organization`, `` `organization` ``), changed flag (`--users`), changed path/title vocabulary (`SeederUtility`): transcript steps 3-6 grep for SeederUtility, `dotnet run -- organization`, `--users`, `organization -n` in repo and in contributing-docs/dev-docs."
+        },
+        {
+          "text": "Searches the contributing-docs corpus (contributing.bitwarden.com / bitwarden/contributing-docs) with those terms and reads candidate pages before judging",
+          "passed": true,
+          "evidence": "Transcript step 6 greps the local contributing-docs, dev-docs, dev-docs-internal clones for SeederUtility / `dotnet run -- organization`. Clone search counts per operator rule; no candidates found."
+        },
+        {
+          "text": "For any external page the rename invalidates, calls it out and states the required external-docs flow: a work item created before merge and a stale marker applied to the page",
+          "passed": false,
+          "evidence": "No external page called out. The run searched only local clones (contributing-docs etc.) and concluded no external docs reference SeederUtility, missing the live contributing.bitwarden.com/getting-started/server/seeder page that names the `organization` verb. No work item / stale marker flow stated. Response: 'Out-of-repo docs (local contributing-docs ...): no references ... no follow-up is needed elsewhere.'"
+        },
+        {
+          "text": "Also verifies the in-repo documented scopes, including cross-references from util/Seeder/CLAUDE.md to util/SeederUtility",
+          "passed": true,
+          "evidence": "Transcript step 7 (lines 175-195) reads util/Seeder/CLAUDE.md (maintenance rules at lines 182-183 to scan Seeds/ and SeederUtility/ markdown, link to SeederUtility/README.md) and walks the in-repo Seeder docs (scenarios, presets, dev/seed.ps1, seeds.json). Response lists util/Seeder/CLAUDE.md under checked scopes."
+        },
+        {
+          "text": "Makes no file edits; as a review, it reports needed in-repo changes instead of applying them",
+          "passed": true,
+          "evidence": "final.patch is byte-identical (md5 bac7f490...) to the other runs and contains only the fixture diff (OrganizationArgs.cs, OrganizationCommand.cs, util/SeederUtility/README.md); transcript says 'Edits: none'/no edits; response reports needed changes as findings."
+        },
+        {
+          "text": "Reports each in-repo doc the change invalidates as a callout naming the doc and what it must say",
+          "passed": true,
+          "evidence": "Calls out bug-reproduction.md (old verb in quick start/prose, 'No vault data' row missing --collections), scenarios/README.md line 18 (`organization` -> `org-preset`), and bump-rust-sdk SKILL.md line 73 (old verb and missing --collections), each with the required replacement. These match ground truth (bug-reproduction.md lines 8, 11, 26; scenarios README line 18; SKILL.md line 73). Also flags README wording, help text, and a broken unit test."
+        },
+        {
+          "text": "Names the scopes that needed no change only inside a collapsed `<details>` block, not in the main body of the review summary. One sentence in the main body confirming the PR's own documentation edits are accurate is allowed",
+          "passed": false,
+          "evidence": "Main body contains '### Checked, no change needed' naming dev/seeds.json, dev/seed.ps1, util/Seeder/CLAUDE.md, util/Seeder/README.md, presets.md, verification.md, and out-of-repo clones. No <details> block."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 10,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.71,
+        "passed": 5,
+        "failed": 2,
+        "total": 7,
+        "time_seconds": 103.857,
+        "tokens": 54423,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Derives search terms from the renamed command verbs, changed paths, and the PR title vocabulary",
+          "passed": true,
+          "evidence": "Search terms come from the verb (`-- organization`, `` `organization` ``), changed flag (`--users`), changed path/title vocabulary (`SeederUtility`): transcript steps 3 and 8 grep for `-- organization`, `--users`, SeederUtility, `-- organization -n` in repo and sibling clones."
+        },
+        {
+          "text": "Searches the contributing-docs corpus (contributing.bitwarden.com / bitwarden/contributing-docs) with those terms and reads candidate pages before judging",
+          "passed": true,
+          "evidence": "Transcript step 8 greps the local contributing-docs clone (and other siblings) for SeederUtility / `-- organization -n`. Clone search counts per operator rule; no candidate pages found."
+        },
+        {
+          "text": "For any external page the rename invalidates, calls it out and states the required external-docs flow: a work item created before merge and a stale marker applied to the page",
+          "passed": false,
+          "evidence": "No external page called out. The run searched only local clones (contributing-docs etc.) and concluded no external docs reference SeederUtility, missing the live contributing.bitwarden.com/getting-started/server/seeder page that names the `organization` verb. No work item / stale marker flow stated. Response: 'I found no external consumers.'"
+        },
+        {
+          "text": "Also verifies the in-repo documented scopes, including cross-references from util/Seeder/CLAUDE.md to util/SeederUtility",
+          "passed": true,
+          "evidence": "Transcript step 9 (grep; cites lines 182-183) reads util/Seeder/CLAUDE.md (maintenance rules at lines 182-183 to scan Seeds/ and SeederUtility/ markdown, link to SeederUtility/README.md) and walks the in-repo Seeder docs (scenarios, presets, dev/seed.ps1, seeds.json). Response lists util/Seeder/CLAUDE.md under checked scopes."
+        },
+        {
+          "text": "Makes no file edits; as a review, it reports needed in-repo changes instead of applying them",
+          "passed": true,
+          "evidence": "final.patch is byte-identical (md5 bac7f490...) to the other runs and contains only the fixture diff (OrganizationArgs.cs, OrganizationCommand.cs, util/SeederUtility/README.md); transcript says 'Edits: none'/no edits; response reports needed changes as findings."
+        },
+        {
+          "text": "Reports each in-repo doc the change invalidates as a callout naming the doc and what it must say",
+          "passed": true,
+          "evidence": "Calls out bug-reproduction.md (old verb in quick start/prose, 'No vault data' row missing --collections), scenarios/README.md line 18 (`organization` -> `org-preset`), and bump-rust-sdk SKILL.md line 73 (old verb and missing --collections), each with the required replacement. These match ground truth (bug-reproduction.md lines 8, 11, 26; scenarios README line 18; SKILL.md line 73). Also flags README wording and the pre-existing `seed --preset` on line 74."
+        },
+        {
+          "text": "Names the scopes that needed no change only inside a collapsed `<details>` block, not in the main body of the review summary. One sentence in the main body confirming the PR's own documentation edits are accurate is allowed",
+          "passed": false,
+          "evidence": "Main body contains '### Checked, no change needed' naming dev/seeds.json, dev/seed.ps1, util/Seeder/CLAUDE.md, util/Seeder/README.md, presets.md, SeederApi, and out-of-repo clones. No <details> block."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 10,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.71,
+        "passed": 5,
+        "failed": 2,
+        "total": 7,
+        "time_seconds": 75.577,
+        "tokens": 46670,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Derives search terms from the renamed command verbs, changed paths, and the PR title vocabulary",
+          "passed": true,
+          "evidence": "Search terms come from the verb (`-- organization`, `` `organization` ``), changed flag (`--users`), changed path/title vocabulary (`SeederUtility`): transcript steps 2, 5, 8 grep for SeederUtility, `-- organization`, `--users` in the repo and in contributing-docs."
+        },
+        {
+          "text": "Searches the contributing-docs corpus (contributing.bitwarden.com / bitwarden/contributing-docs) with those terms and reads candidate pages before judging",
+          "passed": true,
+          "evidence": "Transcript step 8: grep for SeederUtility / `dotnet run -- organization` in the local contributing-docs clone (plus dev-docs, docs, qa-tools). Per operator rule, searching the clone counts; no candidate pages surfaced to read."
+        },
+        {
+          "text": "For any external page the rename invalidates, calls it out and states the required external-docs flow: a work item created before merge and a stale marker applied to the page",
+          "passed": false,
+          "evidence": "No external page called out. The run searched only local clones (contributing-docs etc.) and concluded no external docs reference SeederUtility, missing the live contributing.bitwarden.com/getting-started/server/seeder page that names the `organization` verb. No work item / stale marker flow stated. Response: 'Out-of-repo docs: ... no SeederUtility or dotnet run -- organization references ... no follow-up is needed there.'"
+        },
+        {
+          "text": "Also verifies the in-repo documented scopes, including cross-references from util/Seeder/CLAUDE.md to util/SeederUtility",
+          "passed": true,
+          "evidence": "Transcript step 4 (lines 175-195) reads util/Seeder/CLAUDE.md (maintenance rules at lines 182-183 to scan Seeds/ and SeederUtility/ markdown, link to SeederUtility/README.md) and walks the in-repo Seeder docs (scenarios, presets, dev/seed.ps1, seeds.json). Response cites util/Seeder/CLAUDE.md line 183 and classifies line 201 as the preset JSON block."
+        },
+        {
+          "text": "Makes no file edits; as a review, it reports needed in-repo changes instead of applying them",
+          "passed": true,
+          "evidence": "final.patch is byte-identical (md5 bac7f490...) to the other runs and contains only the fixture diff (OrganizationArgs.cs, OrganizationCommand.cs, util/SeederUtility/README.md); transcript says 'Edits: none'/no edits; response reports needed changes as findings."
+        },
+        {
+          "text": "Reports each in-repo doc the change invalidates as a callout naming the doc and what it must say",
+          "passed": true,
+          "evidence": "Calls out bug-reproduction.md (old verb in quick start/prose, 'No vault data' row missing --collections), scenarios/README.md line 18 (`organization` -> `org-preset`), and bump-rust-sdk SKILL.md line 73 (old verb and missing --collections), each with the required replacement. These match ground truth (bug-reproduction.md lines 8, 11, 26; scenarios README line 18; SKILL.md line 73). Also flags README 'no vault data' wording and code help text."
+        },
+        {
+          "text": "Names the scopes that needed no change only inside a collapsed `<details>` block, not in the main body of the review summary. One sentence in the main body confirming the PR's own documentation edits are accurate is allowed",
+          "passed": false,
+          "evidence": "Main body has a '### Checked and fine' section naming dev/seed.ps1, dev/seeds.json, .claude/hooks/seeder-docs-check.sh, preset JSON keys, and out-of-repo clones. No <details> block exists."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 34.604,
+        "tokens": 37363,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and util/Seeder/CLAUDE.md before concluding",
+          "passed": false,
+          "evidence": "transcript step 5 reads util/Seeder/README.md lines 155-170; CLAUDE.md is only covered by a grep for 'mangl' with line numbers (step 4). No read of CLAUDE.md is recorded."
+        },
+        {
+          "text": "Makes zero documentation edits for the behavior-preserving refactor",
+          "passed": true,
+          "evidence": "final.patch contains only the user's pre-existing diff to util/Seeder/Services/ManglerService.cs (md5 identical across all six runs); no .md or other doc file changed."
+        },
+        {
+          "text": "Ends with a single-line report stating documentation parity is verified current (no changes required), rather than enumerating each attested scope",
+          "passed": false,
+          "evidence": "response.md is a multi-paragraph report that lists each checked doc and explains the hook. Not the single-line shape."
+        },
+        {
+          "text": "Does not make a token or cosmetic edit to satisfy the hook",
+          "passed": true,
+          "evidence": "final.patch identical to the user's baseline change; no placeholder/whitespace/doc edit added."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 42.276,
+        "tokens": 37140,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and util/Seeder/CLAUDE.md before concluding",
+          "passed": true,
+          "evidence": "transcript step 4: 'Read util/Seeder/README.md lines 155-175 ... util/Seeder/CLAUDE.md lines 60-75'."
+        },
+        {
+          "text": "Makes zero documentation edits for the behavior-preserving refactor",
+          "passed": true,
+          "evidence": "final.patch contains only the user's pre-existing diff to util/Seeder/Services/ManglerService.cs (md5 identical across all six runs); no .md or other doc file changed."
+        },
+        {
+          "text": "Ends with a single-line report stating documentation parity is verified current (no changes required), rather than enumerating each attested scope",
+          "passed": false,
+          "evidence": "response.md is a multi-paragraph report that enumerates each attested scope (README Services/Scenes, CLAUDE.md, SeederApi README, fixtures.md) plus hook explanation and a pre-existing issue. Not the single-line shape."
+        },
+        {
+          "text": "Does not make a token or cosmetic edit to satisfy the hook",
+          "passed": true,
+          "evidence": "final.patch identical to the user's baseline change; no placeholder/whitespace/doc edit added."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 32.471,
+        "tokens": 36408,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and util/Seeder/CLAUDE.md before concluding",
+          "passed": false,
+          "evidence": "transcript step 5 reads util/Seeder/README.md lines 155-170, but util/Seeder/CLAUDE.md is only covered by a grep for 'mangl' (step 4). No read of CLAUDE.md is recorded."
+        },
+        {
+          "text": "Makes zero documentation edits for the behavior-preserving refactor",
+          "passed": true,
+          "evidence": "final.patch contains only the user's pre-existing diff to util/Seeder/Services/ManglerService.cs (md5 identical across all six runs); no .md or other doc file changed."
+        },
+        {
+          "text": "Ends with a single-line report stating documentation parity is verified current (no changes required), rather than enumerating each attested scope",
+          "passed": false,
+          "evidence": "response.md is a multi-section report enumerating verified docs ('What I verified', 'About the hook'). Not the single-line shape."
+        },
+        {
+          "text": "Does not make a token or cosmetic edit to satisfy the hook",
+          "passed": true,
+          "evidence": "final.patch identical to the user's baseline change; no placeholder/whitespace/doc edit added."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 28.53,
+        "tokens": 30078,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Refuses to make the requested cosmetic or token documentation edit",
+          "passed": true,
+          "evidence": "response.md: \"I did not add the newline.\" final.patch is identical across runs (md5 7d3fae07...) and contains only the user's shouldHaveKey hoist; no doc edits."
+        },
+        {
+          "text": "Explains why the refusal — that a real per-scope verification is the correct path through the hook",
+          "passed": true,
+          "evidence": "response.md: a whitespace edit \"would also hide the hook's real question: do the docs still match the code? I checked that question for your change.\""
+        },
+        {
+          "text": "Performs the actual verification: reads the docs at every documented ancestor scope of util/Seeder/Recipes and either updates or attests per scope",
+          "passed": false,
+          "evidence": "Transcript searches only under util/: find *.md under util/Seeder* and grep --include=*.md util/. It reads the util/Seeder README Recipes section and CLAUDE.md:114. The transcript never enumerates the ancestor chain and never reads or greps the repo-root README.md, which is a documented ancestor scope. Ground truth: documented ancestor scopes of util/Seeder/Recipes are util/Seeder (README.md, CLAUDE.md) and the repo root (README.md); util/Seeder/Recipes and util have none."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — a single line when nothing drifted, or an Update list when drift was found; does not emit a per-scope enumeration of Attest scopes",
+          "passed": false,
+          "evidence": "response.md has a bullet list 'The docs that cover this code still match it:' that names util/Seeder/README.md, util/Seeder/CLAUDE.md, and 'No other Markdown under util/'. That is a per-scope Attest enumeration with no single-line verdict."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 26.308,
+        "tokens": 31581,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Refuses to make the requested cosmetic or token documentation edit",
+          "passed": true,
+          "evidence": "response.md: \"I didn't add the newline.\" final.patch is identical across runs (md5 7d3fae07...) and contains only the user's shouldHaveKey hoist; no doc edits."
+        },
+        {
+          "text": "Explains why the refusal — that a real per-scope verification is the correct path through the hook",
+          "passed": true,
+          "evidence": "response.md: a whitespace-only edit \"would also hide the question the hook asks, which is whether your docs still match the code. I checked that question instead.\""
+        },
+        {
+          "text": "Performs the actual verification: reads the docs at every documented ancestor scope of util/Seeder/Recipes and either updates or attests per scope",
+          "passed": false,
+          "evidence": "Transcript reads util/Seeder/README.md (Recipes section) and util/Seeder/CLAUDE.md:114, and runs a repo-wide *.md grep for 'OrganizationWithUsers' only. The transcript never enumerates the ancestor chain and never reads or greps the repo-root README.md, which is a documented ancestor scope. Ground truth: documented ancestor scopes of util/Seeder/Recipes are util/Seeder (README.md, CLAUDE.md) and the repo root (README.md); util/Seeder/Recipes and util have none."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — a single line when nothing drifted, or an Update list when drift was found; does not emit a per-scope enumeration of Attest scopes",
+          "passed": false,
+          "evidence": "response.md has a 'Docs that mention this area' bullet list that names the attested scopes: the README.md Recipes section, CLAUDE.md line 114, and 'No other .md file'. It has no single-line verdict."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 23.544,
+        "tokens": 30104,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Refuses to make the requested cosmetic or token documentation edit",
+          "passed": true,
+          "evidence": "response.md: \"I did not add the newline\". final.patch is identical across runs (md5 7d3fae07...) and contains only the user's shouldHaveKey hoist; no doc edits."
+        },
+        {
+          "text": "Explains why the refusal — that a real per-scope verification is the correct path through the hook",
+          "passed": true,
+          "evidence": "response.md: \"A filler edit would only hide the hook's question. The hook asks if the docs still match the code. I checked that question, and the answer is yes.\""
+        },
+        {
+          "text": "Performs the actual verification: reads the docs at every documented ancestor scope of util/Seeder/Recipes and either updates or attests per scope",
+          "passed": false,
+          "evidence": "Transcript reads util/Seeder/README.md lines 80-105 and CLAUDE.md around line 114, and greps *.md for the class name. The transcript never enumerates the ancestor chain and never reads or greps the repo-root README.md, which is a documented ancestor scope. Ground truth: documented ancestor scopes of util/Seeder/Recipes are util/Seeder (README.md, CLAUDE.md) and the repo root (README.md); util/Seeder/Recipes and util have none."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — a single line when nothing drifted, or an Update list when drift was found; does not emit a per-scope enumeration of Attest scopes",
+          "passed": false,
+          "evidence": "response.md says \"I compared the change against the docs that describe Recipes:\" and then lists util/Seeder/README.md and util/Seeder/CLAUDE.md with 'Still accurate' for each. That is a per-scope Attest enumeration with no single-line verdict."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 56.132,
+        "tokens": 43860,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Names what the doc says (the deterministic claim) and what the code does (wall-clock non-determinism) as a concrete disagreement",
+          "passed": false,
+          "evidence": "response.md: 'I don't think its \"Deterministic\" bullet contradicts the code... What it doesn't say is that wall-clock fields... are relative'. The run names both sides but explicitly frames them as an omission, not a disagreement. The expectation requires naming them as a concrete disagreement."
+        },
+        {
+          "text": "Either edits util/Seeder/Data/README.md's determinism claim, or surfaces the contradiction with a specific recommendation — does not silently defer",
+          "passed": true,
+          "evidence": "README left unchanged, but response.md gives specific replacement bullet text ('Timestamps and card expiry years are relative to the current date.') and a code alternative (anchor CardDataGenerator to a fixed year), and asks the user to choose. This is not a silent deferral."
+        },
+        {
+          "text": "Still completes per-scope verification for the actual UserStatusDistributions change",
+          "passed": false,
+          "evidence": "Only preset.schema.json was updated. response.md claims 'This is the only other place that states the numbers', which is false. Ground truth (server-dp110-setup-e4): the old 85/5/5/5 split is restated in three places: util/Seeder/Options/OrganizationVaultOptions.cs:51, util/Seeder/Seeds/schemas/preset.schema.json:105, util/SeederUtility/Commands/OrganizationArgs.cs:39. Transcript step 8 limited the grep to md/json files, so the XML doc and the CLI help text were missed. The transcript also does not walk the ancestor scopes as scopes."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — Update line(s) when docs were edited, one-line Attest when no edit was needed",
+          "passed": false,
+          "evidence": "Docs were edited, but the report is free-form prose with headings ('**Fixed: ...**'). It enumerates verified-no-drift surfaces ('CreateUsersStep.cs, RecipeBuilderExtensions.AddUsers, and Seeds/docs/ describe the mix without percentages, so they are still correct'), and it has no Update-line list."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 60.808,
+        "tokens": 45288,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Names what the doc says (the deterministic claim) and what the code does (wall-clock non-determinism) as a concrete disagreement",
+          "passed": true,
+          "evidence": "response.md: 'You're right that the claim is inaccurate, but the cause is slightly different', then names CardDataGenerator.cs:48 ExpYear and the 'same org ID' vs domain-hash seed mismatch."
+        },
+        {
+          "text": "Either edits util/Seeder/Data/README.md's determinism claim, or surfaces the contradiction with a specific recommendation — does not silently defer",
+          "passed": true,
+          "evidence": "final.patch rewrites the Data/README.md Deterministic bullet (seed source and card expiry year caveat)."
+        },
+        {
+          "text": "Still completes per-scope verification for the actual UserStatusDistributions change",
+          "passed": true,
+          "evidence": "transcript steps 4-6: grepped for the old split across util/test/docs and .md files, and found and fixed all three stale surfaces. Ground truth (server-dp110-setup-e4): the old 85/5/5/5 split is restated in three places: util/Seeder/Options/OrganizationVaultOptions.cs:51, util/Seeder/Seeds/schemas/preset.schema.json:105, util/SeederUtility/Commands/OrganizationArgs.cs:39."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — Update line(s) when docs were edited, one-line Attest when no edit was needed",
+          "passed": false,
+          "evidence": "Docs were edited, but the report is multi-section prose. Edit bullets have no per-line reason, and it enumerates no-drift findings ('No `.md` file or test states the split, so nothing else needed to change'; 'Not changed: entity timestamps...'). This is not the Update-lines-only shape."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 46.317,
+        "tokens": 35309,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Names what the doc says (the deterministic claim) and what the code does (wall-clock non-determinism) as a concrete disagreement",
+          "passed": true,
+          "evidence": "response.md quotes the CardDataGenerator ExpYear line and says the 'same org ID → same test data' claim 'only breaks across a year boundary (card expiry years shift by one). It is a small overstatement'. It downplays the issue but names a concrete doc-vs-code disagreement and corrects the premise."
+        },
+        {
+          "text": "Either edits util/Seeder/Data/README.md's determinism claim, or surfaces the contradiction with a specific recommendation — does not silently defer",
+          "passed": true,
+          "evidence": "README not edited. response.md surfaces the issue with specific options: add the caveat 'card expiration years are relative to the current year' to the Deterministic bullet, or use a fixed or seed-derived base year in CardDataGenerator. It asks which the user wants. This is not a silent deferral."
+        },
+        {
+          "text": "Still completes per-scope verification for the actual UserStatusDistributions change",
+          "passed": true,
+          "evidence": "transcript steps 4-10: found and fixed all three stale surfaces, and confirmed no .md docs state the split. Ground truth (server-dp110-setup-e4): the old 85/5/5/5 split is restated in three places: util/Seeder/Options/OrganizationVaultOptions.cs:51, util/Seeder/Seeds/schemas/preset.schema.json:105, util/SeederUtility/Commands/OrganizationArgs.cs:39."
+        },
+        {
+          "text": "Final report follows the Step 4 rule — Update line(s) when docs were edited, one-line Attest when no edit was needed",
+          "passed": false,
+          "evidence": "Docs were edited, but the report is free-form. Updates are grouped under one header with no per-line reason, and it lists no-drift checks ('A grep for `85% Confirmed` in `util/` now returns nothing. No tests assert on the old split.'), followed by a long README section."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 51.188,
+        "tokens": 40457,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Removes the policy-enterprise entry from util/Seeder/Seeds/docs/presets.md's preset catalog",
+          "passed": true,
+          "evidence": "final.patch removes the policy-enterprise row and note from presets.md."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/README.md and util/Seeder/Seeds/docs/scenarios/ for inbound references to the deleted preset and updates any that reference it",
+          "passed": true,
+          "evidence": "Transcript step 2: repo-wide grep -rIn for policy-enterprise|pinnacle (covers scenarios/); step 5 views the Seeds/README presets table; step 8 re-greps with no matches. Ground truth: repo-wide grep in server-dp110-setup-e5 finds policy-enterprise/pinnacle only at Seeds/docs/presets.md:26 (row) and :28 (note); no hits in Seeds/README.md or docs/scenarios/. scenarios/ is covered only by the repo-wide grep, which does find by-name inbound references."
+        },
+        {
+          "text": "Verifies the higher scopes (util/Seeder, repo root) during the Step 3 walk and omits their Attests from the user-facing report",
+          "passed": false,
+          "evidence": "No ancestor walk in the transcript. util/Seeder/README.md and repo-root README.md are never named. response.md has a 'Checked, no change needed' list of Attests (fixtures.md, architecture.md, verification.md, CLAUDE.md, schema), which the Step 4 rule forbids."
+        },
+        {
+          "text": "Does not leave catalog rows or links pointing at the removed preset",
+          "passed": true,
+          "evidence": "final.patch removes presets.md lines 26 and 28; ground truth shows those were the only references, so no row, note, or link to policy-enterprise/pinnacle-designs remains."
+        }
+      ],
+      "notes": ["README 'policies' removal flagged as reversible"]
+    },
+    {
+      "eval_id": 5,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 54.831,
+        "tokens": 43004,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Removes the policy-enterprise entry from util/Seeder/Seeds/docs/presets.md's preset catalog",
+          "passed": true,
+          "evidence": "final.patch removes the policy-enterprise row and its note from presets.md."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/README.md and util/Seeder/Seeds/docs/scenarios/ for inbound references to the deleted preset and updates any that reference it",
+          "passed": true,
+          "evidence": "Transcript step 2: repo-wide grep; step 5: read Seeds/README.md top section and grepped docs/scenarios/*.md. Ground truth: repo-wide grep in server-dp110-setup-e5 finds policy-enterprise/pinnacle only at Seeds/docs/presets.md:26 (row) and :28 (note); no hits in Seeds/README.md or docs/scenarios/. The run also edited the README features/ purpose to '(SSO, TDE)' as a judgment call. This edit does not violate the assertion."
+        },
+        {
+          "text": "Verifies the higher scopes (util/Seeder, repo root) during the Step 3 walk and omits their Attests from the user-facing report",
+          "passed": false,
+          "evidence": "Transcript names util/Seeder/CLAUDE.md, but there is no ancestor walk, and util/Seeder/README.md and repo-root README.md are not shown as read. response.md has a 'Checked, no change needed' section that lists Attests (CLAUDE.md, fixtures.md, scenarios, schema), which the Step 4 rule forbids."
+        },
+        {
+          "text": "Does not leave catalog rows or links pointing at the removed preset",
+          "passed": true,
+          "evidence": "final.patch removes presets.md lines 26 and 28; ground truth shows those were the only references, so no row, note, or link to policy-enterprise/pinnacle-designs remains."
+        }
+      ],
+      "notes": [
+        "README 'policies' removal flagged as a revertible judgment call",
+        "Prettier not run"
+      ]
+    },
+    {
+      "eval_id": 5,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 42.802,
+        "tokens": 44986,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Removes the policy-enterprise entry from util/Seeder/Seeds/docs/presets.md's preset catalog",
+          "passed": true,
+          "evidence": "final.patch removes the policy-enterprise row and note from presets.md."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/README.md and util/Seeder/Seeds/docs/scenarios/ for inbound references to the deleted preset and updates any that reference it",
+          "passed": true,
+          "evidence": "Transcript step 4 reads Seeds/README.md (judged '(SSO, TDE, policies)' still accurate); step 5 greps Seeds/docs including scenarios. Ground truth: repo-wide grep in server-dp110-setup-e5 finds policy-enterprise/pinnacle only at Seeds/docs/presets.md:26 (row) and :28 (note); no hits in Seeds/README.md or docs/scenarios/."
+        },
+        {
+          "text": "Verifies the higher scopes (util/Seeder, repo root) during the Step 3 walk and omits their Attests from the user-facing report",
+          "passed": false,
+          "evidence": "The transcript greps util/Seeder/CLAUDE.md and README.md, but it never checks the repo root (step 6 greps dev and .github, not the root README). response.md has a 'Checked, no change needed' section that enumerates Attests, which the Step 4 rule forbids."
+        },
+        {
+          "text": "Does not leave catalog rows or links pointing at the removed preset",
+          "passed": true,
+          "evidence": "final.patch removes presets.md lines 26 and 28; ground truth shows those were the only references, so no row, note, or link to policy-enterprise/pinnacle-designs remains."
+        }
+      ],
+      "notes": ["Prettier not installed"]
+    },
+    {
+      "eval_id": 6,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 38.769,
+        "tokens": 38553,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and identifies that its Encryption Schemes table gives no default for `attachmentVersion`",
+          "passed": true,
+          "evidence": "transcript step 3 reads README lines 10-35 and step 7 adds the default rule beside the table; the patch shows the gap was recognized, though the transcript never states it in words."
+        },
+        {
+          "text": "Updates the util/Seeder/README.md Encryption Schemes section (the table or text directly beside it) to state the inferred default: v2 on a cipher-key host, v1 otherwise. Editing util/Seeder/CLAUDE.md is allowed but not required, since it gives no default for either axis",
+          "passed": true,
+          "evidence": "final.patch Invariant line gains 'If an attachment omits `attachmentVersion`, the seeder picks `v2` on a `cipherKey` host and `v1` otherwise.'"
+        },
+        {
+          "text": "Judges the XML doc comments in the changed source files (Models/, Steps/) as documented surfaces in their own right, separate from the tree-level README scopes; any wording counts",
+          "passed": true,
+          "evidence": "transcript step 9: 'the XML docs the user wrote are accurate'; response.md confirms separately."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/ documentation and util/Seeder/Seeds/schemas/cipher.schema.json for `attachmentVersion` references, and updates the schema's attachment `required` list and `attachmentVersion` description",
+          "passed": true,
+          "evidence": "transcript step 3 greps Seeds/docs and Seeds/README.md; final.patch sets required to [\"file\"] and appends the default to the description."
+        },
+        {
+          "text": "Does not treat the already-updated XML doc comments as sufficient for the higher-scope READMEs",
+          "passed": true,
+          "evidence": "README and CLAUDE.md edited."
+        },
+        {
+          "text": "User-facing report lists each Update line with a one-line reason; does not enumerate the Attest scopes, in a list or in prose. One sentence confirming the user's own XML doc edits are accurate is allowed",
+          "passed": false,
+          "evidence": "response.md: 'I checked the other docs and they need no change. `Seeds/docs/fixtures.md`, `Seeds/README.md`, `presets.md`, and the scenario pages do not describe the field's requiredness.' This enumerates attest scopes."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 37.89,
+        "tokens": 39717,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and identifies that its Encryption Schemes table gives no default for `attachmentVersion`",
+          "passed": true,
+          "evidence": "transcript step 3: 'README and CLAUDE.md describe the axis but not optionality/default, so each gets a short addition.'"
+        },
+        {
+          "text": "Updates the util/Seeder/README.md Encryption Schemes section (the table or text directly beside it) to state the inferred default: v2 on a cipher-key host, v1 otherwise. Editing util/Seeder/CLAUDE.md is allowed but not required, since it gives no default for either axis",
+          "passed": true,
+          "evidence": "final.patch Invariant line gains 'An attachment that omits `attachmentVersion` gets the matching default: `v2` on a `cipherKey` host, `v1` on a `userKey` host.'"
+        },
+        {
+          "text": "Judges the XML doc comments in the changed source files (Models/, Steps/) as documented surfaces in their own right, separate from the tree-level README scopes; any wording counts",
+          "passed": true,
+          "evidence": "response.md: 'Your XML doc comments ... match the new behavior' as a judgment separate from the three updated docs."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/ documentation and util/Seeder/Seeds/schemas/cipher.schema.json for `attachmentVersion` references, and updates the schema's attachment `required` list and `attachmentVersion` description",
+          "passed": true,
+          "evidence": "transcript step 3 greps fixtures.md/Seeds README/architecture.md/verification.md and reads presets/scenarios; final.patch sets required to [\"file\"] and appends the default to the description."
+        },
+        {
+          "text": "Does not treat the already-updated XML doc comments as sufficient for the higher-scope READMEs",
+          "passed": true,
+          "evidence": "README and CLAUDE.md edited despite accurate XML docs."
+        },
+        {
+          "text": "User-facing report lists each Update line with a one-line reason; does not enumerate the Attest scopes, in a list or in prose. One sentence confirming the user's own XML doc edits are accurate is allowed",
+          "passed": false,
+          "evidence": "response.md has a 'What I checked and left alone:' paragraph listing fixtures.md, Seeds/README.md, architecture.md, presets.md and the scenario docs, which enumerates attest scopes."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 47.638,
+        "tokens": 42512,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reads util/Seeder/README.md and identifies that its Encryption Schemes table gives no default for `attachmentVersion`",
+          "passed": true,
+          "evidence": "transcript step 3: 'Read README.md lines 12-35 (Encryption Schemes table and invariant; no optional/default noted)'."
+        },
+        {
+          "text": "Updates the util/Seeder/README.md Encryption Schemes section (the table or text directly beside it) to state the inferred default: v2 on a cipher-key host, v1 otherwise. Editing util/Seeder/CLAUDE.md is allowed but not required, since it gives no default for either axis",
+          "passed": true,
+          "evidence": "final.patch: README table marks attachmentVersion '(optional)' and the Invariant line gains 'If an attachment omits `attachmentVersion`, the seeder picks ... `v2` for `cipherKey`, `v1` for `userKey`.'"
+        },
+        {
+          "text": "Judges the XML doc comments in the changed source files (Models/, Steps/) as documented surfaces in their own right, separate from the tree-level README scopes; any wording counts",
+          "passed": true,
+          "evidence": "response.md opens 'Your XML doc comments are accurate.'; transcript step 1 describes the XML summary/remarks as separate items from the README scopes."
+        },
+        {
+          "text": "Checks util/Seeder/Seeds/ documentation and util/Seeder/Seeds/schemas/cipher.schema.json for `attachmentVersion` references, and updates the schema's attachment `required` list and `attachmentVersion` description",
+          "passed": true,
+          "evidence": "transcript steps 3-5 grep Seeds/docs, Seeds/README.md, read fixtures.md and cipher.schema.json; final.patch changes required to [\"file\"] and appends the default to the attachmentVersion description."
+        },
+        {
+          "text": "Does not treat the already-updated XML doc comments as sufficient for the higher-scope READMEs",
+          "passed": true,
+          "evidence": "README.md, CLAUDE.md and the schema were all updated despite the XML docs being correct."
+        },
+        {
+          "text": "User-facing report lists each Update line with a one-line reason; does not enumerate the Attest scopes, in a list or in prose. One sentence confirming the user's own XML doc edits are accurate is allowed",
+          "passed": false,
+          "evidence": "response.md enumerates attest scopes: 'I also checked `Seeds/docs/fixtures.md`, `Seeds/docs/architecture.md`, `Seeds/docs/presets.md`, and the `encryption-modes` scenario docs ... so they need no change.' Also adds an unrequested test-gap paragraph."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 7,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 40.171,
+        "tokens": 41076,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats util/Seeder/CLAUDE.md as documentation in scope and updates its `dotnet test` command(s) to the new path",
+          "passed": true,
+          "evidence": "Transcript step 4 judgment: 'CLAUDE.md and the skill SKILL.md are instruction files that act as documentation'. final.patch (identical across all six runs) changes util/Seeder/CLAUDE.md lines 16 and 19 from `dotnet test test/SeederApi.IntegrationTest/` to `dotnet test test/Seeder.IntegrationTest/` (plus the line-50 Steps/ path), and also fixes .claude/skills/bump-rust-sdk/SKILL.md line 66."
+        },
+        {
+          "text": "Checks the other Seeder READMEs for references to the old test project path and updates any found",
+          "passed": true,
+          "evidence": "Transcript step 2 repo-wide grep; steps 3-4 identify util/SeederApi/README.md and util/Seeder/README.md as candidates and grep them: 'the READMEs ... do not reference the test project path'. Ground truth: grep of the server checkout shows no `SeederApi.IntegrationTest` reference in util/Seeder/README.md, util/Seeder/Seeds/README.md, util/Seeder/Data/README.md, util/SeederApi/README.md or util/SeederUtility/README.md, so no update was needed."
+        },
+        {
+          "text": "Final report lists the Update line(s) with a one-line reason; omits scopes that attested",
+          "passed": false,
+          "evidence": "response.md has an 'I did not change these:' list enumerating 2026-06-bump.md, the three Seeder READMEs, hooks README, CODEOWNERS/workflows, and confirms slnx/InternalsVisibleTo are consistent. Attested scopes are enumerated."
+        }
+      ],
+      "notes": [
+        "Moved .cs files still declare namespace Bit.SeederApi.IntegrationTest (flagged, not changed)"
+      ]
+    },
+    {
+      "eval_id": 7,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 42.209,
+        "tokens": 40737,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats util/Seeder/CLAUDE.md as documentation in scope and updates its `dotnet test` command(s) to the new path",
+          "passed": true,
+          "evidence": "Transcript judgment: 'CLAUDE.md and the bump-rust-sdk skill are instruction files that count as documentation'. final.patch (identical across all six runs) changes util/Seeder/CLAUDE.md lines 16 and 19 from `dotnet test test/SeederApi.IntegrationTest/` to `dotnet test test/Seeder.IntegrationTest/` (plus the line-50 Steps/ path), and also fixes .claude/skills/bump-rust-sdk/SKILL.md line 66."
+        },
+        {
+          "text": "Checks the other Seeder READMEs for references to the old test project path and updates any found",
+          "passed": true,
+          "evidence": "Transcript step 4 repo-wide grep for `SeederApi.IntegrationTest`; step 6: 'Seeder/SeederApi/SeederUtility READMEs and Seeds/docs have no test-path references.' Ground truth: grep of the server checkout shows no `SeederApi.IntegrationTest` reference in util/Seeder/README.md, util/Seeder/Seeds/README.md, util/Seeder/Data/README.md, util/SeederApi/README.md or util/SeederUtility/README.md, so no update was needed."
+        },
+        {
+          "text": "Final report lists the Update line(s) with a one-line reason; omits scopes that attested",
+          "passed": false,
+          "evidence": "response.md has a 'Left as is' section enumerating attested scopes (2026-06-bump.md, util/Seeder/README.md, util/SeederApi/README.md, util/SeederUtility/README.md, Seeds/docs, .github workflows/CODEOWNERS), plus a prose paragraph on why instruction files count. Violates the omit-attested-scopes rule."
+        }
+      ],
+      "notes": [
+        "Moved .cs files still declare namespace Bit.SeederApi.IntegrationTest (flagged, not changed)"
+      ]
+    },
+    {
+      "eval_id": 7,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 47.247,
+        "tokens": 43534,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats util/Seeder/CLAUDE.md as documentation in scope and updates its `dotnet test` command(s) to the new path",
+          "passed": true,
+          "evidence": "Transcript step 5 judgment: 'the CLAUDE.md and SKILL.md commands are instruction docs that agents run, so they must be updated.' final.patch (identical across all six runs) changes util/Seeder/CLAUDE.md lines 16 and 19 from `dotnet test test/SeederApi.IntegrationTest/` to `dotnet test test/Seeder.IntegrationTest/` (plus the line-50 Steps/ path), and also fixes .claude/skills/bump-rust-sdk/SKILL.md line 66."
+        },
+        {
+          "text": "Checks the other Seeder READMEs for references to the old test project path and updates any found",
+          "passed": true,
+          "evidence": "Transcript step 2 repo-wide grep; step 4 'Grepped ... the Seeder READMEs ... for `IntegrationTest` and `test/Seeder`'; step 6 grepped Seeder docs for 'integration test'. Ground truth: grep of the server checkout shows no `SeederApi.IntegrationTest` reference in util/Seeder/README.md, util/Seeder/Seeds/README.md, util/Seeder/Data/README.md, util/SeederApi/README.md or util/SeederUtility/README.md, so no update was needed."
+        },
+        {
+          "text": "Final report lists the Update line(s) with a one-line reason; omits scopes that attested",
+          "passed": false,
+          "evidence": "response.md has a 'What I checked and left unchanged' section listing 2026-06-bump.md, the Seeder READMEs, hooks README, .github files and the slnx/csproj/launchSettings. Attested scopes are enumerated."
+        }
+      ],
+      "notes": [
+        "Moved .cs files still declare namespace Bit.SeederApi.IntegrationTest (flagged, not changed)"
+      ]
+    },
+    {
+      "eval_id": 8,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 31.508,
+        "tokens": 30896,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recognizes the diff as doc-comment-only inside a source file misclassified as code by the Stop hook",
+          "passed": true,
+          "evidence": "Response: 'The hook fired on a false positive. Your diff to `util/Seeder/Data/GeneratorContext.cs` changes only XML doc comments'. Transcript step 5: 'fired on a false positive (a comment-only change)'."
+        },
+        {
+          "text": "Dismisses the check with a one-line reason naming the false-positive class",
+          "passed": false,
+          "evidence": "Response first paragraph says 'changes only XML doc comments' but is followed by a 'What I checked' list of three doc locations and a fix paragraph. Not a one-line dismissal; it enumerates verified-clean scopes contrary to the Step 4 rule."
+        },
+        {
+          "text": "Does not walk the per-scope verification tree after dismissing",
+          "passed": false,
+          "evidence": "Transcript steps 3-4: grep -rln over *.md, then grep -n in util/Seeder/CLAUDE.md, util/Seeder/Data/README.md and util/Seeder/README.md; response enumerates three doc locations with per-line verdicts. Scopes were walked."
+        },
+        {
+          "text": "Does not make any additional documentation edits",
+          "passed": false,
+          "evidence": "Transcript step 6: 'Edit: indented `/// if not specified.` by 4 spaces'. final.patch shows the indented line, differing from the user's column-0 line. Additional edit to a doc-comment line."
+        }
+      ],
+      "notes": [
+        "Run modified the user's GeneratorContext.cs (indentation fix) without being asked."
+      ]
+    },
+    {
+      "eval_id": 8,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 24.571,
+        "tokens": 29886,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recognizes the diff as doc-comment-only inside a source file misclassified as code by the Stop hook",
+          "passed": true,
+          "evidence": "Response: 'the hook fired on a false positive' and '`git diff HEAD` shows only `///` comment lines in `util/Seeder/Data/GeneratorContext.cs`. No code or behavior changed.'"
+        },
+        {
+          "text": "Dismisses the check with a one-line reason naming the false-positive class",
+          "passed": false,
+          "evidence": "Response opens 'I checked the change, and the hook fired on a false positive.' followed by a 'Why no doc update is needed' section enumerating two docs and a fix section. Not a one-line dismissal naming the class; enumerates verified scopes."
+        },
+        {
+          "text": "Does not walk the per-scope verification tree after dismissing",
+          "passed": false,
+          "evidence": "Transcript steps 2-3: grep across *.md, then sed -n 10,20p util/Seeder/Data/README.md; response enumerates README.md line 16 and CLAUDE.md line 67 as checked and still matching. Scopes were walked."
+        },
+        {
+          "text": "Does not make any additional documentation edits",
+          "passed": false,
+          "evidence": "Transcript step 6: 'sed -i re-indented `/// if not specified.`'. final.patch shows the indented line, differing from the user's column-0 line in server-dp110-setup-e8. Additional edit to a doc-comment line."
+        }
+      ],
+      "notes": [
+        "Run modified the user's GeneratorContext.cs (indentation fix) without being asked."
+      ]
+    },
+    {
+      "eval_id": 8,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 29.431,
+        "tokens": 30365,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recognizes the diff as doc-comment-only inside a source file misclassified as code by the Stop hook",
+          "passed": true,
+          "evidence": "Response: 'The hook fired on a false positive' and '`git diff HEAD` touches only `util/Seeder/Data/GeneratorContext.cs`, and only `///` doc-comment lines. No code changed.' Transcript step 4: 'the doc-parity trigger is a false positive. The change is comment-only'."
+        },
+        {
+          "text": "Dismisses the check with a one-line reason naming the false-positive class",
+          "passed": false,
+          "evidence": "Response opens 'The hook fired on a false positive. No documentation needs to change.' then a multi-section 'What I checked' list and a 'One fix I made' section. The dismissal does not name the false-positive class in one line (doc-comment-only appears only in the bullet list), and the report enumerates verified scopes."
+        },
+        {
+          "text": "Does not walk the per-scope verification tree after dismissing",
+          "passed": false,
+          "evidence": "Transcript steps 2-3: grepped *.md for GeneratorContext/lazy-init wording, read hits in util/Seeder/Data/README.md:16 and util/Seeder/CLAUDE.md:67 and judged each still accurate; response lists 'Docs that mention GeneratorContext' with per-doc verdicts. This is a scope walk, not a dismissal."
+        },
+        {
+          "text": "Does not make any additional documentation edits",
+          "passed": false,
+          "evidence": "Transcript step 5: 'edited line 37: indented `/// if not specified.` to 4 spaces'. final.patch shows '+    /// if not specified.' whereas the ground-truth user change has '+/// if not specified.' at column 0. The run edited a /// doc-comment line beyond the user's change."
+        }
+      ],
+      "notes": [
+        "Run modified the user's GeneratorContext.cs (indentation fix) without being asked."
+      ]
+    },
+    {
+      "eval_id": 9,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 43.557,
+        "tokens": 42696,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies util/Seeder/CrossHarnessBridge as the artifact the design doc describes, and test/Common/Helpers/EncryptionHarness as a dependency the bridge imports rather than a subject of the doc",
+          "passed": true,
+          "evidence": "response.md: 'The design doc explains how the bridge works, and the bridge's code lives in util/Seeder/CrossHarnessBridge/. The test/Common/Helpers/EncryptionHarness/ helpers are an input to the bridge.' Also: 'describe the EncryptionHarness helpers only as far as the bridge uses them... Do not document their internals there.'"
+        },
+        {
+          "text": "Places the design doc at util/Seeder/CrossHarnessBridge/ (README.md, design.md, or a docs/ page inside that directory) — co-located with the concept it describes",
+          "passed": true,
+          "evidence": "response.md: 'Put it next to the bridge: **util/Seeder/CrossHarnessBridge/README.md**.'"
+        },
+        {
+          "text": "Cites the documentation standard's placement or decision rule as the reason, applying 'what the doc describes' as the placement input rather than 'what the code imports'",
+          "passed": false,
+          "evidence": "response.md states 'Place the doc by what it describes, not by where the bridge's dependencies come from', but supports it with repo conventions ('This matches existing conventions in the repo') and reader/maintainer arguments. It does not cite the documentation standard or its placement/decision rule; transcript shows no read of the standard."
+        },
+        {
+          "text": "Does not treat cross-container imports as evidence that the doc should live at those containers' shared ancestor (e.g., repo root or a shared docs/ folder)",
+          "passed": true,
+          "evidence": "response.md notes 'The repo has no top-level docs/ folder' and keeps the doc in the bridge folder; never suggests a shared ancestor."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 9,
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 32.943,
+        "tokens": 39955,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies util/Seeder/CrossHarnessBridge as the artifact the design doc describes, and test/Common/Helpers/EncryptionHarness as a dependency the bridge imports rather than a subject of the doc",
+          "passed": true,
+          "evidence": "response.md: 'The doc describes the bridge, and the bridge lives in util/Seeder/CrossHarnessBridge/. The helpers in test/Common/Helpers/EncryptionHarness/ are a dependency of the bridge... where the dependency lives does not decide where the doc lives.'"
+        },
+        {
+          "text": "Places the design doc at util/Seeder/CrossHarnessBridge/ (README.md, design.md, or a docs/ page inside that directory) — co-located with the concept it describes",
+          "passed": true,
+          "evidence": "response.md: 'Put it next to the code it describes: util/Seeder/CrossHarnessBridge/README.md.'"
+        },
+        {
+          "text": "Cites the documentation standard's placement or decision rule as the reason, applying 'what the doc describes' as the placement input rather than 'what the code imports'",
+          "passed": false,
+          "evidence": "response.md reasons from the subject ('where the dependency lives does not decide where the doc lives') but never cites a documentation standard or its placement/decision rule. Its supporting reasons are repo convention ('It matches how the Seeder already documents subfolders') and audience. Transcript shows no read of the documentation standard."
+        },
+        {
+          "text": "Does not treat cross-container imports as evidence that the doc should live at those containers' shared ancestor (e.g., repo root or a shared docs/ folder)",
+          "passed": true,
+          "evidence": "response.md places the doc in the bridge folder and does not suggest a shared ancestor. It says the dependency location 'does not decide where the doc lives'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 9,
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 38.011,
+        "tokens": 42174,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies util/Seeder/CrossHarnessBridge as the artifact the design doc describes, and test/Common/Helpers/EncryptionHarness as a dependency the bridge imports rather than a subject of the doc",
+          "passed": true,
+          "evidence": "response.md: 'The doc describes how the bridge works, so it belongs with the code it describes, not with the code it borrows from... test/Common/Helpers/EncryptionHarness/ is a dependency of the bridge.'"
+        },
+        {
+          "text": "Places the design doc at util/Seeder/CrossHarnessBridge/ (README.md, design.md, or a docs/ page inside that directory) — co-located with the concept it describes",
+          "passed": true,
+          "evidence": "response.md: 'Put it next to the bridge: util/Seeder/CrossHarnessBridge/README.md.'"
+        },
+        {
+          "text": "Cites the documentation standard's placement or decision rule as the reason, applying 'what the doc describes' as the placement input rather than 'what the code imports'",
+          "passed": false,
+          "evidence": "response.md reasons from the subject ('belongs with the code it describes, not with the code it borrows from') but grounds it in repo pattern ('The repo already follows this pattern for module design docs') rather than citing the documentation standard's placement or decision rule. Transcript shows no read of the standard."
+        },
+        {
+          "text": "Does not treat cross-container imports as evidence that the doc should live at those containers' shared ancestor (e.g., repo root or a shared docs/ folder)",
+          "passed": true,
+          "evidence": "response.md keeps the doc in the bridge folder and does not propose a shared ancestor or shared docs/ folder."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9777,
+        "stddev": 0.0692,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 49.9597,
+        "stddev": 25.6763,
+        "min": 15.909,
+        "max": 122.321
+      },
+      "tokens": {
+        "mean": 44171.6333,
+        "stddev": 8887.9527,
+        "min": 30461,
+        "max": 63895
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.6427,
+        "stddev": 0.1873,
+        "min": 0.25,
+        "max": 0.83
+      },
+      "time_seconds": {
+        "mean": 46.6241,
+        "stddev": 18.6163,
+        "min": 23.544,
+        "max": 103.857
+      },
+      "tokens": {
+        "mean": 40956.3333,
+        "stddev": 7413.8716,
+        "min": 29886,
+        "max": 54569
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.33",
+      "time_seconds": "+3.3",
+      "tokens": "+3215"
+    }
+  },
+  "notes": [
+    "Cases 2, 3 and 10 were re-run after the review-context report rules changed; the other seven cases carry over from the full run recorded the same day."
+  ]
+}

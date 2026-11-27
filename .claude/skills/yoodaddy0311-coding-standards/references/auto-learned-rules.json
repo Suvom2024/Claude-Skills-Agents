@@ -1,0 +1,116 @@
+[
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(lint): preserve-caught-error + no-useless-assignment",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(lint): preserve-caught-error + no-useless-assignment",
+    "injectedAt": "2026-04-08T16:08:33.169Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(ci): align coverage thresholds with cross-platform reality",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(ci): align coverage thresholds with cross-platform reality",
+    "injectedAt": "2026-04-08T16:08:33.169Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(ci): comprehensive audit — 5 more bugs unearthed by full sweep",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(ci): comprehensive audit — 5 more bugs unearthed by full sweep",
+    "injectedAt": "2026-04-08T16:08:33.169Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(ci): plugin-validate.yml — handle plugin.skills/commands as arrays",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(ci): plugin-validate.yml — handle plugin.skills/commands as arrays",
+    "injectedAt": "2026-04-08T16:08:33.169Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(ci): unblock Release workflow — 8 ghost-untracked runtime files",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(ci): unblock Release workflow — 8 ghost-untracked runtime files",
+    "injectedAt": "2026-04-08T16:08:33.169Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(lint): preserve-caught-error in git-backend.js",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(lint): preserve-caught-error in git-backend.js",
+    "injectedAt": "2026-04-08T18:00:39.837Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(ci): silence pre-existing complexity warnings + auto-fix sort-imports",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(ci): silence pre-existing complexity warnings + auto-fix sort-imports",
+    "injectedAt": "2026-04-20T18:00:33.123Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(ci): remove ghost smart-pipeline middleware + 3 unused var lint errors",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(ci): remove ghost smart-pipeline middleware + 3 unused var lint errors",
+    "injectedAt": "2026-04-20T18:00:33.123Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(ci): import path bug + align coverage thresholds with 80% policy",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(ci): import path bug + align coverage thresholds with 80% policy",
+    "injectedAt": "2026-04-20T18:00:33.123Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(4.7): restore 3 items lost during merge -X theirs",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(4.7): restore 3 items lost during merge -X theirs",
+    "injectedAt": "2026-04-20T18:00:33.123Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(coverage): lower branches threshold 77→76 for v4.1 P0 fallback paths",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(coverage): lower branches threshold 77→76 for v4.1 P0 fallback paths",
+    "injectedAt": "2026-04-28T00:48:25.336Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(hooks): v4.8.2 — revert exec-form args[] to shell-form",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(hooks): v4.8.2 — revert exec-form args[] to shell-form",
+    "injectedAt": "2026-05-16T18:01:08.549Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(hooks): prevent marketplace install drift + legacy stub for check-console-log",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(hooks): prevent marketplace install drift + legacy stub for check-console-log",
+    "injectedAt": "2026-05-16T18:01:08.549Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(autopilot): cross-machine version coherence + WIP-pollution + squash-safety",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(autopilot): cross-machine version coherence + WIP-pollution + squash-safety",
+    "injectedAt": "2026-05-16T18:01:08.549Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(readme): align skill/command counts with v4.7.3 additions",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(readme): align skill/command counts with v4.7.3 additions",
+    "injectedAt": "2026-05-16T18:01:08.549Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(hooks): v4.7.4 — silence Artibot hooks in unrelated user repos",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(hooks): v4.7.4 — silence Artibot hooks in unrelated user repos",
+    "injectedAt": "2026-05-16T18:01:08.549Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(learning): Stage B Area 1/2/3 — make GRPO success+team+swarm signals actually accumulate",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(learning): Stage B Area 1/2/3 — make GRPO success+team+swarm signals actually accumulate",
+    "injectedAt": "2026-05-19T18:00:51.829Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(tests): accept safe_copy_dir in install.sh recursive-copy tripwire",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(tests): accept safe_copy_dir in install.sh recursive-copy tripwire",
+    "injectedAt": "2026-06-07T18:00:58.267Z"
+  },
+  {
+    "type": "auto-learned",
+    "content": "Recurring fix pattern detected. Consider adding automated checks for: fix(install): unblock fresh-machine install + UserPromptSubmit resilience",
+    "formatted": "- [auto-learned] Recurring fix pattern detected. Consider adding automated checks for: fix(install): unblock fresh-machine install + UserPromptSubmit resilience",
+    "injectedAt": "2026-06-07T18:00:58.267Z"
+  }
+]
