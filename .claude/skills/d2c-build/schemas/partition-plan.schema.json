@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://d2c.dev/ir/partition-plan.schema.json",
+  "title": "d2c Partition Plan",
+  "description": "Output of /d2c-build §1.6 Buildability Assessment. Records the build-direct vs partition decision for a Figma page and, when partitioning, the derived sections (no fixed count — sections come from the design's natural structure packed to per-section context budget) plus any page chrome (sticky/fixed/full-bleed) hoisted out of the section cut. Consumed by P-Freeze (path claims), P-Emit (per-section dispatch), and validate-page-artifacts.js.",
+  "type": "object",
+  "required": ["schema_version", "decision", "figma_url", "page_node_id", "reason", "budget", "derivation_source", "sections"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [1, 2],
+      "description": "Partition artifact schema version. Independent of the IR (component-match/token-map/layout) version coupling."
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["build-direct", "partition"],
+      "description": "'build-direct' = the page fits a single /d2c-build pass; fall through to Phase 2 unchanged, sections is empty. 'partition' = decompose into the sections below."
+    },
+    "figma_url": {
+      "type": "string",
+      "description": "The page Figma URL (with node-id) assessed by §1.6."
+    },
+    "page_node_id": {
+      "type": "string",
+      "description": "Figma node id of the page frame."
+    },
+    "reason": {
+      "type": "string",
+      "description": "One-line explanation of the decision, referencing the §1.2a tier and the measured Figma budget."
+    },
+    "budget": {
+      "$ref": "#/definitions/budget"
+    },
+    "derivation_source": {
+      "type": "string",
+      "enum": ["single", "figma-sections", "auto-layout-groups", "cohesive-grouping"],
+      "description": "How sections were derived. 'single' = build-direct (no partition). Otherwise the priority source that yielded the section boundaries."
+    },
+    "page_layout_ref": {
+      "type": ["string", "null"],
+      "description": "Path to page-layout.json (composition spec) for a partition decision; null for build-direct."
+    },
+    "chrome": {
+      "type": "array",
+      "description": "Sticky/fixed/full-bleed nodes hoisted out of the section cut and rendered once at page level (flex-only section layouts cannot represent them). Empty when none.",
+      "items": { "$ref": "#/definitions/chrome_region" }
+    },
+    "sections": {
+      "type": "array",
+      "description": "Derived sections. Empty for build-direct. For partition there are 2 or more (enforced in Layer 2 — a 1-section partition collapses to build-direct). No maxItems: the count is data-derived, never capped.",
+      "items": { "$ref": "#/definitions/section" }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "budget": {
+      "type": "object",
+      "required": ["tier", "measured_figma_tokens", "layer_count", "context_ceiling", "per_section_headroom"],
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": ["Simple", "Medium", "Complex"],
+          "description": "The §1.2a complexity tier of the page."
+        },
+        "measured_figma_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Measured (not stubbed) Figma design-context token cost for the whole page subtree."
+        },
+        "layer_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total descendant layer count of the page frame (§1.2a counting rule)."
+        },
+        "context_ceiling": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Working context ceiling used by the gate (Step 0b's 100000-token model)."
+        },
+        "per_section_headroom": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Per-section budget headroom = context_ceiling minus once-loaded tokens/framework/Figma overhead. The packer fills sections up to this."
+        }
+      },
+      "additionalProperties": false
+    },
+    "chrome_region": {
+      "type": "object",
+      "required": ["chrome_id", "name", "figma_url", "kind", "bbox"],
+      "properties": {
+        "chrome_id": { "type": "string", "description": "Figma node id of the chrome element." },
+        "name": { "type": "string", "description": "PascalCase component name for the hoisted chrome element." },
+        "figma_url": { "type": "string", "description": "Node-scoped Figma URL for the chrome element." },
+        "kind": {
+          "type": "string",
+          "enum": ["sticky", "fixed", "full-bleed"],
+          "description": "Why this node had to be hoisted out of a flex-only section."
+        },
+        "bbox": { "$ref": "#/definitions/bbox" }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": ["section_id", "name", "figma_url", "output_path", "component_name", "frame_origin", "bbox", "layer_count", "budget_estimate"],
+      "properties": {
+        "section_id": {
+          "type": "string",
+          "description": "Figma node id of the section frame. Used as the section run-dir name and the cross-artifact join key."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable section label (from the Figma layer name)."
+        },
+        "figma_url": {
+          "type": "string",
+          "description": "Node-scoped Figma URL for this section (dispatched verbatim to the section sub-agent)."
+        },
+        "output_path": {
+          "type": "string",
+          "description": "Project-relative root of the disjoint file subtree this section may write. Pairwise-disjoint across sections (Layer 2)."
+        },
+        "component_name": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$",
+          "description": "PascalCase component name for the section root the orchestrator imports at merge."
+        },
+        "frame_origin": { "$ref": "#/definitions/frame_origin" },
+        "bbox": { "$ref": "#/definitions/bbox" },
+        "layer_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Descendant layer count of this section."
+        },
+        "budget_estimate": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Estimated context token cost for building this section. Must be <= per_section_headroom (Layer 2)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "frame_origin": {
+      "type": "object",
+      "required": ["dx", "dy"],
+      "properties": {
+        "dx": { "type": "number", "description": "Page-absolute x offset of the section's top-left corner." },
+        "dy": { "type": "number", "description": "Page-absolute y offset of the section's top-left corner." }
+      },
+      "additionalProperties": false
+    },
+    "bbox": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number", "description": "Page-absolute left." },
+        "y": { "type": "number", "description": "Page-absolute top." },
+        "w": { "type": "number", "description": "Width." },
+        "h": { "type": "number", "description": "Height." }
+      },
+      "additionalProperties": false
+    }
+  }
+}

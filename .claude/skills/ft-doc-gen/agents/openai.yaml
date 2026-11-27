@@ -1,0 +1,4 @@
+interface:
+  display_name: "外贸单据生成"
+  short_description: "生成并校验报价单、PI、CI、销售合同和装箱单文件"
+  default_prompt: "Use $ft-doc-gen to generate a validated foreign-trade document from the transaction details."

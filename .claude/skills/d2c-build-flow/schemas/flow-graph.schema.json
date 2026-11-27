@@ -1,0 +1,831 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://d2c.dev/ir/flow-graph.schema.json",
+  "title": "d2c IR Flow Graph",
+  "description": "Flow-level IR emitted by d2c-build-flow Phase 2a before any per-page Phase 2 runs. Declares the ordered set of pages, linear edges between them, optional shared layouts, optional shared state, and not-supported detections (overlays, conditionals, loops). Authoritative source is the user's parsed prompt; Figma prototype metadata only feeds shell detection and contradiction warnings.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "flow_name",
+    "framework",
+    "entry_node_id",
+    "pages",
+    "edges",
+    "layouts",
+    "shared_state",
+    "not_supported_detected",
+    "mode"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [1],
+      "description": "Flow IR artifact schema version. v1 only in MVP."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["routes", "stepper", "hybrid"],
+      "description": "Resolved flow shape: 'routes' = every step is its own URL (original behavior); 'stepper' = all steps share one URL and swap in place inside a shared shell; 'hybrid' = one or more contiguous stepper groups intermixed with standalone routes. Populated by Phase 2a from the prompt's `mode:` directive, or by detect-mode.js when the directive was `auto` or omitted. Exactly one value; 'auto' is never stored — it is the parser-level default that triggers detection and gets replaced with one of the three terminal values."
+    },
+    "mode_source": {
+      "type": "string",
+      "enum": ["explicit", "auto-detected"],
+      "default": "explicit",
+      "description": "How `mode` was chosen. 'explicit' = user passed `mode: routes|stepper|hybrid` in the prompt. 'auto-detected' = user omitted `mode:` (or passed `mode: auto`) and detect-mode.js picked the terminal value based on Figma signals."
+    },
+    "mode_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Overall detector confidence in the chosen `mode`, in [0, 1]. Populated when mode_source='auto-detected'; null for 'explicit'. ≥0.80 → silent auto-pick; 0.55–0.80 → pick with advisory; <0.55 → Phase 2a aborts before the IR is written (so this field is never serialised below 0.55)."
+    },
+    "mode_detection_reasons": {
+      "type": "array",
+      "description": "Ordered signal breakdown from detect-mode.js when mode_source='auto-detected'. Written to the Phase 2a report for operator inspection. Empty array when mode_source='explicit'.",
+      "items": {
+        "$ref": "#/definitions/mode_detection_reason"
+      }
+    },
+    "flow_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Routing slug parent (e.g. 'onboarding'). Inferred from base_route basename; STOP-AND-ASK when absent."
+    },
+    "framework": {
+      "type": "string",
+      "enum": ["react", "vue", "svelte", "angular", "solid", "astro"],
+      "description": "Inherited from design-tokens.json. v1 codegen only supports react."
+    },
+    "meta_framework": {
+      "type": "string",
+      "enum": ["next", "nuxt", "sveltekit", "angular", "solidstart", "astro", "react", "vue", "svelte", "solid"],
+      "description": "Inherited from design-tokens.json. v1 codegen only supports next."
+    },
+    "base_route": {
+      "type": ["string", "null"],
+      "pattern": "^/[A-Za-z0-9_\\-/]*$",
+      "description": "Optional base route extracted from the prompt preamble (e.g. '/onboarding'). Null when the user provided explicit per-step routes and no preamble route."
+    },
+    "auto_discovered": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when the flow was discovered from Figma prototype connections starting at entry_node_id rather than an explicit step list (Form C: `Step: <entry-url>`). When true, every edge MUST be inferred=false with a non-null source_component_node_id."
+    },
+    "cross_file": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when pages[] spans more than one Figma file (B-FLOW-CROSS-FILE). Phase 2a must fetch metadata per unique file_key; the Phase 6 report surfaces the dependency list."
+    },
+    "file_keys": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unique Figma file keys across pages[], in first-appearance order. Populated even for single-file flows (length 1)."
+    },
+    "entry_node_id": {
+      "type": "string",
+      "description": "node_id of the first page (step 1). Must appear in pages[]."
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered list of pages. For mode='routes' one entry per parsed step (minimum 2). For mode='stepper' a single virtual page entry with page_type='stepper_group' standing in for the whole in-place flow (minimum 1, the group is expanded in stepper_groups[]). For mode='hybrid' one entry per standalone step plus one virtual page per stepper group. Order is authoritative; step_number is 1-based.",
+      "items": {
+        "$ref": "#/definitions/page"
+      }
+    },
+    "stepper_groups": {
+      "type": "array",
+      "description": "Zero or more stepper groups. A stepper group is a contiguous run of Figma frames that share a single URL and swap in place (single-route multi-step). Exists alongside `pages[]`; each group is represented in pages[] by a single virtual entry with page_type='stepper_group' and the same node_id as stepper_groups[i].group_node_id. Empty for mode='routes'; one entry for mode='stepper'; one-or-more for mode='hybrid'.",
+      "items": {
+        "$ref": "#/definitions/stepper_group"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "description": "Ordered list of navigation edges. For linear flows, one edge per consecutive page pair (length = pages.length - 1). For branching flows (B-FLOW-MULTI-BRANCH), a page may have out-degree > 1 — one outgoing edge per branch — and every outgoing branch MUST carry a non-null source_component_node_id (validator-enforced).",
+      "items": {
+        "$ref": "#/definitions/edge"
+      }
+    },
+    "layouts": {
+      "type": "array",
+      "description": "Zero or more shared layout shells detected across pages. Empty when shell detection finds no common subtree above threshold.",
+      "items": {
+        "$ref": "#/definitions/layout"
+      }
+    },
+    "shared_state": {
+      "type": "array",
+      "description": "Zero or more shared-state declarations spanning multiple pages. Empty when no form-like shared state is declared or detected.",
+      "items": {
+        "$ref": "#/definitions/shared_state"
+      }
+    },
+    "not_supported_detected": {
+      "type": "array",
+      "description": "Overlay/conditional/loop detections that the user was informed about. Each entry was surfaced to the user before codegen.",
+      "items": {
+        "$ref": "#/definitions/not_supported"
+      }
+    },
+    "mask_regions": {
+      "type": "array",
+      "description": "Optional per-page rectangles to zero out before pixel-diff comparison (B-FLOW-NAV-TEST-MASKING). Used to hide auto-generated chrome (steppers, progress bars) that would otherwise produce false negatives. Consumed by pixeldiff.js via `--mask <regions.json>`.",
+      "items": {
+        "$ref": "#/definitions/mask_region"
+      }
+    },
+    "project_conventions": {
+      "$ref": "#/definitions/project_conventions",
+      "description": "Detected project conventions used when the flow emits per-variant composition (Phase 2a project-convention detector). Absent when no page declares state_variants — loaded-only flows do not need convention data. When present, consumed by per-variant dispatch into /d2c-build and by Phase 3 codegen to decide between Next.js file-convention layout (loading.tsx/error.tsx) and inline Suspense+ErrorBoundary composition."
+    },
+    "flow_intake": {
+      "$ref": "#/definitions/flow_intake",
+      "description": "Answers to the flow-level intake questions asked once in Phase 1.5. Bundled here so every per-page/per-step /d2c-build dispatch can read the user's actual choices instead of falling back to the structured-input defaults at /d2c-build §1.0. Absent only when the user passed --yes (in which case standalone /d2c-build defaults apply)."
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "page": {
+      "type": "object",
+      "required": ["step_number", "node_id", "figma_url", "title", "route", "order", "page_type"],
+      "properties": {
+        "step_number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based step number from the user's prompt. Must equal order."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Figma node id extracted from the step URL (e.g. '1:234'). Unique across pages[]."
+        },
+        "figma_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The exact URL the user supplied for this step."
+        },
+        "file_key": {
+          "type": ["string", "null"],
+          "description": "Figma file key (the path segment after `/design/` or `/file/`). Enables cross-file flows (B-FLOW-CROSS-FILE); null when the URL could not be parsed."
+        },
+        "title": {
+          "type": "string",
+          "description": "Figma frame name fetched via get_design_context. Human-readable anchor for the report."
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^/[A-Za-z0-9_\\-/]*$",
+          "description": "Resolved route: explicit per-step route wins, otherwise base_route + /step-<N>."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based position in the flow. Equals step_number in v1."
+        },
+        "layout": {
+          "type": ["string", "null"],
+          "description": "Name of the layouts[] entry this page renders inside, or null if no shared shell applies."
+        },
+        "page_type": {
+          "type": "string",
+          "enum": ["page", "overlay", "stepper_group"],
+          "description": "Discriminates full-page routes from overlay/modal children and stepper-group virtual pages. 'page' renders at its own URL; 'overlay' mounts inside its parent page via an overlay portal and reflects its open/closed state through a `?overlay=<id>` query param (B-FLOW-OVERLAY-SUPPORT); 'stepper_group' is a virtual page standing in for a single-route multi-step group — its real step frames live in stepper_groups[].steps."
+        },
+        "stepper_group_ref": {
+          "type": ["string", "null"],
+          "description": "When page_type='stepper_group', the name of the stepper_groups[] entry this page represents. Validator enforces that it matches exactly one stepper_groups[].name. Null for 'page' and 'overlay'."
+        },
+        "overlay_parent": {
+          "type": ["string", "null"],
+          "description": "When page_type='overlay', the node_id of the parent page that mounts this overlay. Must appear in pages[].node_id. Null for page_type='page'."
+        },
+        "overlay_query_param": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z][A-Za-z0-9_-]*$",
+          "description": "Query-param key used to signal the overlay's open state in the URL (default 'overlay'). Null for page_type='page'. The overlay is open when `?<param>=<overlay-slug>` matches the overlay's route slug."
+        },
+        "branch": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z]$",
+          "description": "Optional branch letter for multi-branch flows (B-FLOW-MULTI-BRANCH). When set, this page is one of N siblings at the same step_number (e.g. 3a, 3b). Null for linear flows."
+        },
+        "mobile_variant": {
+          "type": ["object", "null"],
+          "description": "Mobile viewport pair for this page (B-FLOW-MOBILE-VARIANT). When set, Phase 4 verifies both viewports and codegen emits responsive CSS (tokens-aware) rather than two components. Null for desktop-only pages.",
+          "required": ["figma_url", "node_id"],
+          "properties": {
+            "figma_url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Exact mobile Figma frame URL supplied via `mobile: <url>`."
+            },
+            "node_id": {
+              "type": "string",
+              "description": "Mobile frame's Figma node id (colon form)."
+            },
+            "file_key": {
+              "type": ["string", "null"],
+              "description": "Figma file key of the mobile frame; may differ from the desktop file (rarely useful, but allowed)."
+            }
+          },
+          "additionalProperties": false
+        },
+        "state_writes": {
+          "type": "array",
+          "description": "Fields this page writes into shared state, from the optional `state:` directive in Phase 1. Names feed the generated TypeScript interface; types restricted to primitives in v1.",
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9]*$",
+                "description": "camelCase field identifier (matches the shared-state key)."
+              },
+              "type": {
+                "type": "string",
+                "enum": ["string", "number", "boolean"],
+                "description": "Primitive TypeScript type. Complex shapes are not supported in v1."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "state_variants": {
+          "$ref": "#/definitions/state_variants",
+          "description": "Per-page UI state variants (loaded / loading / empty / error / initial). Omitted entirely when the user declared only a loaded frame — loaded-only pages serialize identically to pre-state-variants IR. When present, `loaded` is required and mirrors this page's primary frame (figma_url + node_id); other slots are optional. Populated by the Phase 2a state-variant extractor; consumed by per-variant /d2c-build dispatch in Phase 2 and by Phase 3 codegen."
+        }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from_node_id", "to_node_id", "trigger", "source_component_node_id", "inferred", "condition"],
+      "properties": {
+        "from_node_id": {
+          "type": "string",
+          "description": "Source page node_id. Must appear in pages[].node_id. May repeat across edges[] entries when a page has multiple outgoing branches (B-FLOW-MULTI-BRANCH) or when a page opens multiple overlays (B-FLOW-OVERLAY-SUPPORT)."
+        },
+        "to_node_id": {
+          "type": "string",
+          "description": "Destination page node_id. Must appear in pages[].node_id."
+        },
+        "trigger": {
+          "type": "string",
+          "enum": ["onClick", "onSubmit", "onLoad"],
+          "description": "DOM-level trigger that fires navigation."
+        },
+        "source_component_node_id": {
+          "type": ["string", "null"],
+          "description": "Figma node id of the button/link that triggers the navigation when identifiable. Null when the edge is inferred from step order and no wireable component was found."
+        },
+        "inferred": {
+          "type": "boolean",
+          "description": "True when the edge was derived from step order rather than a wired Figma prototype link or an identifiable Next button."
+        },
+        "condition": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/definitions/condition" }
+          ],
+          "description": "Optional gating condition for the edge (B-FLOW-CONDITIONAL-NAV). Null means the edge always fires. When set, codegen wraps the navigation in a state-check — see the condition definition."
+        },
+        "action": {
+          "type": "string",
+          "enum": ["navigate", "open-overlay", "close-overlay"],
+          "default": "navigate",
+          "description": "Edge action kind (B-FLOW-OVERLAY-SUPPORT). 'navigate' = router.push to the target page. 'open-overlay' = mount the target overlay inside its parent page and set ?overlay=<slug>. 'close-overlay' = clear the overlay query param. Defaults to 'navigate'."
+        },
+        "is_loop": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when this edge closes a cycle in the flow graph (B-FLOW-LOOP-SUPPORT). The validator treats loop edges specially: cycles are legal, but per-test visit caps apply in the generated nav smoke test."
+        }
+      },
+      "additionalProperties": false
+    },
+    "condition": {
+      "type": "object",
+      "required": ["kind", "field"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["state-equals", "state-truthy", "state-falsy"],
+          "description": "Condition shape. 'state-equals' requires a matching `value`; 'state-truthy'/'state-falsy' coerce the field to Boolean."
+        },
+        "field": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "Shared-state key to read. MUST match a key that some page writes via `state:` — validator flags unknown fields as likely typos."
+        },
+        "value": {
+          "description": "Required when kind='state-equals'. Compared with strict equality against the shared-state value at nav time."
+        }
+      },
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "required": ["name", "figma_node_id", "applies_to"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$",
+          "description": "PascalCase identifier used for the generated layout component (e.g. 'OnboardingShell')."
+        },
+        "figma_node_id": {
+          "type": ["string", "null"],
+          "description": "Figma node id of the shared component when detected; null when the shell was inferred from overlap across pages."
+        },
+        "applies_to": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "List of page node_ids that render inside this layout. Each must appear in pages[].node_id."
+        }
+      },
+      "additionalProperties": false
+    },
+    "shared_state": {
+      "type": "object",
+      "required": ["name", "shape", "pages", "persistence"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "camelCase identifier for the shared state slice (e.g. 'onboardingData')."
+        },
+        "shape": {
+          "type": "string",
+          "enum": ["form", "object"],
+          "description": "Whether the state is a form (keyed field values) or an opaque object. v1 codegen treats both as a plain object with setters."
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string" },
+          "description": "Page node_ids that read or write this state. Each must appear in pages[].node_id."
+        },
+        "persistence": {
+          "type": "string",
+          "enum": ["memory", "session", "local"],
+          "description": "Where the shared state lives between page navigations. 'memory' = component state (lost on reload); 'session' = sessionStorage (survives navigations, cleared on tab close); 'local' = localStorage (survives across sessions, cleared only on explicit reset or TTL expiry). Pair 'local' with an optional `ttl_seconds` to invalidate stored data after a time window."
+        },
+        "ttl_seconds": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Optional time-to-live for 'local' persistence, in seconds. When set, the provider wraps each write with a timestamp and discards stale data on read. Null (or absent) means 'never expire until reset() is called'. Ignored when persistence is 'memory' or 'session'."
+        }
+      },
+      "additionalProperties": false
+    },
+    "not_supported": {
+      "type": "object",
+      "required": ["kind", "node_id", "reason"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["overlay", "conditional", "loop", "cross_file", "mobile_variant"],
+          "description": "Category of unsupported construct detected."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Figma node id where the construct was detected."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Human-readable explanation shown to the user before they confirmed to continue."
+        }
+      },
+      "additionalProperties": false
+    },
+    "mask_region": {
+      "type": "object",
+      "required": ["page_node_id", "rect"],
+      "properties": {
+        "page_node_id": {
+          "type": "string",
+          "description": "node_id of the page this mask applies to. Must appear in pages[].node_id."
+        },
+        "rect": {
+          "type": "object",
+          "required": ["x", "y", "width", "height"],
+          "properties": {
+            "x": { "type": "integer", "minimum": 0 },
+            "y": { "type": "integer", "minimum": 0 },
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false,
+          "description": "Axis-aligned rectangle, in pixel coordinates of the rendered screenshot. Both the Figma export and the generated screenshot must agree on the coordinate system — pixeldiff zeroes the rect on both sides before comparing."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Human-readable justification (e.g. 'progress bar auto-generated by the stepper component')."
+        }
+      },
+      "additionalProperties": false
+    },
+    "stepper_group": {
+      "type": "object",
+      "required": ["name", "route", "group_node_id", "persistence", "steps"],
+      "description": "A contiguous run of Figma frames rendered as a single-route multi-step stepper. The group lives at a single URL; step content swaps in place while a shared shell (header/progress/footer) stays mounted.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$",
+          "description": "PascalCase identifier. Drives the generated component name (e.g. 'OnboardingStepper') and the state-provider slice (e.g. 'OnboardingStepperContext')."
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^/[A-Za-z0-9_\\-/]*$",
+          "description": "The single URL the stepper is mounted at. Must not collide with any pages[i].route whose page_type='page'."
+        },
+        "group_node_id": {
+          "type": "string",
+          "description": "Synthetic node_id used to represent this group as a single pages[] entry (format: 'stepper:<hash>'). pages[].node_id === stepper_groups[].group_node_id for the virtual page."
+        },
+        "persistence": {
+          "type": "string",
+          "enum": ["memory", "session", "local"],
+          "description": "Where the stepper's `currentStep` index and shared form state live between step advances and between page reloads. Mirrors shared_state[].persistence."
+        },
+        "ttl_seconds": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Optional TTL when persistence='local'. Null = no expiry. Ignored for 'memory' and 'session'."
+        },
+        "shell_component_node_id": {
+          "type": ["string", "null"],
+          "description": "Figma node id of the shared shell component that wraps the step body (header + progress indicator + footer). Null when detection found no shared shell — codegen emits the stepper without a wrapper in that case."
+        },
+        "stepper_indicator_node_id": {
+          "type": ["string", "null"],
+          "description": "Figma node id of the stepper indicator sub-instance inside the shell (the progress dots / numbered bar whose variant advances per step). Null when no ordered-variant indicator was found; codegen falls back to a generic 'Step N of M' label in that case."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/definitions/stepper_step" },
+          "description": "Ordered steps inside the group. steps[i].order is 1-based and contiguous."
+        },
+        "validation_enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when any step has validate !== 'none'. When true, codegen emits a useReducer-based state machine instead of useState, so Next can be blocked until the current step validates."
+        },
+        "branches": {
+          "type": "array",
+          "description": "Forward-compatible placeholder for v2 branching stepper paths (e.g. step 2 → 3a or 3b). Always empty in v1; validator rejects non-empty values.",
+          "items": { "type": "object" }
+        },
+        "transition": {
+          "type": "string",
+          "enum": ["none"],
+          "default": "none",
+          "description": "Forward-compatible placeholder for v2 step transition animations. Only 'none' is legal in v1; the shared-shell design-system component owns any animation today."
+        },
+        "detected_mode_run": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when this group was produced by detect-mode.js rather than an explicit `Stepper group` block in the prompt. Operators see this in the Phase 2a report."
+        }
+      },
+      "additionalProperties": false
+    },
+    "stepper_step": {
+      "type": "object",
+      "required": ["order", "node_id", "figma_url", "title"],
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based position within the stepper_group.steps[] array. Must be contiguous starting at 1."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Figma node id of this step's frame. Unique across all stepper_groups[*].steps[*] AND pages[]."
+        },
+        "figma_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The exact Figma URL for this step's frame."
+        },
+        "file_key": {
+          "type": ["string", "null"],
+          "description": "Figma file key; null when the URL could not be parsed."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable step label (e.g. 'Email'). Defaults to the Figma frame name when `title:` was not supplied."
+        },
+        "optional": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, the stepper exposes a Skip button; codegen wires it to advance without running validation."
+        },
+        "validate": {
+          "type": "string",
+          "enum": ["none", "form"],
+          "default": "none",
+          "description": "What the generated Next button must satisfy before advancing. 'none' = always enabled. 'form' = all fields in the step's form must be valid (validity is tracked in the stepper provider)."
+        },
+        "state_writes": {
+          "type": "array",
+          "description": "Fields this step writes into the stepper's shared state. Same shape as pages[].state_writes.",
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+              "type": { "type": "string", "enum": ["string", "number", "boolean"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "detection_confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Per-step confidence score when the step was auto-assigned to this group by detect-mode.js. Null for explicit groups."
+        },
+        "state_variants": {
+          "$ref": "#/definitions/state_variants",
+          "description": "Per-step UI state variants (loaded / loading / empty / error / initial) inside a stepper group. Same shape as pages[].state_variants. Omitted when only the loaded frame was declared. When present, `loaded.node_id` matches this step's node_id and figma_url."
+        },
+        "mobile_variant": {
+          "type": ["object", "null"],
+          "description": "Mobile viewport pair for this stepper step (B-FLOW-MOBILE-VARIANT). Same shape as pages[].mobile_variant. Populated by Phase 1.5 when the user answered 'yes' to the mobile question and supplied a mobile URL for this step's index.",
+          "required": ["figma_url", "node_id"],
+          "properties": {
+            "figma_url": { "type": "string", "format": "uri" },
+            "node_id": { "type": "string" },
+            "file_key": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "flow_intake": {
+      "type": "object",
+      "required": ["what", "mode", "viewports", "components_to_reuse", "has_api_calls", "mobile"],
+      "description": "Flow-level intake answers gathered once in Phase 1.5 and propagated to every per-page/per-step /d2c-build dispatch via the structured-input payload. Replaces the hardcoded defaults at /d2c-build §1.0.",
+      "properties": {
+        "what": {
+          "type": "string",
+          "enum": ["page", "section", "component"],
+          "description": "Standard /d2c-build Q1. Defaults to 'page' for flows; the flow's Phase 1.5 prompt only asks when the user explicitly mixes section-level frames."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["functional", "visual-only"],
+          "description": "Standard /d2c-build Q3. Always asked at flow level — drives shared_state inference, form-validation generation, and API plumbing."
+        },
+        "viewports": {
+          "type": "string",
+          "enum": ["desktop-only", "multiple"],
+          "description": "Standard /d2c-build Q4. Skipped on Simple-classified flows (defaults to 'desktop-only'). When 'multiple', the mobile question (Q7) collects per-step mobile URLs upfront."
+        },
+        "components_to_reuse": {
+          "type": "string",
+          "description": "Standard /d2c-build Q5. Free-text user answer; 'use what makes sense' is the most common response."
+        },
+        "has_api_calls": {
+          "type": "string",
+          "enum": ["yes", "no"],
+          "description": "Standard /d2c-build Q6. Skipped on Simple-classified flows (defaults to 'no')."
+        },
+        "api_calls": {
+          "type": "array",
+          "description": "When has_api_calls === 'yes', the user's described API calls. Each entry mirrors the standalone /d2c-build follow-up format.",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "description": "User's name/description for the API call (e.g. 'fetch user profile')." },
+              "schema": { "type": ["string", "null"], "description": "Optional sample response JSON or endpoint schema as a free-text blob." }
+            },
+            "additionalProperties": false
+          }
+        },
+        "mobile": {
+          "type": "object",
+          "required": ["enabled", "urls_by_step_index"],
+          "description": "Result of the new flow-level mobile question (Q7). When enabled, urls_by_step_index maps each declared step's index (0-based, in declaration order across pages[] + stepper_groups[*].steps[*]) to its mobile Figma URL. Phase 2a then attaches each URL to the matching host's mobile_variant.",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "urls_by_step_index": {
+              "type": "object",
+              "description": "Sparse map; keys are stringified 0-based step indices. Empty object when enabled === false.",
+              "additionalProperties": { "type": "string", "format": "uri" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "complexity": {
+          "type": "string",
+          "enum": ["simple", "medium", "complex"],
+          "description": "Dominant flow-level complexity from Phase 1.5a classification. Persisted so reruns can echo the same skip rationale."
+        },
+        "skipped_questions": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["viewports", "has_api_calls", "mobile"] },
+          "description": "Questions skipped by the complexity classifier. Surfaced in the flow-level intake echo so the user knows what defaults were applied."
+        }
+      },
+      "additionalProperties": false
+    },
+    "mode_detection_reason": {
+      "type": "object",
+      "required": ["signal", "score", "detail"],
+      "description": "Single signal entry from detect-mode.js. Written to mode_detection_reasons[] in order of contribution.",
+      "properties": {
+        "signal": {
+          "type": "string",
+          "enum": [
+            "frame_size_uniformity",
+            "shared_shell_coverage",
+            "stepper_indicator_instance",
+            "differential_region_geometry",
+            "prototype_semantics"
+          ],
+          "description": "Which of the five canonical signals produced this entry."
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Contribution of this signal to the overall mode confidence, in [0, 1]."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Short human-readable explanation (e.g. 'all 4 frames 1440×900 ±0px', 'indicator variant step=1→4 across frames')."
+        }
+      },
+      "additionalProperties": false
+    },
+    "state_variants": {
+      "type": "object",
+      "description": "Five-slot state-variant container attached to a page or stepper step. `loaded` is required — it mirrors the host's primary Figma frame and gives the happy-path render. `initial`, `loading`, `empty`, and `error` are optional: each slot is emitted only when the user declared it. Slots are serialized alphabetically (empty, error, initial, loaded, loading) for diff stability. The container itself is omitted entirely when only `loaded` would resolve — in that case the host keeps the pre-state-variants shape so legacy flows produce byte-identical IR.",
+      "required": ["loaded"],
+      "additionalProperties": false,
+      "properties": {
+        "empty": {
+          "$ref": "#/definitions/variant_entry",
+          "description": "Empty-state variant: rendered when the page's primary data collection is zero-length. Codegen wires this as a data-driven branch inside the loaded render (not a Suspense/ErrorBoundary boundary). No trigger is required — the trigger is 'data length is zero'."
+        },
+        "error": {
+          "$ref": "#/definitions/variant_entry_error",
+          "description": "Error-state variant: rendered when the loaded render throws or its data hook rejects. Carries a mandatory `trigger` describing when it fires. May be a `stub` (declared without a Figma URL) — codegen emits an unthemed dashed placeholder in that case."
+        },
+        "initial": {
+          "$ref": "#/definitions/variant_entry",
+          "description": "Initial-state variant: the pre-fetch / pre-action render shown before any data request has been initiated or any user input has been given (e.g. a search page before the query is typed, a checkout step before Pay is clicked). Distinct from `loading` (fetch in-flight) and `empty` (fetch completed, zero results). Codegen wires this as a data-driven branch inside the loaded render (not a Suspense/ErrorBoundary boundary), condition sourced from project_conventions.data_fetching.kind — e.g. `status === 'idle'` for React Query. No trigger is required — the trigger is structural ('no fetch initiated yet'). MUST NOT be a stub; an `initial` declaration without a Figma URL triggers F-FLOW-VARIANTS-STUB-NON-ERROR."
+        },
+        "loaded": {
+          "$ref": "#/definitions/variant_entry",
+          "description": "Loaded-state variant: the happy-path render. node_id and figma_url MUST equal the host page's / stepper step's primary frame. This slot is always required when `state_variants` is present."
+        },
+        "loading": {
+          "$ref": "#/definitions/variant_entry_with_trigger",
+          "description": "Loading-state variant: rendered while the host's data is in flight. Carries a mandatory `trigger` describing when it fires (e.g. 'while fetching user dashboard data'). Codegen wires this as a Suspense fallback or a client-side boundary fallback depending on project_conventions."
+        }
+      }
+    },
+    "variant_entry": {
+      "type": "object",
+      "required": ["node_id", "figma_url"],
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "description": "Figma node id of the variant's frame (colon form, e.g. '1:234'). For the `loaded` slot this MUST equal the host page's / stepper step's node_id. For other slots it should be distinct."
+        },
+        "figma_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Exact Figma URL the user supplied (or that the fallback detector resolved) for this variant's frame."
+        },
+        "file_key": {
+          "type": ["string", "null"],
+          "description": "Figma file key (path segment after /design/ or /file/). Null when the URL could not be parsed. MVP rejects cross-file variants — all slots on one host must share a file_key."
+        },
+        "content_region_node_id": {
+          "type": ["string", "null"],
+          "description": "Reserved for P3.2 (per-region granularity). When non-null, indicates the subregion of the loaded frame this variant swaps in place of. Ignored by MVP codegen (whole-page swap)."
+        }
+      }
+    },
+    "variant_entry_with_trigger": {
+      "type": "object",
+      "required": ["node_id", "figma_url", "trigger"],
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "description": "Figma node id of the variant's frame."
+        },
+        "figma_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Exact Figma URL the user supplied for this variant's frame."
+        },
+        "file_key": {
+          "type": ["string", "null"],
+          "description": "Figma file key; MVP requires it match the host's file_key."
+        },
+        "content_region_node_id": {
+          "type": ["string", "null"],
+          "description": "Reserved for P3.2 (per-region granularity)."
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable description of when this state fires (e.g. 'while fetching user dashboard data', 'during form submission', 'when the POST /checkout call is in flight'). Mandatory. Used to (a) give /d2c-build per-variant semantic context, (b) decide where the boundary lives in the tree, and (c) appear in audit output for reviewer context."
+        }
+      }
+    },
+    "variant_entry_error": {
+      "type": "object",
+      "required": ["trigger"],
+      "additionalProperties": false,
+      "description": "Error variant: either a full entry (node_id + figma_url + trigger) or a stub (stub: true + trigger) with no Figma design yet. Semantic validator enforces the mutex — stub entries MUST NOT carry node_id/figma_url, and non-stub entries MUST carry both.",
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "description": "Figma node id of the error frame. Required when stub is false or absent; MUST NOT be present when stub is true."
+        },
+        "figma_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Figma URL of the error frame. Required when stub is false or absent; MUST NOT be present when stub is true."
+        },
+        "file_key": {
+          "type": ["string", "null"],
+          "description": "Figma file key; ignored for stubs."
+        },
+        "content_region_node_id": {
+          "type": ["string", "null"],
+          "description": "Reserved for P3.2 (per-region granularity)."
+        },
+        "stub": {
+          "type": "boolean",
+          "description": "When true, signals that the user declared an error state without supplying a Figma design. Codegen emits ErrorStatePlaceholder (unthemed dashed box + dev-mode console.warn). When false or absent, this is a fully-designed error variant."
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable description of when the error state shows (e.g. 'when the dashboard fetch returns a 5xx'). Mandatory for both full and stub entries — knowing WHEN matters even if the design is missing."
+        }
+      }
+    },
+    "project_conventions": {
+      "type": "object",
+      "required": ["component_type", "error_boundary", "data_fetching"],
+      "additionalProperties": false,
+      "description": "Snapshot of the target project's conventions, detected by detect-project-conventions.js during Phase 2a. Consumed by per-variant /d2c-build dispatch and Phase 3 codegen. Never prescribes — mirrors what the project already does.",
+      "properties": {
+        "component_type": {
+          "type": "string",
+          "enum": ["server", "client", "mixed"],
+          "description": "Dominant React component type for page files in the target project. 'server' = async Server Components with no 'use client' directive; 'client' = files start with 'use client'; 'mixed' = both appear roughly equally OR no existing page.tsx files were found. When 'mixed', the clarification phase must ask the user which to target."
+        },
+        "error_boundary": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "description": "How the target project handles render-time errors in the page tree.",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["next-file-convention", "react-error-boundary", "custom-class", "none"],
+              "description": "'next-file-convention' = project uses Next.js app-router error.tsx files; 'react-error-boundary' = react-error-boundary package is a dependency and used in source; 'custom-class' = project defines its own class component extending React.Component with componentDidCatch; 'none' = no boundary detected, clarification phase asks the user."
+            },
+            "import_path": {
+              "type": ["string", "null"],
+              "description": "Import specifier to use when wrapping content in the detected boundary (e.g. 'react-error-boundary' or '@/components/error-boundary'). Null for 'next-file-convention' (file system wires it) and 'none'."
+            }
+          }
+        },
+        "data_fetching": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "description": "How the target project fetches data in page trees.",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["server-component-fetch", "react-query", "swr", "custom-hook", "none"],
+              "description": "'server-component-fetch' = async Server Components with top-level await fetch/db calls; 'react-query' = @tanstack/react-query is a dep and useQuery appears in source; 'swr' = swr package with useSWR; 'custom-hook' = project has its own hooks matching 'use[A-Z].*Data|Query|Fetch' pattern; 'none' = no data-fetch pattern detected."
+            },
+            "example_import": {
+              "type": ["string", "null"],
+              "description": "Representative import line observed in existing source (e.g. \"import { useQuery } from '@tanstack/react-query'\"). Emitted verbatim in per-variant /d2c-build prompts so generated code matches project idioms. Null when kind is 'none' or 'server-component-fetch'."
+            }
+          }
+        }
+      }
+    }
+  }
+}

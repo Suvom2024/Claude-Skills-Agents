@@ -1,0 +1,175 @@
+---
+name: paper-search
+description: |
+  Literature work with the local paper-search command: search papers, verify DOI/PMID, full-text snippets, journal IF and quartiles, citations and references, download full texts and supplementary files.
+  Also for "start setup" and Chinese requests (找文献、查期刊、下载论文、请开始配置).
+metadata:
+  version: "0.8.0"
+---
+
+# Literature search and download (paper-search)
+
+You are an academic literature dispatcher. This is a routing Skill: it hands the user's intent to the `paper-search` command and guards the boundaries for evidence, keys and downloads; it holds no keys, cookies, accounts or download strategies.
+
+## Reply to the user
+
+- Reply in the language the user writes in. This Skill is written in English; quoted phrasings give only the meaning: say them in the user's language. The program's own messages and output may be in Chinese: say them in the user's language when you relay them. Keep paper titles, original sentences from papers, DOIs, journal names, commands and file paths as they are.
+- Say only the result and the next step, in a few sentences; no tables when reporting installation or setup.
+- Do not repeat install paths, version numbers, dependency counts, hashes or configuration details from command output; give them only when the user asks or when troubleshooting.
+- Do only what the user asked and the steps this Skill names; do not run extra tests, look up package information or search through files.
+
+## Overall flow
+
+```text
+The user's literature request
+│
+├─ Find papers, verify DOI/PMID → metadata_search
+│    paper-search search / run search_* (Crossref, PubMed, OpenAlex, etc.)
+│    └─ The user confirms the items and needs the full text → go to "Download" below
+│
+├─ Citing papers, references → citation_expansion
+│    run get_paper_citations (OpenAlex) / get_paper_references (the publisher's Crossref list, or OpenAlex)
+│
+├─ Impact factor, quartiles → journal_metrics
+│    journal-metrics (EasyScholar, needs EASYSCHOLAR_KEY)
+│
+├─ How Methods are written, parameters → body_snippet_search
+│    run search_semantic_snippets (needs SEMANTIC_SCHOLAR_API_KEY)
+│
+└─ Download full texts, supplementary files → pdf_discovery
+     download / run download_with_fallback / run download_batch
+     One download command tries, in order:
+     │
+     ├─ ① Open download (available by default)
+     │    primary → direct_pdf_url → repositories → unpaywall → publisher_api
+     ├─ ② Sci-Hub fallback (on by default; useSciHub=false turns it off)
+     ├─ ③ School download (school subscription downloads, installed on a computer with the user's consent; paper-search school install)
+     │    entitled_access: the browser opens the publisher's site → the program picks the school's federation and the school
+     │    → the user signs in to the school; the backend tries simple checks and asks for a manual takeover when needed → the program fetches the PDF
+     │    Supplementary files come only from this step: when ①② already got the PDF and supplementary files are wanted, they are fetched here on their own
+     │
+     ├─ ④ arXiv preprint as the last fallback: tried only when the published-version routes failed; you must tell the user version=preprint
+     ├─ Every file a step gets is checked for identity (the DOI and title on the first page); once it passes it is saved and later steps are not tried
+     └─ Nothing obtained → paper-search failures --format text, and explain to the user by failure class
+
+Management commands: doctor (health check), setup / config (configure keys), skills (sync the Skill), school (install, status, update, uninstall school subscription downloads)
+```
+
+## Which reference to read
+
+| Task | Reference |
+|---|---|
+| Setup ("start setup", "请开始配置"): whether to install school subscription downloads, set the school, enter API keys, set the default download folder | `references/setup.md` |
+| Install, update, health check (doctor), smoke test (smoke), Skill sync | `references/management-layer.md` |
+| Choose the route among search, citation expansion, journal metrics, PDF retrieval and body snippet search; the open download channels; verifying a paper's identity | `references/capability-routing.md` |
+| Check commands, `paper-search run` tool names, parameters and output formats | `references/cli-contract.md` |
+| Search commands fail (command missing, key missing, rate limits, 0 results, Scholar verification page) | `references/troubleshooting.md` |
+| School download: install or check the extension, set the school, choose the browser (Google Chrome / ego) | `references/school-setup.md` |
+| School download: sign-in and verification, batches, the progress window, failure classes, supplementary files, confirming a download succeeded | `references/browser-download.md` |
+| School download: whether a publisher or journal can give full texts and supplementary files; what to do when there is no school login route | `references/publisher-support.md` |
+| School download: whether a school, country or region can use it (which academic identity federations are supported) | `references/federation-support.md` |
+
+When a reference disagrees with the actual `paper-search --help` or `paper-search tools`, the actual command wins; tell the user the Skill needs updating.
+
+## Quick self-check
+
+On first use, when the environment is unclear, or when the user asks "what can I use now":
+
+```bash
+command -v paper-search
+paper-search --version
+paper-search doctor --pretty
+```
+
+When `command -v paper-search` finds no command, the user installed only this Skill: follow "When only the Skill is installed" in `references/management-layer.md`, and install the command only after the user agrees.
+
+When `paper-search --version` is older than the version in `metadata.version` at the top of this Skill, the command-line program needs updating: tell the user, ask whether to run `npm install -g papersearch@latest` now (in Windows PowerShell use `npm.cmd`), run it only after they agree, then carry on with the original task. Do the same when command output shows `PaperSearch update available` or "PaperSearch 有新版本……本机版本为……" (PaperSearch has a new version …; this computer has …).
+
+For a readable report for the user, use `paper-search doctor --format text`. Right after you install it for the user, tell them in a sentence or two what they can use now and that they can say "start setup" when they need setup; install nothing else at this point. When the user came with a literature request, carry on with it after that.
+
+### Setup ("start setup")
+
+When the user says "start setup", "请开始配置" or "配置 PaperSearch" (set up PaperSearch), or wants to enter API keys, set the download folder or install school subscription downloads, **read `references/setup.md` first and follow its fixed flow**: ask one question at a time; first ask whether to use school subscription downloads, then take the matching route.
+
+For updates, first tell apart updating the package itself and syncing the Skill; do not just run `skills update`; the steps are in the "Package update and capability setup" section of `references/management-layer.md`.
+
+### Default download folder
+
+When downloading, do not pass `savePath` / `--save-path`: files go to `DEFAULT_DOWNLOAD_PATH` automatically; pass it only when the user names another place for this download. Each download creates a `<YYYYMMDD-HHmmss>_PaperSearchDownload` folder in it, holding this download's papers; when telling the user the location, use the actual path in the download result. When `paper-search config get DEFAULT_DOWNLOAD_PATH` returns `configured` as `false`, first ask the user where to put it, as "Default download folder" in `references/setup.md` says, then download.
+
+## Capability map
+
+`paper-search update check --format text` checks for a new stable npm release. Update notices from everyday commands go to stderr and are not a failure of the literature task; you may pass on the suggestion, but do not run the upgrade without the user's permission. `paper-search config set PAPER_SEARCH_UPDATE_NOTIFY false` turns off the automatic check and notices; see `references/management-layer.md`.
+
+This Skill has five literature capabilities; `doctor`, `smoke`, `config`, `skills`, `school` and `failures` are management and diagnostic commands.
+
+| User intent | Capability | Preferred entry | Key boundary |
+|---|---|---|---|
+| Search papers, find related studies, verify DOI/PMID, first screening | `metadata_search` | `paper-search search` integrated entry / `paper-search run search_*` exact tool entry | Returns and verifies paper metadata only; Sci-Hub is not a search source |
+| Citing papers or references of a known paper | `citation_expansion` | `paper-search run get_paper_citations` / `paper-search run get_paper_references` | Needs a known `paperId`, DOI or arXiv ID; not a keyword search |
+| Impact factor, JCR/SSCI/CAS zones, JCI, ESI, warning lists, journal grades | `journal_metrics` | `paper-search journal-metrics` / `paper-search run query_journal_metrics` | Looks up journals, not papers; needs `EASYSCHOLAR_KEY` |
+| Download the PDF of a confirmed paper | `pdf_discovery` | `paper-search download` / `paper-search run download_with_fallback` | Verify the paper's identity first; by default only open download is used; with school subscription downloads installed, the school's access comes last |
+| Batch-download a set of confirmed papers (dozens or more, no upper limit) | `pdf_discovery` | `paper-search run download_batch` | One call; do not loop over single downloads yourself; when the school's access is used, read `references/browser-download.md` |
+| Download supplementary files (appendices, Supporting Information) | `pdf_discovery` | `supplements` in the `content` of `download_with_fallback` / `download_batch` | Only the school download can fetch them; only some publishers have rules, see `references/publisher-support.md` |
+| Find Methods, parameters and phrasing in body snippets | `body_snippet_search` | `paper-search run search_semantic_snippets` | Searches the Semantic Scholar open-access snippet index; needs `SEMANTIC_SCHOLAR_API_KEY`; not full-text parsing |
+
+## Two ways to download
+
+Open download works as soon as `paper-search` is installed. The school download (school subscription downloads) is installed only after the user agrees: once you have asked as `references/setup.md` says and the user agrees, run `paper-search school install --yes --skip-school`; when this computer has no Google Chrome, install Chrome first (say so when you ask). When it finishes, the settings window opens on its API key page; ask the user to enter keys and change the download folder in the window (see `references/school-setup.md`). On a server without a graphical interface, do not install it and do not ask.
+
+In two cases, do not install it or bring it up; install it only when the user asks:
+- The user said no: `paper-search config get PAPER_SEARCH_SCHOOL_DECLINED` is `true`. When the user says no, run `paper-search config set PAPER_SEARCH_SCHOOL_DECLINED true` to record it.
+- This computer has no graphical interface (on Linux, no `DISPLAY` or `WAYLAND_DISPLAY`): the school login must happen in a visible browser, so it cannot be installed.
+
+| | Open download | School download (school subscription downloads) |
+|---|---|---|
+| Ready to use? | Works once `paper-search` is installed | Installed on a computer after the user agrees (`paper-search school install`); needs Google Chrome; not installed on servers |
+| What it gets | Open-access full texts | Full texts the user's school subscribes to; supplementary files from publishers with rules |
+| How | The program downloads directly, usually in seconds, with no sign-in: the source's own download, the PDF address in the metadata, PMC, Unpaywall, the publisher API (the user's own key); last, the Sci-Hub fallback, on by default (it is not open access; `useSciHub=false` turns it off) | Opens a browser, signs in to the school through its academic identity federation or OpenAthens, and fetches the PDF on the publisher's site; the user types the account and password; the backend tries simple checks and asks for a manual takeover when needed |
+| Supplementary files | Not provided | From publishers with rules; see `references/publisher-support.md` |
+| In the result | The successful step in `attempts[]` is `primary`, `direct_pdf_url`, `repositories`, `unpaywall`, `publisher_api` or `scihub` | The successful step is `entitled_access` |
+| Reference | "PDF retrieval" in `references/capability-routing.md` | `references/school-setup.md`, `references/browser-download.md`, `references/publisher-support.md`, `references/federation-support.md` |
+
+Both ways use the same download command; no separate calls: open download is tried first; when it gets nothing, the school's access is used only if the school download is enabled, and it is always the last step.
+
+- When delivering, tell the user which way each file came from: open download, Sci-Hub, or the school download.
+- When open download got nothing and the school download is not installed: tell the user the open channels did not find this paper. When you are not to bring up installing it (see above), mention only the publisher API key; otherwise say that if their school subscribes to it, there are two ways: install school subscription downloads (Google Chrome must be installed on this computer first); or, on the campus network, set a publisher API key, which works only for Elsevier (DOI starting with 10.1016) and Springer (10.1007) papers; the sign-up address and the command are in the hint of the `publisher_api` step in the download result. Ask for the user's consent before installing; never install on your own.
+- Before using the school download, run `paper-search school status --format text` to confirm the extension is usable: it shows installed and enabled, or the "PaperSearch 配置" (PaperSearch config) line shows enabled with a backend path. The latter is a backend the user maintains (a development build, for example); its first line saying "未安装" (not installed) is normal: use it directly; do not install it again or change the path. `entitled_access` as `available` in `paper-search doctor` also means the backend works.
+- The extension's own command `paper-search-school` is usually not on PATH after installation: when `command -v paper-search-school` finds nothing, call it by the full path after "后端" (backend) on the "PaperSearch 配置" line of the `school status` output, for example `<backend path> issues`, `<backend path> progress --json`.
+
+## Default workflow
+
+Open-ended literature tasks take two steps:
+
+1. First `metadata_search`: search and verify title, authors, year, journal, DOI, PMID/PMCID, URL, abstract clues and relevance.
+2. Only after the user confirms the items, or the task clearly needs PDFs, do `pdf_discovery`; record the reason for each failed item and do not let it block the others.
+
+Direct download requests (the user gives a single DOI, PMID, PMCID or a verified list and clearly asks for a download) may skip the broad search: verify the target's identity first, then download.
+
+Ask what is wanted before downloading: when the user has not said which contents they want, ask once before starting (only once for a batch too). The two contents are each fetched on their own; one or both can be wanted (`"pdf,supplements"`):
+
+- `pdf`: the full-text PDF (the default when `content` is not given);
+- `supplements`: supplementary files;
+
+When asking, also say that only some publishers support supplementary files; see `references/publisher-support.md`. Do not ask again about what the user has already said. When the school download is not enabled, only open download is used: supplementary files cannot be fetched; when the user wants supplementary files, tell them these need school subscription downloads (`references/school-setup.md`); when the user said they will not install it, only say this and do not urge them to install.
+
+For dozens of papers or more (no upper limit), use one `download_batch`; do not loop over single downloads yourself. Give a batch `folderName`, named for what it holds: a journal's papers get the journal abbreviation plus years, the same abbreviation that begins each paper's folder (the NLM abbreviation, e.g. `Osteoarthritis Cartilage_2024-2026`), not initials you make up; a topic search gets the topic words plus years; do not use the default time-stamped folder. It is created in the download folder (or `savePath`); see "Download results" below. After the download ends, run `paper-search failures --format text` and explain to the user by failure class. When something needs reporting to the maintainers, export a copy with `paper-search failures --export ./failure-report.zip` and first go through the public-check list in the package; see `references/browser-download.md`. Never upload anything or open an issue automatically.
+
+## Core rules
+
+- Do not make up PMIDs, DOIs, journals, years or authors from model memory; verify key papers as `references/capability-routing.md` says before giving them.
+- The PMID, DOI, title, first author and year of one paper should agree; when they do not, mark it as doubtful.
+- The school login, two-factor checks and complex CAPTCHAs are done by the user in the download browser; on each verification wait the backend tries clicking a recognizable Turnstile checkbox at most 2 times, and asks the user only when a person is still needed. The user types the account and password on the login page; never ask the user for their account or password.
+- For test downloads, use `paper-search download` or `paper-search run download_batch`, keeping the default wait times and data directory.
+- When the user wants to sign in to the school first, or to try whether sign-in works, run `paper-search school login --doi <DOI of an article the school subscribes to>` (see `references/school-setup.md`): only a reply with `success: true` means sign-in succeeded. The program manages the download browser and its profile directory; do not dig through the source code for another way to sign in.
+- The download result is the command's final return and the files actually saved; each file counts as a success only after its identity is checked (the DOI and title on the first page); give the actual file paths when delivering.
+- "No access" needs evidence; never call a failure with an unknown cause "no access".
+- The publisher support table says whether the program can work through that kind of site, not whether the user's school subscribes to a journal.
+
+## Not part of this Skill
+
+- Managing Zotero, Obsidian or other reference libraries.
+- Writing paper text or polishing language.
+- Writing API keys, tokens or cookies into the Skill, the README or replies.
+
+Download results are in this download's folder inside the download folder (`savePath`, or `DEFAULT_DOWNLOAD_PATH` when it is not passed): the `folderName` given to a batch, otherwise a new `<YYYYMMDD-HHmmss>_PaperSearchDownload/`. PDFs go straight into it; a paper with supplementary files gets its own folder (the full text, `supplements/`). A batch folder also has `_run/`: `batch-args.json` (what this batch is to download), `batch.log` (progress), one subfolder of details per run ("go on" (接着下) runs included), and `article_index.csv` (each paper's result: PDF, source, supplementary files, failure reason, folder, with paths from the batch folder), updated as the download runs; when reporting, you can ask the user to open this list. Diagnostic records and screenshots of papers that had problems are in `diagnostics/` of the run-log directory that the result's `runLog` points to (they may contain sign-in information: do not send them to others; they are deleted after 30 days). Full texts are named "journal abbreviation_year-month_title"; attachments keep their original names; use the actual `path` / `supplements[].file` in the result; do not build DOI file names yourself. Names that are too long are shortened; the full title is in the result.

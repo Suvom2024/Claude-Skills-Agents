@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://d2c.dev/ir/shared-components.schema.json",
+  "title": "d2c Shared Components (cross-section dedup)",
+  "description": "Output of reconcile-sections.js. Records every NEW component that 2+ sections of a partitioned page both need, so it is built EXACTLY ONCE and reused. Each cluster has a single canonical source. Per-section visual variation is expressed as rule-13 wrappers (one canonical component + per-consumer wrapper), never by duplicating the component. The one-source-per-cluster invariant is enforced in Layer 2 (no JSON Schema can express it).",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "clusters"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [1, 2],
+      "description": "Shared-components artifact schema version."
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp when reconcile-sections.js produced this file."
+    },
+    "clusters": {
+      "type": "array",
+      "description": "One entry per shared NEW component. Empty when no NEW component is needed by 2+ sections. No maxItems.",
+      "items": { "$ref": "#/definitions/cluster" }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "cluster": {
+      "type": "object",
+      "required": ["component_id", "source", "structural_signature", "variation", "consumers"],
+      "properties": {
+        "component_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$",
+          "description": "PascalCase name of the canonical shared component. Unique across clusters (Layer 2)."
+        },
+        "source": {
+          "type": "string",
+          "description": "Project-relative path of the single canonical component file. Unique across clusters — the one-source invariant (Layer 2). Lives outside every section output_path."
+        },
+        "structural_signature": {
+          "type": "string",
+          "description": "The conservative composite key the cluster was formed on (figma type + normalized name + prop/token-structure). Two nodes merge only when this matches exactly — guards against false-merging near-identical-but-different components."
+        },
+        "variation": {
+          "type": "string",
+          "enum": ["identical", "wrapper"],
+          "description": "'identical' = every consumer renders the canonical component unchanged. 'wrapper' = consumers differ only in surface context (background/width); each gets a rule-13 wrapper around the one canonical component."
+        },
+        "consumers": {
+          "type": "array",
+          "description": "The section nodes that share this component. 2 or more, spanning 2+ distinct sections (Layer 2).",
+          "items": { "$ref": "#/definitions/consumer" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "consumer": {
+      "type": "object",
+      "required": ["section_id", "node_id", "wrapper_source"],
+      "properties": {
+        "section_id": {
+          "type": "string",
+          "description": "section_id of the consuming section (joins to partition-plan.sections[].section_id)."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Figma node id within that section whose component-match.json chosen flips from __NEW__ to component_id."
+        },
+        "wrapper_source": {
+          "type": ["string", "null"],
+          "description": "When variation is 'wrapper', the project-relative path of this consumer's rule-13 wrapper (imports the canonical source, applies local surface styling). Null when variation is 'identical'."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

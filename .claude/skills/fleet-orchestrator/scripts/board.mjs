@@ -1,0 +1,966 @@
+#!/usr/bin/env node
+// The fleet board: what every writer is doing, and what each writer or QA
+// guide must be told. Writers that could not see each other's work collided,
+// a QA guide never heard that its checkpoint was ready, and a UX ruling
+// reached one writer as text while another PR rendered the same behavior.
+//
+// Usage: board.mjs <orchDir> writer <name> [--tickets <a,b>] [--pr <n>] [--repo <owner/repo>] [--head <sha>] [--ready <sha> [--visual-qa <findings.json>]] [--base <trusted remote ref or OID>] [--status <text>] [--deps <a,b>] [--runtime codex|claude] [--where local|remote] [--worktree <path>]
+//        board.mjs <orchDir> writer <name> --retired --pr <its terminal PR>
+//        board.mjs <orchDir> writer <name> --scope-locked <operator words> --ruling-source <citation>
+//        board.mjs <orchDir> retire <writer> --reason <merged or otherwise terminal reason>
+//        board.mjs <orchDir> placement <ticket> --evidence <file> | --keep-local <the operator's reason>
+//        board.mjs <orchDir> push-check <writer> --head <sha>
+//        board.mjs <orchDir> deliver <item> --to <a,b> [--kind ruling|checkpoint|note|scope] [--reference <file>] [--text <change>] [--head <sha>]
+//        board.mjs <orchDir> told <item> <recipient>
+//        board.mjs <orchDir> duty <duty> --owner <writer or helper>
+//        board.mjs <orchDir> unit <name> --tickets <a,b> [--writer <writer>] [--repo <owner/repo>]
+//        board.mjs <orchDir> unit <name> --closed <its writer row's PR: n, #n, owner/repo#n or its URL>
+//        board.mjs <orchDir> question|answered|ack <writer> --id <question or scope id> [--text <the question and its default, or the answer>]
+//        board.mjs <orchDir> pending <writer>
+//        board.mjs <orchDir> status [--pushed <name>=<sha>]... [--threads <name>=<n>]...
+//        board.mjs <orchDir> watch-lines
+//
+// `writer` adds or updates a writer's row (owner, PR, head, status,
+// dependencies). It refuses a new row in a program whose recorded shape
+// (fleet-home.mjs) is `no-writer`, and a second writer in a `one-writer` one,
+// until the shape is changed. A new writer names its tickets (`--tickets`, or an
+// open unit naming it as `--writer`), and is refused for a ticket with no
+// recorded `placement`, or one placed cloud with no keep-local reason
+// (writer-placement.mjs); `unit` refuses the same when it assigns a ticket
+// to a writer already on the board; `status` prints `PLACEMENT <writer> <ticket> ...`
+// for each. `deliver` records something each recipient must be told
+// directly (a ruling saved once as a reference file, a QA checkpoint that is
+// ready); `told` marks one recipient told. Every write re-renders
+// <orchDir>/board.md, the page every writer reads, with a log line.
+//
+// `status` prints `STALE <writer> board head <a>, pushed <b>` for a row whose
+// head differs from the PR's pushed head (`--pushed`, or `gh pr view` for rows
+// with a PR and repo; `BOARD_GH` overrides the gh binary), and
+// `UNTOLD <item> <recipient>` for each recipient not yet told, then
+// `board: <writers> writers, <stale> stale, <untold> untold`; exits 1 when any.
+//
+// A standing duty (main's post-merge health, a PR shepherd, the watcher) has a
+// named owner (`duty`). Main's health once went unwatched for an hour after its
+// owner was stopped with no replacement. `status` prints `UNOWNED-DUTY <duty>
+// owner <who> <why>` when the owner is neither a board writer nor a running
+// helper in helpers.json, and helpers.mjs refuses to stop an owner.
+// Each duty in `REQUIRED_DUTIES` (config.env, space-separated; default
+// `green-watch` and `status-sweep` once the work dir watches PRs in prs.txt)
+// must have one:
+// `status` prints `MISSING-DUTY <duty>` until it does. Merged program PRs once
+// broke main's post-merge batch with nobody following it.
+// A Codex writer (`--runtime codex`) whose head has not moved for 30 minutes
+// while its PR has unresolved human review threads (`--threads`, or read with
+// `gh api graphql` for rows with a PR and repo) prints `SLOW <writer> ...`:
+// hand it to a Claude writer. One spent 35 minutes on nine threads without a push.
+// A writer declares the head it calls push-ready (`writer <name> --ready
+// <sha>`); `push-check` exits 1 unless the head you are about to push for it
+// is that one. The orchestrator once pushed a writer's committed head while the
+// writer was still fixing two regressions in it, and auto-merge took it.
+// A ready head whose diff from the trusted base touches the repository's UI
+// paths (lib/vibe/scripts/required-visual-qa.mjs) also needs `--visual-qa
+// <findings.json>` for that head, every touched-surface finding disposed of;
+// a writer with no local tree to diff always needs it. `push-check` rechecks
+// the recorded findings, and `status` prints `VISUAL-QA-MISSING <writer> ...`
+// for a ready head without them. A user-visible PR was reported ready to merge
+// with no visual QA on any head.
+// A writer records each question it sends you under an id (`question`), your
+// answer echoes that id (`answered`), and the writer acknowledges it in its next
+// status (`ack`). `status` prints `QUESTION-UNANSWERED <writer> <id> <m>m:
+// <text>` once a question waited 15 minutes, and `UNACKED <writer> <id> <m>m`
+// once an answer waited 15 minutes unacknowledged: escalate, for example by
+// asking the operator to press Esc in that pane. A writer once held its PR six
+// hours on an unanswered question, and answers to writers in long turns had to
+// be sent three times.
+// A mid-run scope change or answer to a writer is a `scope` delivery (`--text`
+// or `--reference`) to board writers with a `--worktree`; it records each
+// worktree's head. The writer reads `pending <writer>` (its scope changes and
+// answers not yet acknowledged, exit 1 when any) before each commit and each
+// verification phase, and acknowledges each by id (`ack`). `status` prints
+// `UNACKED-SCOPE <item> <writer> <m>m` once a told change waited 15 minutes
+// unacknowledged, and `SCOPE-NOT-STARTED <item> <writer> <m>m` once, 30 minutes
+// after it was told, the worktree still sits clean at the recorded head.
+// `watch-lines` prints those and the late-question lines without minutes, for
+// codex-fleet-monitor's snapshot, so the watcher wakes on each. A Claude pane
+// writer ran one turn for over two hours (2026-10-26) and never
+// received an answer and two scope additions; it committed and verified the old
+// scope while every send reported success.
+// `unit` records related tickets delivered by one writer on one branch as one
+// PR (operator ruling, 2026-11-09; ticket-units.mjs groups them). A second call adds tickets
+// (a fold) and never drops one. Each call also appends the unit and its tickets
+// to resume-log.md, so a new chat resumes the same grouping. `--closed <PR>`
+// finishes the unit once its PR merged and every member is reconciled: later
+// tickets start a new unit instead of folding into a finished writer, and
+// status-audit stops reading it. `--closed` is refused until the unit's
+// recorded review passed (handoff's unit-review.mjs --record), and `status`
+// prints UNIT-UNREVIEWED for an open unit whose writer has a PR before then.
+// `status` prints UNIT-MEMBERS-UNRECORDED while
+// a local writer's vibe session lacks one of its unit's other tickets.
+// <orchDir> is a fleet home or a program dir (work-dir.mjs). `status` also prints
+// fleet-home.mjs check's lines for a home, or for a flat dir that watches sessions or PRs.
+// All of these count toward the exit status, as does `WATCHER-MISSING(<why>)` when the
+// work dir watches sessions or PRs (sessions.txt or prs.txt) and its watcher is
+// not running: a watcher left unarmed overnight let writers' questions sit
+// unanswered for 7 hours.
+
+import { ghHead, ghOid, repositoryGit, trustedBaseOid, readyVisualQa, readyVisualQaProblem, releaseSuiteProblem } from "./board-release.mjs";
+export { readyVisualQaProblem, releaseSuiteProblem };
+import { githubRepository } from "../../../lib/vibe/scripts/github-remote.mjs";
+import { capturedJson } from "../../../lib/vibe/scripts/captured-json.mjs";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { watcherState } from "../../codex-fleet-monitor/scripts/watcher.mjs";
+import { configuredStaleSeconds, readUsageReadings, usageProblems, usageStatuses } from "../../codex-fleet-monitor/scripts/usage-state.mjs";
+import { remoteWriterRead, retirementExclusions, writerRetirement } from "./writer-retirement.mjs";
+import { runtimeMixLine } from "./fleet-capacity.mjs";
+import { readThreads } from "../../vibe/scripts/pr-threads.mjs";
+import { freeUnitName, joinReasons, unitMemberProblems, validTickets } from "./ticket-units.mjs";
+import { separationRuling } from "../../handoff/scripts/rulings-check.mjs";
+import { vibeBriefTicket } from "./writer-launch.mjs";
+import { placementLines, readPlacementEvidence, recordPlacement, writerPlacementProblem, writerTickets } from "./writer-placement.mjs";
+import { assertScopeDeliveryAllowed, writerScopeLock } from "./writer-scope-lock.mjs";
+import { vibeCore } from "../../../shared/vibe-core.mjs";
+import { trackerBound, workItem } from "../../vibe/scripts/tracker-key.mjs";
+import { assignmentStatusProblems, liveTicketStatusFindings, readStatusSnapshot, ticketStatusLine } from "./status-audit.mjs";
+import { isEntryPoint } from "../../../shared/plugin-roots.mjs";
+import { LOG_LINES, lateQuestions, missingDuties, pendingFor, render, scopeProblems, slowRows, staleRows, unownedDuties, untold, worktreeState, writerShapeProblem } from "./board-view.mjs";
+
+const { promptProblems } = await vibeCore("lib/fleet-orchestrator/scripts/skill-freshness.mjs");
+const { cloudCapacityLines } = await vibeCore("lib/fleet-orchestrator/scripts/cloud-slot-routing.mjs");
+const { acquireLedgerLock } = await vibeCore("lib/fleet-orchestrator/scripts/helpers.mjs");
+const { readConfig, resolveWorkDir } = await vibeCore("lib/codex-fleet-monitor/scripts/work-dir.mjs");
+const { homeProblems, programShape, Shape } = await vibeCore("lib/fleet-orchestrator/scripts/fleet-home.mjs");
+const { readSessionRecord } = await vibeCore("lib/vibe/scripts/session-record.mjs");
+const { unitReviewProblem } = await vibeCore("lib/handoff/scripts/unit-review-record.mjs");
+const { failScript } = await vibeCore("lib/vibe/scripts/provider.mjs");
+
+const STATE = "board.json";
+const PAGE = "board.md";
+const KINDS = new Set(["ruling", "checkpoint", "note", "scope"]);
+const RUNTIMES = new Set(["codex", "claude"]);
+const BOTS = new RegExp(process.env.BOT_LOGIN_REGEX || "vercel|codex|github-actions|copilot|bot", "i");
+
+function requiredDuties(orchDir) {
+  const configured = readConfig(resolveWorkDir(orchDir)).REQUIRED_DUTIES;
+  if (configured !== undefined) return configured.split(/\s+/).filter(Boolean);
+  // The status sweep moves tracker tickets, so it is a duty only with a tracker bound.
+  if (!existsSync(path.join(orchDir, "prs.txt"))) return [];
+  return trackerBound() ? ["green-watch", "status-sweep"] : ["green-watch"];
+}
+
+function read(orchDir) {
+  const file = path.join(orchDir, STATE);
+  const board = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  return { ...board, writers: board.writers ?? {}, deliveries: board.deliveries ?? {}, duties: board.duties ?? {}, units: board.units ?? {}, placements: board.placements ?? {}, questions: board.questions ?? {}, log: board.log ?? [] };
+}
+
+function write(orchDir, board, line, at) {
+  // A program kept outside a fleet home is invisible to the hooks that read the home after a
+  // compaction (fleet-resume, the PreCompact summary, the unit-status board leg), which then act on
+  // a stale program (operator ruling, 2026-11-11). Reads still work, so status can say how to migrate.
+  if (!resolveWorkDir(orchDir).home) {
+    throw new Error(`${orchDir} is not a program in a fleet home, so the board will not write there: `
+      + "migrate it first with fleet-home.mjs migrate --from <dir> --program <slug>, then pass the home or its program dir");
+  }
+  board.log.push(`${at} ${line}`);
+  board.log = board.log.slice(-LOG_LINES);
+  for (const [name, text] of [[STATE, `${JSON.stringify(board, null, 2)}\n`], [PAGE, render(board)]]) {
+    const file = path.join(orchDir, name);
+    writeFileSync(`${file}.tmp`, text);
+    renameSync(`${file}.tmp`, file);
+  }
+}
+
+function list(text) {
+  return (text ?? "").split(",").map((part) => part.trim()).filter(Boolean);
+}
+
+/** Read the verified GitHub state for exactly the repository and PR on the writer row. */
+function readPull(row) {
+  return capturedJson(execFileSync(process.env.BOARD_GH || "gh",
+    ["pr", "view", String(row.pr), "--repo", row.repo, "--json", "number,url,state,isDraft,headRefName,headRefOid"],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 30_000 }));
+}
+
+/** A held PR keeps its identity until GitHub verifies that this exact pull is terminal. */
+function releaseTerminalHold(row) {
+  if (!row.mergeHold) return;
+  const original = readPull(row);
+  if (!["CLOSED", "MERGED"].includes(original.state) || String(original.number) !== String(row.pr)
+    || !namesWriterPr(original.url ?? "", row)) throw new Error("The original held PR needs a verified terminal state or merge-list admission before retirement or replacement.");
+  delete row.mergeHold;
+}
+
+/** Unprotected or unverifiable holds stay visible until GitHub confirms draft. */
+export function heldPullProblems(writers, readState = readPull) {
+  return Object.entries(writers).flatMap(([name, row]) => {
+    if (!row.mergeHold) return [];
+    let pull;
+    try { pull = readState(row); }
+    catch { return [`PR-HOLD-UNKNOWN ${name}: cannot verify the held PR's draft state`]; }
+    if (pull.state === "MERGED" || pull.state === "CLOSED") return [];
+    return pull.state === "OPEN" && pull.isDraft === true ? []
+      : [`PR-HELD-NOT-DRAFT ${name} ${row.repo}#${row.pr}: ${row.mergeHold.reason}`];
+  });
+}
+
+/** Only an active, unique writer row with an exact GitHub PR identity grants fleet transitions. */
+function managedPull(board, name) {
+  const row = board.writers[name];
+  if (!row || !/^[\w.-]+\/[\w.-]+$/.test(row.repo ?? "") || !/^[1-9][0-9]*$/.test(String(row.pr))
+    || !row.tickets?.length || row.retiredAt || row.status?.trim().toUpperCase() === "DONE") {
+    throw new Error("the writer has no active fleet-owned pull request");
+  }
+  const owners = Object.values(board.writers).filter((other) => other.repo?.toLowerCase() === row.repo.toLowerCase() && String(other.pr) === String(row.pr));
+  const pull = readPull(row);
+  const expectedHeads = [row.head, row.ready, row.mergeListed?.head, row.mergeHold?.head].filter((head) => /^[0-9a-f]{7,40}$/i.test(head ?? ""));
+  if (owners.length !== 1 || pull.state !== "OPEN" || !namesWriterPr(pull.url ?? "", row)
+    || String(pull.number) !== String(row.pr) || typeof pull.isDraft !== "boolean" || !/^[0-9a-f]{40}$/i.test(pull.headRefOid ?? "")
+    || !expectedHeads.some((head) => pull.headRefOid.startsWith(head.toLowerCase()))) {
+    throw new Error("cannot prove the open PR and its published head belong to exactly this fleet writer");
+  }
+  return { row, pull };
+}
+
+/** Hold first in the board, then reconcile GitHub. Promotion requires the exact ready head. */
+function setMergeList(orchDir, board, name, action, reason, at) {
+  const { row, pull } = managedPull(board, name);
+  const hold = action === "hold-pr";
+  if (hold && (!reason?.trim() || /[\r\n]/.test(reason))) throw new Error("hold-pr needs a one-line --reason");
+  if (hold) {
+    row.mergeHold = { reason: reason.trim(), head: pull.headRefOid, at };
+    delete row.mergeListed;
+    write(orchDir, board, `${name}: held ${row.repo}#${row.pr} (${row.mergeHold.reason})`, at);
+  } else if (!row.ready || row.ready.length < 7 || !pull.headRefOid.startsWith(row.ready) || readyVisualQaProblem(row)
+    || unitReviewLines(orchDir, { ...board, units: Object.fromEntries(Object.entries(board.units).filter(([, unit]) => unit.writer === name)) }).length) {
+    throw new Error("merge-list-add needs the pushed, verified ready head and passing unit review");
+  } else {
+    row.mergeHold ??= { reason: "waiting for operator merge-list admission", head: pull.headRefOid, at };
+    row.mergeListed = { head: pull.headRefOid, at, pending: true };
+    write(orchDir, board, `${name}: recording merge-list admission for ${row.repo}#${row.pr} at ${pull.headRefOid}`, at);
+  }
+  if (pull.isDraft !== hold) {
+    execFileSync(process.env.BOARD_GH || "gh", ["pr", "ready", String(row.pr), "--repo", row.repo, ...(hold ? ["--undo"] : [])],
+      { stdio: ["ignore", "pipe", "pipe"], timeout: 30_000 });
+  }
+  const current = read(orchDir);
+  const verified = managedPull(current, name);
+  if (verified.row.repo !== row.repo || String(verified.row.pr) !== String(row.pr)
+    || verified.pull.isDraft !== hold || (!hold && (verified.pull.headRefOid !== pull.headRefOid
+      || verified.row.mergeListed?.head !== pull.headRefOid || !verified.row.mergeListed?.pending))) {
+    throw new Error("the PR or its draft state changed during the fleet transition; recheck GitHub and the board");
+  }
+  if (!hold) {
+    delete verified.row.mergeHold;
+    verified.row.mergeListed = { head: pull.headRefOid, at };
+    write(orchDir, current, `${name}: added ${row.repo}#${row.pr} to the operator merge list at ${pull.headRefOid}`, at);
+  }
+}
+
+function ghThreads(row) {
+  const threads = readThreads(row.repo, row.pr, process.env.BOARD_GH || "gh");
+  return threads === null ? null : threads.filter((thread) => !thread.resolved && !BOTS.test(thread.opener ?? "bot")).length;
+}
+
+function pairs(texts, flag) {
+  return Object.fromEntries(texts.map((pair) => {
+    const at = pair.indexOf("=");
+    if (at <= 0) {
+      throw new Error(`${flag} needs <name>=<value>, got ${pair}`);
+    }
+    return [pair.slice(0, at), pair.slice(at + 1)];
+  }));
+}
+
+function threadCounts(board, texts) {
+  const threads = Object.fromEntries(Object.entries(pairs(texts, "--threads")).map(([name, n]) => [name, Number(n)]));
+  for (const [name, row] of Object.entries(board.writers)) {
+    if (row.retiredAt) continue;
+    if (threads[name] === undefined && row.runtime === "codex" && row.pr && row.repo) {
+      const count = ghThreads(row);
+      if (count !== null) threads[name] = count;
+    }
+  }
+  return threads;
+}
+
+function readHelpers(orchDir) {
+  const file = path.join(orchDir, "helpers.json");
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+}
+
+function pushedHeads(board, texts) {
+  const pushed = pairs(texts, "--pushed");
+  for (const [name, row] of Object.entries(board.writers)) {
+    if (!row.retiredAt && !pushed[name] && row.pr && row.repo) {
+      const head = ghHead(row);
+      if (head) pushed[name] = head;
+    }
+  }
+  return pushed;
+}
+
+/** Inspect active writers' ahead commits against their actual trusted target base. */
+export function unreadyCommits(board, pushed = {}, pullState = (row) => ghOid(row, "state")) {
+  const problems = [];
+  for (const [name, row] of Object.entries(board.writers)) {
+    if (!row.worktree || row.where === 'remote' || row.retiredAt || row.status?.trim().toUpperCase() === "DONE") continue;
+    if (row.pr && row.repo && pullState(row) === "MERGED") continue;
+    const git = (...args) => repositoryGit(row.worktree, args);
+    try {
+      let base = pushed[name];
+      if (!base) {
+        try { base = git('rev-parse', '@{upstream}'); }
+        catch { base = null; }
+      }
+      const declared = new Set([...(row.readyHeads ?? []), row.ready].filter(Boolean).flatMap(sha => {
+        try { return [git('rev-parse', '--verify', `${sha}^{commit}`)]; }
+        catch { return []; }
+      }));
+      const trusted = trustedBaseOid(row, git, base);
+      if (!trusted) throw new Error('Cannot establish the repository default or a recorded trusted base');
+      if (!base) base = git('merge-base', 'HEAD', trusted);
+      for (const sha of git('rev-list', `${base}..HEAD`, '--not', trusted).split('\n').filter(Boolean)) {
+        if (!declared.has(sha)) problems.push(`UNREADY-COMMIT ${name} ${sha}: local commit ahead of ${base} was not declared push-ready`);
+      }
+    } catch {
+      problems.push(`PUSH-READY-UNKNOWN ${name}: cannot inspect local history or resolve its pushed base; restore the worktree/base before pushing`);
+    }
+  }
+  return problems;
+}
+
+/** Warn once a locally finished single writer has spent fifteen minutes without a published branch or recorded PR. */
+function missingHandoffs(board, dir, now) {
+  if (programShape(dir) !== Shape.OneWriter) return [];
+  const lines = [];
+  for (const [name, row] of Object.entries(board.writers)) {
+    if (row.retiredAt || row.pr || row.status?.trim().toUpperCase() !== "DONE") continue;
+    const at = Date.parse(row.doneAt ?? row.updatedAt);
+    if (!Number.isFinite(at) || now - at < 15 * 60_000) continue;
+    const verify = `HANDOFF-UNVERIFIED ${name}: check the writer's remote branch and PR`;
+    if (!path.isAbsolute(row.worktree ?? "")) { lines.push(verify); continue; }
+    try {
+      const gitRead = (args) => row.where === "remote"
+        ? remoteWriterRead(readConfig(resolveWorkDir(dir)).REMOTE_HOST, ["git", "-C", row.worktree, ...args], 10000)
+        : repositoryGit(row.worktree, args);
+      const branch = gitRead(["symbolic-ref", "--quiet", "--short", "HEAD"]);
+      try { gitRead(["ls-remote", "--exit-code", "--heads", "origin", `refs/heads/${branch}`]); continue; }
+      catch (error) { if (error.status !== 2) throw error; }
+      const repo = row.repo ?? githubRepository(gitRead(["remote", "get-url", "origin"]));
+      if (repo) {
+        const pulls = capturedJson(execFileSync(process.env.BOARD_GH || "gh",
+          ["pr", "list", "--repo", repo, "--state", "all", "--head", branch, "--limit", "1", "--json", "number"],
+          { encoding: "utf8", timeout: 10000, stdio: ["ignore", "pipe", "ignore"] }));
+        if (!Array.isArray(pulls)) throw new Error("Unreadable PR list");
+        if (pulls.length) continue;
+      }
+      lines.push(`HANDOFF-MISSING ${name}: completed locally with no remote branch or PR`);
+    } catch { lines.push(verify); }
+  }
+  return lines;
+}
+
+function noHeadRows(board) {
+  return Object.entries(board.writers).filter(([, row]) => row.where === 'remote' && !row.retiredAt)
+    .map(([name]) => `NO-HEAD ${name}: remote worktree history is checked on its owning machine`);
+}
+
+const ACTIONS = ["writer", "retire", "placement", "deliver", "told", "duty", "unit", "question", "answered", "ack", "pending", "hold-pr", "merge-list-add", "push-check", "status", "watch-lines", "watch-exclusions"];
+
+/** A scope delivery's acknowledgements and each recipient's worktree head when it was sent; refuses a recipient status cannot watch. */
+function scopeBase(board, to, values, previous) {
+  if (!values.text?.trim() && !values.reference && !previous?.text && !previous?.reference) {
+    throw new Error("a scope change carries its content: pass --text <the change> or --reference <file>, so the writer's pending list shows it.");
+  }
+  const base = { ...previous?.base };
+  for (const writer of to) {
+    const worktree = board.writers[writer]?.worktree;
+    if (!worktree) {
+      throw new Error(`a scope change goes to a board writer with a worktree (board.mjs <orchDir> writer ${writer} --worktree <path>), so status can see whether it started.`);
+    }
+    if (base[writer]) continue;
+    const state = worktreeState(worktree);
+    if (state) base[writer] = state.head;
+    else process.stdout.write(`NO-HEAD ${writer}: git cannot read ${worktree}; only the acknowledgement is checked\n`);
+  }
+  return { base, acked: previous?.acked ?? {} };
+}
+
+/** Whether `value` names the writer row's PR: its number, `#n`, `<repo>#n` or its pull request URL. */
+function namesWriterPr(value, row) {
+  const pr = String(row.pr);
+  const url = /\/([^/]+\/[^/]+)\/pull\/(\d+)\/?$/.exec(value);
+  if (url) return url[2] === pr && (!row.repo || url[1] === row.repo);
+  const short = /^(?:([^\s#]+\/[^\s#]+))?#?(\d+)$/.exec(value);
+  return Boolean(short) && short[2] === pr && (!short[1] || !row.repo || short[1] === row.repo);
+}
+
+/** UNIT-UNREVIEWED for each open unit whose writer has a PR while the unit's recorded review has not passed. */
+export function unitReviewLines(orchDir, board) {
+  return Object.entries(board.units ?? {}).filter(([, unit]) => !unit.closed && board.writers?.[unit.writer]?.pr).flatMap(([name, unit]) => {
+    const problem = unitReviewProblem(orchDir, name, unit);
+    const row = board.writers[unit.writer];
+    return problem ? [`UNIT-UNREVIEWED ${name} ${unit.writer} ${row.repo ?? ""}#${row.pr}: ${problem}; it is not ready, and its tickets stay IN_PROGRESS`] : [];
+  });
+}
+
+/** Retain the same repository, file, screen-map and graph evidence that ticket grouping used. */
+function recordCandidates(board, file) {
+  const candidates = JSON.parse(readFileSync(file, "utf8"));
+  const tickets = validTickets(candidates, workItem());
+  board.surfaces ??= {};
+  for (const [index, { slug, repo }] of tickets.entries()) {
+    const incoming = candidates.tickets[index];
+    const fact = { ...board.surfaces[slug], slug, repo };
+    for (const key of ["files", "surfaces", "historyFiles", "prd", "operatorAssigned"]) {
+      if (Object.hasOwn(incoming, key)) fact[key] = incoming[key];
+    }
+    board.surfaces[slug] = fact;
+  }
+  const edges = new Map((board.collisions ?? []).map(pair => [[pair.a, pair.b].sort().join(":"), pair]));
+  for (const pair of candidates.collisions ?? []) edges.set([pair.a, pair.b].sort().join(":"), pair);
+  board.collisions = [...edges.values()];
+}
+
+/** Open units claim all their members. A standalone writer owns its remaining active tickets. */
+function activeOwners(board) {
+  const units = Object.entries(board.units);
+  const owners = units.filter(([, unit]) => !unit.closed).map(([name, unit]) => ({ ...unit, unit: name, label: "unit " + name }));
+  for (const [writer, row] of Object.entries(board.writers)) {
+    if (row.retiredAt) continue;
+    const tickets = (row.tickets ?? []).filter(ticket => !units.some(([, unit]) => unit.writer === writer && unit.tickets.includes(ticket)));
+    const unresolved = !row.tickets?.length && !units.some(([, unit]) => unit.writer === writer);
+    if (tickets.length || unresolved) owners.push({ writer, tickets, repo: row.repo, unresolved, label: "writer " + writer });
+  }
+  return owners;
+}
+
+/** The fleet's existing tracker sweep supplies one program-local snapshot for new assignments and status. */
+function requireAssignmentStatus(orchDir, tickets, writer) {
+  if (!tickets.length || !trackerBound()) return;
+  let snapshot;
+  try { snapshot = readStatusSnapshot(path.join(orchDir, "status-audit.json")); }
+  catch { throw new Error(`${tickets.join(", ")} status unread; refresh status-audit.json and set the assigned tickets to IN_PROGRESS`); }
+  const problems = assignmentStatusProblems(snapshot, tickets, writer);
+  if (problems.length) throw new Error(problems.join("; "));
+}
+
+/** Authorize only the concrete conflicting assignments covered by this operator decision. */
+function admit(orchDir, board, { unit, writer, tickets, repo, placementOnly = false, changes = [] }, values, at) {
+  const conflicts = [...changes];
+  const target = unit ? "unit " + unit : "writer " + writer;
+  for (const owner of activeOwners(board)) {
+    if (unit && owner.unit === unit || writer && owner.writer === writer && (!unit || !owner.unit)) continue;
+    if (!placementOnly && owner.unresolved && !(repo && owner.repo && repo !== owner.repo)) {
+      conflicts.push(`reconcile the tickets of ${owner.label} before assigning ${tickets.join(", ")}; fold into ${owner.label} if related`);
+    }
+    for (const ticket of tickets) for (const member of owner.tickets) {
+      if (ticket === member) {
+        conflicts.push(`${ticket} already belongs to ${owner.label}; fold into ${owner.label}`);
+        continue;
+      }
+      const candidate = board.surfaces?.[ticket];
+      const existing = board.surfaces?.[member];
+      const leftRepo = candidate?.repo ?? repo;
+      const rightRepo = existing?.repo ?? owner.repo;
+      if (leftRepo && rightRepo && leftRepo !== rightRepo) continue;
+      if (!candidate || !existing) {
+        // An unstaffed unit may be provisionally listed; the writer must supply evidence at admission.
+        if (placementOnly || (unit && !board.writers[writer])) continue;
+        conflicts.push(`check overlap of ${ticket} and ${member} with --candidates <grouping file> before separating from ${owner.label}`);
+        continue;
+      }
+      const reasons = joinReasons(candidate, existing, board.collisions);
+      if (reasons.length) conflicts.push(`${ticket} shares scope with ${member} (${reasons.join(", ")}); fold into ${owner.label}`);
+    }
+  }
+  // A writer implementing an already-authorized split inherits only its unit's exact conflicts.
+  const permitted = new Set();
+  if (!unit && !changes.length) {
+    for (const decision of board.separations ?? []) {
+      if (writer && (decision.writer === writer || (decision.unit && board.units[decision.unit]?.writer === writer && !board.units[decision.unit].closed))) {
+        for (const conflict of decision.conflicts) permitted.add(conflict);
+      }
+    }
+  }
+  const outstanding = [...new Set(conflicts)].filter(conflict => !permitted.has(conflict));
+  if (!outstanding.length) return;
+  const reason = values["separate-reason"]?.trim();
+  if (!reason) throw new Error(outstanding.join("; ") + ". To separate, record --separate-reason <operator words>.");
+  const rulings = path.join(orchDir, "rulings.md");
+  const source = existsSync(rulings) && separationRuling(readFileSync(rulings, "utf8"), reason, tickets);
+  if (!source) throw new Error("The separate reason must quote an operator ruling in rulings.md for this ticket assignment.");
+  (board.separations ??= []).push({ target, unit, writer, tickets, conflicts: outstanding, reason, source, at });
+}
+
+/** Adds or extends a unit; tickets are only ever added, and the resume log records each change. */
+function programRulings(orchDir) {
+  const file = path.join(orchDir, "rulings.md");
+  return existsSync(file) ? readFileSync(file, "utf8") : "";
+}
+
+function recordUnit(orchDir, board, name, values, at) {
+  if (values.closed !== undefined) {
+    const unit = board.units[name];
+    if (!unit) throw new Error(`no unit ${name} on the board`);
+    if (values.tickets) throw new Error("--closed takes the unit's merged PR and nothing else");
+    const row = board.writers[unit.writer] ?? {};
+    if (!row.pr || !namesWriterPr(values.closed.trim(), row)) {
+      throw new Error(`--closed ${values.closed} is not the PR on writer ${unit.writer ?? "(none)"}'s board row (${row.pr ? `${row.repo ?? ""}#${row.pr}` : "no PR recorded"}); a unit closes only with its own PR`);
+    }
+    const review = unitReviewProblem(orchDir, name, unit);
+    if (review) throw new Error(`${review}; a unit closes only after every member and PRD criterion passed code review and visual QA`);
+    unit.closed = { pr: `${row.repo ?? ""}#${row.pr}`, at };
+    write(orchDir, board, `unit ${name} closed with ${unit.closed.pr}: ${unit.tickets.join(", ")}`, at);
+    appendFileSync(path.join(orchDir, "resume-log.md"), `\n## ${at.slice(0, 16).replace("T", " ")}\n- Unit ${name} (${unit.writer ?? "no writer"}) closed with ${unit.closed.pr}: ${unit.tickets.join(", ")}\n`);
+    return;
+  }
+  const tickets = list(values.tickets);
+  if (tickets.length === 0 || tickets.some((slug) => !workItem().test(slug))) {
+    throw new Error("unit needs --tickets <slug,slug>: every ticket the unit delivers.");
+  }
+  if (board.units[name]?.closed) throw new Error(`unit ${name} is closed; start the new unit as ${freeUnitName(name, Object.keys(board.units))}, the name ticket-units.mjs group prints`);
+  const previous = board.units[name];
+  const added = tickets.filter((slug) => !previous?.tickets.includes(slug));
+  const unit = {
+    ...previous,
+    tickets: [...(previous?.tickets ?? []), ...added],
+    ...(values.writer ? { writer: values.writer } : {}),
+    ...(values.repo ? { repo: values.repo } : {}),
+    at: previous?.at ?? at,
+  };
+  const assigned = unit.writer !== previous?.writer ? unit.tickets : added;
+  const changes = previous?.writer && previous.writer !== unit.writer ? [`unit ${name} already has writer ${previous.writer}`] : [];
+  if (unit.writer && board.writers[unit.writer] && assigned.length > 0) {
+    const problem = writerPlacementProblem(board.placements, unit.writer, assigned, { rulings: programRulings(orchDir), worktree: board.writers[unit.writer]?.worktree });
+    if (problem) throw new Error(problem);
+  }
+  if (assigned.length) admit(orchDir, board, { unit: name, writer: unit.writer, tickets: assigned, repo: unit.repo, changes }, values, at);
+  if (unit.writer) requireAssignmentStatus(orchDir, assigned, board.writers[unit.writer] ?? {});
+  board.units[name] = unit;
+  const change = previous ? (added.length ? `folded ${added.join(", ")}` : "updated") : "started";
+  write(orchDir, board, `unit ${name} ${change}: ${unit.tickets.join(", ")}`, at);
+  appendFileSync(path.join(orchDir, "resume-log.md"), `\n## ${at.slice(0, 16).replace("T", " ")}\n- Unit ${name} (${unit.writer ?? "no writer yet"}) ${change}: ${unit.tickets.join(", ")}\n`);
+}
+
+async function main(argv) {
+  const [workDir, action, ...rest] = argv;
+  const { values, positionals } = parseArgs({
+    args: rest,
+    allowPositionals: true,
+    options: {
+      pr: { type: "string" }, repo: { type: "string" }, head: { type: "string" }, status: { type: "string" }, deps: { type: "string" },
+      to: { type: "string" }, kind: { type: "string" }, reference: { type: "string" },
+      pushed: { type: "string", multiple: true }, threads: { type: "string", multiple: true }, now: { type: "string" },
+      runtime: { type: "string" }, owner: { type: "string" }, text: { type: "string" }, ready: { type: "string" }, id: { type: "string" },
+      worktree: { type: "string" }, base: { type: "string" }, where: { type: "string" }, tickets: { type: "string" }, writer: { type: "string" }, closed: { type: "string" },
+      evidence: { type: "string" }, "keep-local": { type: "string" }, "ruling-source": { type: "string" },
+      "scope-locked": { type: "string" },
+      "import-request": { type: "string" }, "lane-receipt": { type: "string" },
+      candidates: { type: "string" }, branch: { type: "string" }, "separate-reason": { type: "string" },
+      "launch-brief": { type: "string" },
+      reason: { type: "string" }, "visual-qa": { type: "string" }, runs: { type: "string" }, retired: { type: "boolean" },
+    },
+  });
+  if (!workDir || !ACTIONS.includes(action)) {
+    throw new Error(`Usage: board.mjs <orchDir> ${ACTIONS.join("|")} ...`);
+  }
+  const { dir: orchDir, home } = resolveWorkDir(workDir);
+  // In a fleet home, status and watch-lines record writer retirements, so they write too.
+  const readOnly = ["push-check", "pending", "watch-exclusions"].includes(action) || (!home && ["status", "watch-lines"].includes(action));
+  const release = readOnly ? null : await acquireLedgerLock(orchDir, { file: "board.lock" });
+  try { return boardAction({ workDir, action, values, positionals, orchDir, home }); }
+  finally { release?.(); }
+}
+
+function boardAction({ workDir, action, values, positionals, orchDir, home }) {
+  const board = read(orchDir);
+  if (values.candidates && ["placement", "unit", "writer"].includes(action)) recordCandidates(board, values.candidates);
+  const now = values.now ? Date.parse(values.now) : Date.now();
+  const at = new Date(now).toISOString();
+  const automatic = ["status", "watch-lines", "watch-exclusions"].includes(action);
+  const retire = (name, pr) => {
+    const { REMOTE_HOST: remoteHost, REMOTE_STATE_DIR: remoteStateDir } = readConfig(resolveWorkDir(workDir));
+    return writerRetirement({ dir: orchDir, name, row: board.writers[name], pr, at, readPull, remoteHost, remoteStateDir });
+  };
+  if (automatic && home) {
+    const records = Object.keys(board.writers).flatMap((name) => {
+      const { record } = retire(name);
+      return record ? [[name, record]] : [];
+    });
+    if (records.length) {
+      Object.assign(board.writers, Object.fromEntries(records));
+      if (action !== "watch-exclusions") write(orchDir, board, records.map(([name, row]) => `${name}: retired (${row.retiredReason})`).join(", "), at);
+    }
+  }
+  if (action === "watch-exclusions") {
+    for (const line of retirementExclusions(board.writers)) process.stdout.write(line + "\n");
+    return 0;
+  }
+  const capacity = () => {
+    const staleSeconds = configuredStaleSeconds(orchDir);
+    const rows = usageStatuses(readUsageReadings(orchDir), { now, staleSeconds });
+    const { MOVE_AT_PERCENT } = readConfig(resolveWorkDir(workDir));
+    const runtime = runtimeMixLine(board.writers, rows, { now, staleSeconds, moveAt: Number(MOVE_AT_PERCENT || 80) });
+    const { missing, idle } = cloudCapacityLines(orchDir, board.writers, { now, staleSeconds });
+    return { usage: usageProblems(rows), missing, signals: [...idle, ...(runtime ? [runtime] : [])] };
+  };
+  if (action === "watch-lines") {
+    for (const line of missingHandoffs(board, orchDir, now)) process.stdout.write(`board ${line}\n`);
+    for (const line of capacity().signals) process.stdout.write(`board ${line}\n`);
+    for (const line of unreadyCommits(board, pushedHeads(board, values.pushed ?? []))) process.stdout.write(`board ${line}\n`);
+    for (const line of heldPullProblems(board.writers)) process.stdout.write(`board ${line}\n`);
+    for (const line of noHeadRows(board)) process.stdout.write(`board ${line}\n`);
+    const { unanswered, unacked } = lateQuestions(board, now);
+    const scope = scopeProblems(board, now);
+    for (const entry of unanswered) process.stdout.write(`board QUESTION-UNANSWERED ${entry.writer} ${entry.id}\n`);
+    for (const entry of unacked) process.stdout.write(`board UNACKED ${entry.writer} ${entry.id}\n`);
+    for (const entry of scope.unacked) process.stdout.write(`board UNACKED-SCOPE ${entry.item} ${entry.writer}\n`);
+    for (const entry of scope.notStarted) process.stdout.write(`board SCOPE-NOT-STARTED ${entry.item} ${entry.writer}\n`);
+    return 0;
+  }
+  if (action === "status") {
+    const ticketFindings = trackerBound() ? liveTicketStatusFindings(readStatusSnapshot(path.join(orchDir, "status-audit.json")), board.units, board.writers) : [];
+    for (const finding of ticketFindings) process.stdout.write(ticketStatusLine(finding) + "\n");
+    const pushed = pushedHeads(board, values.pushed ?? []);
+    const stale = staleRows(board, pushed);
+    const commits = unreadyCommits(board, pushed);
+    const holds = heldPullProblems(board.writers);
+    const { usage, missing: cloud, signals } = capacity();
+    for (const line of signals) process.stdout.write(`${line}\n`);
+    for (const line of cloud) process.stdout.write(`${line}\n`);
+    for (const line of commits) process.stdout.write(`${line}\n`);
+    for (const line of holds) process.stdout.write(`${line}\n`);
+    for (const line of noHeadRows(board)) process.stdout.write(`${line}\n`);
+    for (const row of stale) process.stdout.write(`STALE ${row.name} board head ${row.head}, pushed ${row.pushed}\n`);
+    const open = untold(board);
+    for (const entry of open) process.stdout.write(`UNTOLD ${entry.item} ${entry.recipient}\n`);
+    const slow = slowRows(board, threadCounts(board, values.threads ?? []), now);
+    for (const row of slow) {
+      process.stdout.write(`SLOW ${row.name} no push for ${row.minutes}m with ${row.threads} unresolved human threads; hand it to a Claude writer\n`);
+    }
+    const duties = unownedDuties(board, readHelpers(orchDir));
+    for (const entry of duties) process.stdout.write(`UNOWNED-DUTY ${entry.duty} owner ${entry.owner} ${entry.why}\n`);
+    const members = unitMemberProblems(board.units, board.writers, readSessionRecord);
+    for (const line of members) process.stdout.write(`${line}\n`);
+    const reviews = unitReviewLines(orchDir, board);
+    for (const line of reviews) process.stdout.write(`${line}\n`);
+    const missing = missingDuties(board, requiredDuties(orchDir));
+    for (const duty of missing) process.stdout.write(`MISSING-DUTY ${duty}: give it an owner with board.mjs <orchDir> duty ${duty} --owner <writer or helper>\n`);
+    const { unanswered, unacked } = lateQuestions(board, now);
+    for (const entry of unanswered) process.stdout.write(`QUESTION-UNANSWERED ${entry.writer} ${entry.id} ${entry.minutes}m: ${entry.text.slice(0, 160)}\n`);
+    for (const entry of unacked) process.stdout.write(`UNACKED ${entry.writer} ${entry.id} ${entry.minutes}m: the writer has not acknowledged your answer; it is likely in a long turn, so escalate\n`);
+    const scope = scopeProblems(board, now);
+    for (const entry of scope.unacked) {
+      process.stdout.write(`UNACKED-SCOPE ${entry.item} ${entry.writer} ${entry.minutes}m: the writer has not acknowledged this scope change; it is likely in one long turn and has not read it, so interrupt it or stop and relaunch it with the change in its prompt\n`);
+    }
+    for (const entry of scope.notStarted) {
+      process.stdout.write(`SCOPE-NOT-STARTED ${entry.item} ${entry.writer} ${entry.minutes}m: its worktree is clean at ${entry.head.slice(0, 10)}, the head it had when the change was sent; ask what it is doing this minute, or stop and relaunch it\n`);
+    }
+    for (const line of usage) process.stdout.write(`${line}\n`);
+    for (const line of placementLines(board)) process.stdout.write(`${line}\n`);
+    const visual = Object.entries(board.writers).flatMap(([writer, row]) => {
+      const problem = readyVisualQaProblem(row);
+      return problem ? [`VISUAL-QA-MISSING ${writer} ${row.ready}: ${problem}; it is not ready`] : [];
+    });
+    for (const line of visual) process.stdout.write(`${line}\n`);
+    const asked = [...unanswered, ...unacked, ...scope.unacked, ...scope.notStarted];
+    const watched = ["sessions.txt", "prs.txt"].some((file) => existsSync(path.join(orchDir, file)));
+    const watcher = watched ? watcherState(orchDir, now) : { ok: true };
+    if (!watcher.ok) process.stdout.write(`WATCHER-MISSING ${watcher.line.replace("watcher MISSING", "")}: re-arm watch.sh now (run_in_background)\n`);
+    const home = watched || resolveWorkDir(workDir).home ? homeProblems(orchDir) : [];
+    for (const line of home) process.stdout.write(`${line}\n`);
+    process.stdout.write(`board: ${Object.keys(board.writers).length} writers, ${stale.length} stale, ${open.length} untold, ${slow.length} slow, ${duties.length + missing.length} unowned duties, ${unanswered.length} unanswered, ${unacked.length} unacked, ${scope.unacked.length} scope unacked, ${scope.notStarted.length} scope not started, ${usage.length} usage problems, ${cloud.length} cloud validation gaps, ${members.length} unit member problems, ${reviews.length} units unreviewed${watcher.ok ? "" : ", watcher missing"}${home.length > 0 ? `, ${home.length} outside the fleet home` : ""}\n`);
+    return ticketFindings.length + signals.length + cloud.length + visual.length + members.length + reviews.length + commits.length + holds.length + stale.length + open.length + slow.length + duties.length + missing.length + asked.length + usage.length + home.length + (watcher.ok ? 0 : 1) === 0 ? 0 : 1;
+  }
+  const [name, recipient] = positionals;
+  if (!name) {
+    throw new Error(`${action} needs a name.`);
+  }
+  if (action === "hold-pr" || action === "merge-list-add") {
+    setMergeList(orchDir, board, name, action, values.reason, at);
+    return 0;
+  }
+  if (action === "push-check") {
+    if (board.writers[name]?.retiredAt) {
+      for (const problem of heldPullProblems({[name]:board.writers[name]})) process.stdout.write(problem+"\n");
+      process.stdout.write(`NOT-READY ${name}: writer retired\n`);
+      return 1;
+    }
+    const commits = unreadyCommits({ ...board, writers: { [name]: board.writers[name] ?? {} } }, pushedHeads(board, values.pushed ?? []));
+    commits.push(...heldPullProblems({ [name]: board.writers[name] ?? {} }));
+    if (commits.length) {
+      for (const line of commits) process.stdout.write(`${line}\n`);
+      return 1;
+    }
+    const ready = board.writers[name]?.ready;
+    if (!values.head) {
+      throw new Error("push-check needs --head <the sha you would push>.");
+    }
+    if (!ready || !(ready.startsWith(values.head) || values.head.startsWith(ready)) || Math.min(ready.length, values.head.length) < 7) {
+      process.stdout.write(`NOT-READY ${name} head ${values.head}, declared ready ${ready ?? "none"}: ask the writer for its push-ready head and wait for it; never push a head it has not called ready\n`);
+      return 1;
+    }
+    const row = board.writers[name];
+    const remoteHost = row.where === "remote" ? readConfig(resolveWorkDir(orchDir)).REMOTE_HOST : undefined;
+    // Older remote rows can carry only a ready SHA and visual evidence, with no repository or host to inspect.
+    const headOnly = row.where === "remote" && !remoteHost && !row.repo && !row.releaseRuns;
+    if (row.worktree && !headOnly) {
+      const git = (...args) => row.where === "remote"
+        ? remoteWriterRead(remoteHost, ["git", "-C", row.worktree, ...args])
+        : repositoryGit(row.worktree, args);
+      const head = git("rev-parse", "--verify", "--end-of-options", `${values.head}^{commit}`);
+      const manifests = git("ls-tree", "-r", "--name-only", head, "--", "plugins", ".claude-plugin");
+      if (/(?:^|\/)\.claude-plugin\/plugin\.json$/m.test(manifests)) {
+        const base = trustedBaseOid(row, git, null);
+        const report = row.releaseRuns ? JSON.parse(readFileSync(row.releaseRuns, "utf8")) : null;
+        const problem = !base ? "missing trusted release base" : releaseSuiteProblem(git, base, head, report);
+        if (problem) { process.stdout.write(`NOT-READY ${name}: ${problem}\n`); return 1; }
+      }
+    }
+    const visual = readyVisualQaProblem(row);
+    if (visual) {
+      process.stdout.write(`VISUAL-QA-MISSING ${name} head ${values.head}: ${visual}\n`);
+      return 1;
+    }
+    process.stdout.write(`READY ${name} ${values.head}\n`);
+    return 0;
+  }
+  if (action === "pending") {
+    const pending = pendingFor(board, name);
+    for (const entry of pending) process.stdout.write(`${entry.kind} ${entry.id}: ${entry.text}\n`);
+    process.stdout.write(pending.length > 0
+      ? `pending: ${pending.length}; apply each, then acknowledge it with board.mjs <orchDir> ack ${name} --id <id> and say in your next status what you applied\n`
+      : "pending: none\n");
+    return pending.length > 0 ? 1 : 0;
+  }
+  if (["question", "answered", "ack"].includes(action)) {
+    if (!/^[\w.:-]{1,40}$/.test(values.id ?? "")) {
+      throw new Error(`${action} needs --id <question id>; the answer echoes it and the writer acknowledges it.`);
+    }
+    const key = `${name}/${values.id}`;
+    const change = board.deliveries[values.id];
+    if (action === "question") {
+      if (!values.text?.trim()) throw new Error("question needs --text <the question and the default you proceed on>.");
+      board.questions[key] = { writer: name, id: values.id, text: values.text.trim(), at };
+    } else if (action === "ack" && !board.questions[key] && change?.kind === "scope" && change.to.includes(name)) {
+      change.acked = { ...change.acked, [name]: at };
+    } else if (!board.questions[key]) {
+      throw new Error(`no question or scope change ${values.id} for ${name} is recorded.`);
+    } else if (action === "answered") {
+      board.questions[key].answeredAt = at;
+      if (values.text?.trim()) board.questions[key].answer = values.text.trim();
+    } else {
+      delete board.questions[key];
+    }
+    write(orchDir, board, `${name} ${action} ${values.id}`, at);
+    return 0;
+  }
+  if (action === "duty") {
+    if (!values.owner) {
+      throw new Error("duty needs --owner <writer or helper>; a standing duty is never left without one.");
+    }
+    board.duties[name] = { owner: values.owner, at };
+    write(orchDir, board, `duty ${name}: ${values.owner}`, at);
+    return 0;
+  }
+  if (action === "unit") {
+    recordUnit(orchDir, board, name, values, at);
+    return 0;
+  }
+  if (action === "placement") {
+    const evidence = values.evidence === undefined ? undefined : readPlacementEvidence(path.resolve(values.evidence));
+    const hasImport = values["import-request"] || values["lane-receipt"];
+    if (hasImport && !(values.worktree && values["import-request"] && values["lane-receipt"])) {
+      throw new Error("record a cloud import with --worktree <path> --import-request <file> --lane-receipt <receipt basename>");
+    }
+    const imported = hasImport ? { worktree: values.worktree, requestFile: values["import-request"], laneReceiptName: values["lane-receipt"] } : undefined;
+    const decision = recordPlacement(board.placements, name, {
+      evidence, keepLocal: values["keep-local"], rulingSource: values["ruling-source"], rulings: programRulings(orchDir), imported,
+    }, at);
+    const owner = activeOwners(board).find(current => current.tickets.includes(name));
+    if (values.writer || !owner) {
+      admit(orchDir, board, { writer: values.writer, tickets: [name], repo: values.repo, placementOnly: !values.writer }, values, at);
+    }
+    write(orchDir, board, `placement ${name}: ${decision.placement}${decision.keepLocal ? `, kept local: ${decision.keepLocal.reason}` : ""} (${decision.reason})`, at);
+    process.stdout.write(`PLACEMENT ${name} ${decision.placement}: ${decision.reason}\n`);
+    return 0;
+  }
+  if (action === "retire") {
+    const row = board.writers[name];
+    if (!row) throw new Error(`no board writer ${name} is recorded`);
+    if (!values.reason?.trim()) throw new Error("retire needs --reason <merged or otherwise terminal reason>");
+    releaseTerminalHold(row);
+    board.writers[name] = { ...row, retiredAt: at, retiredReason: values.reason.trim(), updatedAt: at };
+    write(orchDir, board, `${name}: retired (${values.reason.trim()})`, at);
+    return 0;
+  }
+  if (action === "writer") {
+    for (const field of ["pr", "repo", "branch", "worktree"]) {
+      if (values[field] !== undefined && !values[field].trim()) throw new Error(`--${field} needs a nonempty value`);
+    }
+    if (values.retired) {
+      if (!values.pr || Object.keys(values).some((key) => !["retired", "pr", "now"].includes(key))) throw new Error("--retired needs only the writer’s exact bound --pr <n>");
+      const { record, problem } = retire(name, values.pr);
+      if (problem) throw new Error(problem);
+      if (record) {
+        board.writers[name] = record;
+        write(orchDir, board, `${name}: retired (${record.retiredReason})`, at);
+      }
+      return 0;
+    }
+    if (values.runtime !== undefined && !RUNTIMES.has(values.runtime)) {
+      throw new Error("--runtime must be codex or claude.");
+    }
+    if (values.where !== undefined && !['local', 'remote'].includes(values.where)) {
+      throw new Error('--where must be local or remote.');
+    }
+    const shapeProblem = board.writers[name] ? null : writerShapeProblem(programShape(orchDir), Object.keys(board.writers));
+    if (shapeProblem) throw new Error(shapeProblem);
+    const row = board.writers[name] ?? {};
+    if (row.retiredAt) throw new Error(`writer ${name} retired at ${row.retiredAt}; use a fresh writer name to take new work`);
+    const named = list(values.tickets);
+    if (values["launch-brief"]) {
+      const ticket = vibeBriefTicket().exec(readFileSync(values["launch-brief"], "utf8"))?.[1];
+      if (!ticket || (named.length && !named.includes(ticket))) throw new Error("The writer launch brief must name the assigned ticket");
+      if (board.writers[name] && !writerTickets(board, name).includes(ticket)) throw new Error(`writer ${name} is not assigned to ${ticket}`);
+      if (!named.includes(ticket)) named.push(ticket);
+    }
+    const taking = board.writers[name] && !values["launch-brief"] ? named.filter((ticket) => !(row.tickets ?? []).includes(ticket)) : writerTickets(board, name, { tickets: named });
+    const placementProblem = taking.length > 0 || !board.writers[name] ? writerPlacementProblem(board.placements, name, taking, {
+      rulings: programRulings(orchDir), worktree: values.worktree ?? row.worktree,
+    }) : null;
+    if (placementProblem) throw new Error(placementProblem);
+    const worktree = values.worktree === undefined ? undefined : path.resolve(values.worktree);
+    let branch = values.branch;
+    const localTree = worktree ?? row.worktree;
+    if (localTree && (values.where ?? row.where) !== "remote") {
+      let observedBranch;
+      try { observedBranch = repositoryGit(localTree, ["symbolic-ref", "--short", "HEAD"]); } catch { /* Detached or unavailable tree. */ }
+      if (branch && observedBranch && branch !== observedBranch) throw new Error(`--branch ${branch} differs from the worktree's branch ${observedBranch}`);
+      branch ??= observedBranch;
+    }
+    const changes = [];
+    for (const [key, next] of Object.entries({ pr: values.pr, worktree, branch, repo: values.repo })) {
+      if (row[key] && next && next !== row[key]) changes.push(`writer ${name} already owns ${key} ${row[key]}; requested ${next}`);
+    }
+    if (taking.length || changes.length) admit(orchDir, board, { writer: name, tickets: changes.length ? writerTickets(board, name, { tickets: [...(row.tickets ?? []), ...named] }) : taking,
+      repo: values.repo ?? row.repo, changes }, values, at);
+    requireAssignmentStatus(orchDir, [...new Set([...named, ...taking])], { repo: values.repo ?? row.repo, pr: values.pr ?? row.pr });
+    const update = Object.fromEntries(Object.entries({ pr: values.pr, repo: values.repo, branch: branch === row.branch ? undefined : branch,
+      head: values.head, ready: values.ready, status: values.status, runtime: values.runtime, worktree, where: values.where })
+      .filter(([, value]) => value !== undefined));
+    if (named.length > 0) update.tickets = [...new Set([...(row.tickets ?? []), ...named])];
+    if (values["scope-locked"] !== undefined) {
+      const next = { ...row, ...update };
+      const lock = writerScopeLock({ row: next, tickets: writerTickets(board, name, next), quote: values["scope-locked"],
+        source: values["ruling-source"], rulings: programRulings(orchDir), at });
+      if (lock !== row.scopeLock) update.scopeLock = lock;
+      else if (Object.keys(values).every((key) => ["scope-locked", "ruling-source", "now"].includes(key))) return 0;
+    }
+    if (values.base !== undefined) {
+      const root = worktree ?? row.worktree;
+      if (!root || !/^(?:[a-f0-9]{40}|(?:refs\/remotes\/)?[^/\s]+\/.+)$/i.test(values.base)) {
+        throw new Error('--base needs an orchestrator-verified remote ref or full base OID and a worktree');
+      }
+      update.trustedBase = (values.where ?? row.where) === 'remote'
+        ? { ref: values.base, oid: /^[a-f0-9]{40}$/i.test(values.base) ? values.base : null }
+        : { ref: values.base, oid: repositoryGit(root, ['rev-parse', '--verify', '--end-of-options', `${values.base}^{commit}`]) };
+      if (!update.trustedBase.oid) throw new Error('a remote writer needs --base <full OID>');
+    }
+    if (values.ready && (values.where ?? row.where) === 'remote') {
+      if (!/^[a-f0-9]{7,40}$/i.test(values.ready) || !(update.trustedBase ?? row.trustedBase)) {
+        throw new Error('a remote push-ready declaration needs a SHA and recorded full base OID');
+      }
+    } else if (values.ready && (worktree ?? row.worktree)) {
+      const root = worktree ?? row.worktree;
+      const git = (...args) => repositoryGit(root, args);
+      const ready = git('rev-parse', '--verify', '--end-of-options', `${values.ready}^{commit}`);
+      let published;
+      try { published = git('rev-parse', '@{upstream}'); } catch { published = null; }
+      const inherited = trustedBaseOid({ ...row, ...update }, git, published);
+      if (!inherited) throw new Error('Record a trusted base before declaring push-ready source');
+      let parent = false;
+      try { git('merge-base', '--is-ancestor', ready, inherited); parent = true; } catch { /* Not inherited. */ }
+      if (parent) {
+        throw new Error('trusted base commits are inherited, never writer push-ready declarations');
+      }
+    }
+    if (values.ready) {
+      const root = worktree ?? row.worktree;
+      const local = root && (values.where ?? row.where) !== "remote";
+      const full = local ? repositoryGit(root, ["rev-parse", "--verify", "--end-of-options", `${values.ready}^{commit}`]) : values.ready;
+      if (values.runs) update.releaseRuns = path.resolve(values.runs);
+      update.visualQa = readyVisualQa({ ...row, ...update, worktree: root }, full, values["visual-qa"], readHelpers(orchDir));
+    }
+    if (values.ready) update.readyHeads = [...new Set([...(row.readyHeads ?? []), row.ready, values.ready].filter(Boolean))];
+    if (values.status !== undefined) {
+      update.doneAt = values.status.trim().toUpperCase() === "DONE" ? (row.doneAt ?? at) : null;
+    }
+    const replacedPull = (update.pr !== undefined && String(update.pr) !== String(row.pr))
+      || (update.repo !== undefined && update.repo.toLowerCase() !== row.repo?.toLowerCase());
+    if (replacedPull) releaseTerminalHold(row);
+    if (replacedPull && row.mergeListed) delete row.mergeListed;
+    const moved = values.head !== undefined && values.head !== row.head;
+    board.writers[name] = { ...row, ...update, ...(values.deps === undefined ? {} : { deps: list(values.deps) }), ...(moved ? { headAt: at } : {}), updatedAt: at };
+    const logged = Object.entries(update).map(([key, value]) => {
+      if (key === "visualQa") return `visual QA ${value.required ? "covered" : "not required"} (${value.reason})`;
+      return key === "scopeLock" ? `scope locked for ${value.ticket}` : `${key} ${value}`;
+    });
+    write(orchDir, board, `${name}: ${logged.join(", ") || "touched"}`, at);
+    return 0;
+  }
+  if (action === "deliver") {
+    const to = list(values.to);
+    const kind = values.kind ?? "note";
+    if (to.length === 0 || !KINDS.has(kind)) {
+      throw new Error("deliver needs --to <a,b> and a --kind of ruling, checkpoint or note.");
+    }
+    const previous = board.deliveries[name];
+    const recipients = [...new Set([...(previous?.to ?? []), ...to])];
+    if (kind === "scope") assertScopeDeliveryAllowed(orchDir, board.writers, recipients);
+    if (kind === "ruling" && !values.reference) {
+      throw new Error("a ruling is saved once as a reference file (its screenshots beside it); pass --reference <file>.");
+    }
+    const versionRecord = existsSync(path.join(orchDir, "plugin-version.json"))
+      ? JSON.parse(readFileSync(path.join(orchDir, "plugin-version.json"), "utf8")) : null;
+    let brief = values.text ?? "";
+    if (values.reference && /\.(?:md|txt)$/i.test(values.reference)) {
+      const reference = path.isAbsolute(values.reference) ? values.reference : path.resolve(orchDir, values.reference);
+      if (existsSync(reference)) brief += `\n${readFileSync(reference, "utf8")}`;
+    }
+    const promptIssues = promptProblems(versionRecord, brief);
+    if (promptIssues.length) throw new Error(promptIssues.join("; "));
+    const scope = kind === "scope" ? scopeBase(board, to, values, previous) : {};
+    board.deliveries[name] = {
+      kind,
+      to: recipients,
+      told: previous?.told ?? {},
+      ...(values.reference ? { reference: values.reference } : {}),
+      ...(values.text?.trim() ? { text: values.text.trim() } : {}),
+      ...(values.head ? { head: values.head } : {}),
+      ...scope,
+      at,
+    };
+    write(orchDir, board, `${name} (${kind}) for ${to.join(", ")}`, at);
+    return 0;
+  }
+  const delivery = board.deliveries[name];
+  if (!delivery || !recipient || !delivery.to.includes(recipient)) {
+    throw new Error(`told needs a delivery and one of its recipients (${delivery ? delivery.to.join(", ") : "no such delivery"}).`);
+  }
+  delivery.told[recipient] = at;
+  write(orchDir, board, `${recipient} told ${name}`, at);
+  return 0;
+}
+
+if (isEntryPoint(import.meta.url)) {
+  try {
+    process.exit(await main(process.argv.slice(2)));
+  } catch (error) {
+    process.exit(failScript(error, 2));
+  }
+}

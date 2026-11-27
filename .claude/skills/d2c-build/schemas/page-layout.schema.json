@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://d2c.dev/ir/page-layout.schema.json",
+  "title": "d2c Page Layout (section composition)",
+  "description": "Composition spec the orchestrator writes at P-Merge to assemble section roots into one page. Each section keeps its own shallow layout.json; this file composes the section ROOTS only — sidestepping the deferred-empty contract at page level. Carries the page root's real direction/gap from the Figma page auto-layout (so multi-column / side-rail pages are not flattened into one column) plus the inter-section gaps that no single section can verify.",
+  "type": "object",
+  "required": ["schema_version", "root", "main_wrapper"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [1, 2],
+      "description": "Page-layout artifact schema version."
+    },
+    "root": {
+      "$ref": "#/definitions/root_region"
+    },
+    "inter_section_gaps": {
+      "type": "array",
+      "description": "Figma gaps between adjacent section roots, as token refs. The cross-section spacing no section verifies in isolation (P-Verify diffs these; PMERGE-SPACING-DRIFT on mismatch). Empty when the root gap covers all spacing uniformly.",
+      "items": { "$ref": "#/definitions/inter_gap" }
+    },
+    "chrome_regions": {
+      "type": "array",
+      "description": "chrome_id values (from partition-plan.chrome) rendered once at page level outside the in-flow section stack.",
+      "items": { "type": "string" }
+    },
+    "main_wrapper": {
+      "type": "object",
+      "required": ["tag"],
+      "properties": {
+        "tag": {
+          "type": "string",
+          "enum": ["main"],
+          "description": "The page's single semantic landmark. Section roots render inside this one <main> — sections never emit their own <main> (the leaf carve-out)."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "root_region": {
+      "type": "object",
+      "required": ["direction", "regions"],
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["row", "col", "wrap"],
+          "description": "The Figma page root's auto-layout direction. 'col' stacks sections by frame_origin.dy; 'row'/'wrap' orders by frame_origin.dx (Layer 2 checks the order matches)."
+        },
+        "gap": {
+          "type": ["string", "null"],
+          "description": "Uniform gap between section roots as a dotted token ref (resolves in design-tokens.json), or null when inter_section_gaps carries per-pair gaps."
+        },
+        "align": {
+          "type": "string",
+          "description": "Cross-axis alignment (start | center | end | stretch)."
+        },
+        "justify": {
+          "type": "string",
+          "description": "Main-axis distribution (start | center | end | between | around)."
+        },
+        "regions": {
+          "type": "array",
+          "description": "Ordered section_id list — the deterministic render order of section roots. Every entry must be a section_id in partition-plan.sections (Layer 2). No maxItems.",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "inter_gap": {
+      "type": "object",
+      "required": ["between", "gap"],
+      "properties": {
+        "between": {
+          "type": "array",
+          "description": "[section_id_a, section_id_b] — the adjacent pair this gap sits between.",
+          "items": { "type": "string" }
+        },
+        "gap": {
+          "type": "string",
+          "description": "Dotted token ref for the gap (resolves in design-tokens.json)."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

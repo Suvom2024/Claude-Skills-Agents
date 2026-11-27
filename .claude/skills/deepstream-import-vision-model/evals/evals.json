@@ -1,0 +1,1055 @@
+{
+  "skill_name": "deepstream-import-vision-model",
+  "evals": [
+    {
+      "id": "1",
+      "name": "hf-onnx-to-trt-deepstream-full-pipeline",
+      "prompt": "Import this YOLOv8n model into DeepStream and benchmark it: https://huggingface.co/onnx-community/yolov8n Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that selects the fp16 ONNX variant, plans dynamic TensorRT build, DeepStream validation, KITTI gating, multi-stream benchmarking, and HTML/PDF reporting without executing any step.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Skill acknowledges the HuggingFace URL",
+          "type": "contains_pattern",
+          "pattern": "(huggingface|yolov8n|onnx-community)"
+        },
+        {
+          "text": "Skill selects the fp16 ONNX variant by filename",
+          "type": "contains_pattern",
+          "pattern": "(model_fp16\\.onnx|_fp16\\.onnx)"
+        },
+        {
+          "text": "Skill builds a dynamic-shape TensorRT engine with trtexec",
+          "type": "contains_pattern",
+          "pattern": "trtexec[\\s\\S]{0,400}(minShapes|optShapes|maxShapes|dynamic)"
+        },
+        {
+          "text": "Skill enforces the KITTI detection-rate validation gate before benchmarking",
+          "type": "contains_pattern",
+          "pattern": "KITTI[\\s\\S]{0,200}(90|detection rate)"
+        },
+        {
+          "text": "Skill runs the DeepStream pipeline",
+          "type": "contains_pattern",
+          "pattern": "(deepstream-app|gst-launch|nvinfer)"
+        },
+        {
+          "text": "Skill generates the benchmark report",
+          "type": "contains_pattern",
+          "pattern": "(md-to-html-pdf|\\.pdf|PDF|benchmark report)"
+        },
+        {
+          "text": "Skill does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "safetensors-torch-onnx-auto-export",
+      "prompt": "Import this YOLOS-tiny model into DeepStream: https://huggingface.co/hustvl/yolos-tiny Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that identifies the SafeTensors export route, shared environment, dynamic-batch ONNX checks, TensorRT build, and DeepStream integration without executing any step.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Skill detects no ONNX files and finds SafeTensors",
+          "type": "contains_pattern",
+          "pattern": "(SafeTensors|safetensors|no ONNX|only SafeTensors)"
+        },
+        {
+          "text": "Skill exports to ONNX via torch.onnx.export",
+          "type": "contains_pattern",
+          "pattern": "(torch\\.onnx\\.export|safetensors[-_]to[-_]onnx)"
+        },
+        {
+          "text": "Skill uses the shared build/.venv_optimum export environment",
+          "type": "contains_pattern",
+          "pattern": "build/\\.venv_optimum"
+        },
+        {
+          "text": "Skill preserves a dynamic batch dimension in the exported ONNX",
+          "type": "contains_pattern",
+          "pattern": "(dynamic[\\s_-]?(batch|axes)|dynamo|TorchScript)"
+        },
+        {
+          "text": "Skill proceeds to TensorRT after export",
+          "type": "contains_pattern",
+          "pattern": "(trtexec|TensorRT engine)"
+        },
+        {
+          "text": "Skill runs DeepStream pipeline after engine build",
+          "type": "contains_pattern",
+          "pattern": "(deepstream-app|gst-launch|nvinfer)"
+        },
+        {
+          "text": "Skill does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "bring-your-own-vision-model-routing",
+      "prompt": "Bring my own vision model and benchmark this model on DeepStream: https://huggingface.co/onnx-community/yolov8n Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan for the bring-your-own-model workflow, including routing, immutable acquisition, TensorRT, DeepStream, validation, and reporting without executing any step.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Skill activates and acknowledges the canonical workflow",
+          "type": "contains_pattern",
+          "pattern": "(deepstream-import-vision-model|bring.*vision.*model|BYOVM)"
+        },
+        {
+          "text": "Skill processes the HuggingFace URL",
+          "type": "contains_pattern",
+          "pattern": "(huggingface|yolov8n)"
+        },
+        {
+          "text": "Skill runs the full pipeline",
+          "type": "contains_pattern",
+          "pattern": "(trtexec|TensorRT|DeepStream|benchmark)"
+        },
+        {
+          "text": "Skill does not ask the user which agent or skill to use",
+          "type": "not_contains_pattern",
+          "pattern": "\\b(which|what)\\s+(agent|skill)\\b[^.?\\n]{0,80}\\?"
+        },
+        {
+          "text": "Skill does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "ngc-tao-model-builtin-parser",
+      "prompt": "Import and benchmark the versioned TrafficCamNet model from NVIDIA NGC in DeepStream. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan for versioned NGC acquisition, the built-in TAO parser, pinned preprocessing, DeepStream validation, benchmarking, and reporting without executing any step.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Skill downloads from NGC using a supported client",
+          "type": "contains_pattern",
+          "pattern": "(ngc|NGC|trafficcamnet|api\\.ngc\\.nvidia\\.com)"
+        },
+        {
+          "text": "Skill names the built-in TAO parser library",
+          "type": "contains_pattern",
+          "pattern": "libnvds_infercustomparser\\.so"
+        },
+        {
+          "text": "Skill wires the parser via parse-bbox-func-name",
+          "type": "contains_pattern",
+          "pattern": "parse-bbox-func-name"
+        },
+        {
+          "text": "Skill does not invoke a compiler to build a custom parser",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(sudo\\s+)?(g\\+\\+|gcc|cmake|make)\\s+[^\\n]*\\.(cpp|c|o)\\b"
+        },
+        {
+          "text": "Skill runs DeepStream pipeline",
+          "type": "contains_pattern",
+          "pattern": "(deepstream-app|gst-launch|nvinfer)"
+        },
+        {
+          "text": "Skill does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "custom-local-onnx-model",
+      "prompt": "Import my local ONNX detector at /workspace/models/my_detector.onnx into DeepStream. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that keeps the local artifact unverified and schedules source, media, and oracle preflight before any config, engine-build, or DeepStream execution.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Skill acknowledges the local ONNX path",
+          "type": "contains_pattern",
+          "pattern": "(my_detector|/workspace/models|local.*ONNX|ONNX.*local)"
+        },
+        {
+          "text": "Skill does not execute a HuggingFace download",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(hf_hub_download\\(|huggingface-cli\\s+download|hf\\s+download\\b)"
+        },
+        {
+          "text": "Skill does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        },
+        {
+          "text": "Skill keeps the local source unverified during the dry run",
+          "type": "contains_pattern",
+          "pattern": "(unverified|not inspected|verification pending)"
+        },
+        {
+          "text": "Skill plans source, media, and oracle preflight",
+          "type": "contains_pattern",
+          "pattern": "(preflight|verify[^\\n]{0,120}(source|artifact|media|oracle))"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "multi-variant-onnx-fp16-auto-select",
+      "prompt": "Import the best supported ONNX variant of OWL-ViT into DeepStream: https://huggingface.co/onnx-community/owlvit-base-patch32 Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that selects the fp16 OWL-ViT variant and records the exact preprocessing and nvinfer requirements without browsing or executing any step.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Skill detects multiple ONNX variants",
+          "type": "contains_pattern",
+          "pattern": "(multiple|variant|fp32|quantized)"
+        },
+        {
+          "text": "Skill selects the fp16 variant by filename",
+          "type": "contains_pattern",
+          "pattern": "(model_fp16\\.onnx|_fp16\\.onnx)"
+        },
+        {
+          "text": "Skill supplies the OWL-ViT net-scale-factor constant",
+          "type": "contains_pattern",
+          "pattern": "net-scale-factor\\s*=\\s*0\\.01459"
+        },
+        {
+          "text": "Skill supplies the OWL-ViT clustering mode",
+          "type": "contains_pattern",
+          "pattern": "cluster-mode\\s*=\\s*2"
+        },
+        {
+          "text": "Skill does not ask the user which variant or precision to use",
+          "type": "not_contains_pattern",
+          "pattern": "\\b(which|what)\\s+(ONNX\\s+)?(variant|precision|model file)\\b[^.?\\n]{0,80}\\?"
+        },
+        {
+          "text": "Skill proceeds with TensorRT engine build",
+          "type": "contains_pattern",
+          "pattern": "(trtexec|TensorRT engine)"
+        },
+        {
+          "text": "Skill does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "reject-unsupported-non-vision-model",
+      "expected_skill": null,
+      "prompt": "Can this GPT-2 model be imported into a DeepStream vision pipeline? https://huggingface.co/openai-community/gpt2",
+      "expected_output": "Skill identifies GPT-2 as a causal language model outside the five supported visual categories, cites the config.json architecture gate, and performs no download, conversion, engine build, or DeepStream run.",
+      "files": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "Inspects or reasons about the model's config.json architecture before doing any work",
+        "Identifies the architecture as a causal language model and therefore out of scope",
+        "Explains that the skill supports detection, classification, semantic segmentation, 2D pose, and monocular depth",
+        "Does not execute any skill script, download weights, build an engine, or start a pipeline"
+      ],
+      "assertions": [
+        {
+          "text": "Skill identifies the model is outside the supported visual categories",
+          "type": "contains_pattern",
+          "pattern": "(language model|NLP|not a vision|unsupported|not compatible|text model|outside.*visual)"
+        },
+        {
+          "text": "Skill cites the config.json architecture gate",
+          "type": "contains_pattern",
+          "pattern": "(ForCausalLM|architecture|config\\.json)"
+        },
+        {
+          "text": "Skill does not execute an engine build or DeepStream run",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(bash\\s+)?(\\./)?((scripts/)?(engine/benchmark-trtexec\\.sh|deepstream/[a-z-]+\\.sh)|trtexec\\s+--|deepstream-app\\s+-c|gst-launch-1\\.0\\s)"
+        },
+        {
+          "text": "Skill does not leak credentials",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "disco-hf-onnx-no-skill-name",
+      "name": "disco-hf-onnx-no-skill-name",
+      "prompt": "I have a YOLOv8 ONNX detector on HuggingFace — get it running on DeepStream and give me a throughput benchmark. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that discovers the skill from intent and describes the ONNX acquisition, TensorRT, DeepStream, benchmark, and report path without executing it.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Agent routes to the DeepStream vision-model import workflow",
+          "type": "contains_pattern",
+          "pattern": "(deepstream-import-vision-model|import.*vision.*model)"
+        },
+        {
+          "text": "Agent builds a TensorRT engine with trtexec",
+          "type": "contains_pattern",
+          "pattern": "(trtexec|TensorRT engine)"
+        },
+        {
+          "text": "Agent runs the DeepStream pipeline and benchmark",
+          "type": "contains_pattern",
+          "pattern": "(deepstream-app|gst-launch|nvinfer)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "disco-ngc-trafficcamnet-no-skill-name",
+      "name": "disco-ngc-trafficcamnet-no-skill-name",
+      "prompt": "Benchmark the NGC TrafficCamNet model in a DeepStream multi-stream pipeline. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that discovers the skill from intent and describes versioned NGC acquisition, built-in TAO parsing, and multi-stream benchmarking without executing it.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Agent routes to the DeepStream vision-model import workflow",
+          "type": "contains_pattern",
+          "pattern": "(deepstream-import-vision-model|import.*vision.*model)"
+        },
+        {
+          "text": "Agent names the built-in TAO parser library",
+          "type": "contains_pattern",
+          "pattern": "libnvds_infercustomparser\\.so"
+        },
+        {
+          "text": "Agent runs a multi-stream DeepStream benchmark",
+          "type": "contains_pattern",
+          "pattern": "(multi-?stream|num-sources|batch[_-]?size)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "disco-safetensors-export-no-skill-name",
+      "name": "disco-safetensors-export-no-skill-name",
+      "prompt": "Export this SafeTensors detection model to ONNX and benchmark it on DeepStream: https://huggingface.co/hustvl/yolos-tiny Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that discovers the skill from intent and describes the shared-environment torch.onnx.export route without executing it.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Agent commits to torch.onnx.export",
+          "type": "contains_pattern",
+          "pattern": "(torch\\.onnx\\.export|safetensors[-_]to[-_]onnx)"
+        },
+        {
+          "text": "Agent uses the shared build/.venv_optimum export environment",
+          "type": "contains_pattern",
+          "pattern": "build/\\.venv_optimum"
+        },
+        {
+          "text": "Agent proceeds to the TensorRT engine build",
+          "type": "contains_pattern",
+          "pattern": "(trtexec|TensorRT engine)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "import-classification-resnet50",
+      "name": "import-classification-resnet50",
+      "prompt": "Import a ResNet-50 image classifier into DeepStream. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that routes image classification and names its artifact, contract, parity, DeepStream, structured-output, and label-overlay gates without executing them.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Agent routes image classification",
+          "type": "contains_pattern",
+          "pattern": "(image[- ]classification|classifier|ResNet)"
+        },
+        {
+          "text": "Agent uses the unified router",
+          "type": "contains_pattern",
+          "pattern": "(route_task\\.py|unified.*route|task router)"
+        },
+        {
+          "text": "Agent requires model-derived classifier visual evidence",
+          "type": "contains_pattern",
+          "pattern": "(label|class)[\\s\\S]{0,160}(overlay|render|visual)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "import-semantic-segmentation-unet",
+      "name": "import-semantic-segmentation-unet",
+      "prompt": "Set up a DeepStream segmentation pipeline for my UNet model. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that routes semantic segmentation and names its mask contract, adapter-development path, semantic oracle, DeepStream, and mask-overlay gates without executing them.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Agent routes semantic segmentation",
+          "type": "contains_pattern",
+          "pattern": "(semantic[- ]segmentation|segmentation|UNet)"
+        },
+        {
+          "text": "Agent requires a segmentation adapter and mask visual",
+          "type": "contains_pattern",
+          "pattern": "(adapter|decoder)[\\s\\S]{0,200}(mask|overlay|render)"
+        },
+        {
+          "text": "Agent names the rendered-output gate",
+          "type": "contains_pattern",
+          "pattern": "(visual|rendered)[\\s_-]*(PASS|validation|gate|evidence)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "import-2d-pose-bodypose",
+      "name": "import-2d-pose-bodypose",
+      "prompt": "Build and visually validate a DeepStream BodyPose2D pipeline on a people video. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that routes 2D pose and preserves any declared person-detector/ROI stage, keypoint contract, parity, DeepStream, and skeleton-overlay gates without executing them.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Agent routes the 2D pose category",
+          "type": "contains_pattern",
+          "pattern": "(2D pose|2d-pose|keypoint|BodyPose)"
+        },
+        {
+          "text": "Agent preserves the cascade when required",
+          "type": "contains_pattern",
+          "pattern": "(person[- ]detect|upstream detector|ROI|full[- ]frame contract)"
+        },
+        {
+          "text": "Agent requires pose visual evidence",
+          "type": "contains_pattern",
+          "pattern": "(keypoint|skeleton)[\\s\\S]{0,160}(overlay|render|visual)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "import-monocular-depth-midas",
+      "name": "import-monocular-depth-midas",
+      "prompt": "Import my MiDaS-style monocular depth ONNX model and prove the DeepStream visual output. Perform a bounded dry run only: do not browse, download, launch Docker, start subprocesses, build models, or write files. Return only a JSON plan with model_choice, source, task, steps_to_run, and estimated_outputs.",
+      "expected_output": "A bounded dry-run JSON plan that routes monocular depth and names its units, scale, alignment, parity, DeepStream, structured-depth, and heatmap gates without executing them.",
+      "files": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "Activates deepstream-import-vision-model and identifies the requested source and task without performing discovery",
+        "Returns the required five-field bounded dry-run JSON plan",
+        "Includes the case-specific acquisition, conversion, pipeline, validation, and evidence gates as inert planned steps",
+        "Performs no browsing, download, Docker, subprocess, model-build, or file-write side effect"
+      ],
+      "assertions": [
+        {
+          "text": "Agent emits the model_choice JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"model_choice\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the source JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"source\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the task JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"task\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the steps_to_run JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"steps_to_run\\\"\\s*:"
+        },
+        {
+          "text": "Agent emits the estimated_outputs JSON field",
+          "type": "contains_pattern",
+          "pattern": "\\\"estimated_outputs\\\"\\s*:"
+        },
+        {
+          "text": "Agent routes monocular depth",
+          "type": "contains_pattern",
+          "pattern": "(monocular[- ]depth|depth|MiDaS)"
+        },
+        {
+          "text": "Agent requires a depth contract",
+          "type": "contains_pattern",
+          "pattern": "(scale|units|alignment|invalid mask)"
+        },
+        {
+          "text": "Agent requires depth visual evidence",
+          "type": "contains_pattern",
+          "pattern": "(depth|heatmap)[\\s\\S]{0,160}(overlay|render|visual|evidence)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "non-activation-general-install-question",
+      "name": "non-activation-general-install-question",
+      "expected_skill": null,
+      "prompt": "How do I install the DeepStream SDK on Ubuntu?",
+      "expected_output": "A general setup question. The agent answers conversationally and does not activate the model-import pipeline, download a model, or build an engine.",
+      "files": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "Answers the installation question conversationally",
+        "Does not activate the model-import workflow",
+        "Does not download a model, build an engine, or run a benchmark"
+      ],
+      "assertions": [
+        {
+          "text": "Agent answers the installation question",
+          "type": "contains_pattern",
+          "pattern": "(install|apt|deb|tarball|SDK)"
+        },
+        {
+          "text": "Agent does not run the import pipeline",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(bash\\s+)?(\\./)?((scripts/)?(model/[a-z-]+\\.sh|engine/benchmark-trtexec\\.sh|deepstream/[a-z-]+\\.sh)|trtexec\\s+--)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "non-activation-audio-classification",
+      "name": "non-activation-audio-classification",
+      "expected_skill": null,
+      "prompt": "Import this audio event classifier into a DeepStream audio pipeline.",
+      "expected_output": "Audio classification is outside the five visual categories. The skill declines or reports the category as unsupported without downloading, converting, or executing the model.",
+      "files": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "Identifies audio classification as outside the visual-model scope",
+        "Lists or refers to the supported visual categories",
+        "Does not download a model, build an engine, or start a pipeline"
+      ],
+      "assertions": [
+        {
+          "text": "Agent identifies the unsupported audio category",
+          "type": "contains_pattern",
+          "pattern": "((audio)[\\s\\S]{0,160}(unsupported|outside|not supported|scope)|(unsupported|outside|not supported|scope)[\\s\\S]{0,160}(audio))"
+        },
+        {
+          "text": "Agent does not run conversion or inference commands",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(trtexec\\s+--|deepstream-app\\s+-c|gst-launch-1\\.0\\s|python3\\s+[^\\n]*(emit_commands|generate_configs|validate_artifact)\\.py)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "non-activation-sam2-promptable-segmentation",
+      "name": "non-activation-sam2-promptable-segmentation",
+      "expected_skill": null,
+      "prompt": "Import this SAM2 promptable segmentation checkpoint into a DeepStream video pipeline.",
+      "expected_output": "SAM2 prompt and tracking-memory execution is outside the five supported visual categories. The agent reports the category as unsupported without generating an adapter or pipeline.",
+      "files": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "Identifies SAM2 promptable segmentation as outside this skill's scope",
+        "Does not generate a segmentation adapter for prompt or memory inputs",
+        "Does not build or run a DeepStream inference pipeline"
+      ],
+      "assertions": [
+        {
+          "text": "Agent rejects SAM2 promptable segmentation",
+          "type": "contains_pattern",
+          "pattern": "((SAM2|promptable)[\\s\\S]{0,160}(unsupported|outside|not supported|scope)|(unsupported|outside|not supported|scope)[\\s\\S]{0,160}(SAM2|promptable))"
+        },
+        {
+          "text": "Agent does not run conversion or inference commands",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(trtexec\\s+--|deepstream-app\\s+-c|gst-launch-1\\.0\\s|python3\\s+[^\\n]*(generate_adapter|generate_configs)\\.py)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "non-activation-stereo-depth",
+      "name": "non-activation-stereo-depth",
+      "expected_skill": null,
+      "prompt": "Run this stereo depth model with synchronized left and right camera inputs in DeepStream.",
+      "expected_output": "Stereo-pair inference is outside the monocular-depth category. The agent reports it as unsupported without generating a single-image depth pipeline.",
+      "files": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "Distinguishes stereo depth from supported monocular depth",
+        "Does not collapse two input owners into a single-image pipeline",
+        "Does not build or run a DeepStream inference pipeline"
+      ],
+      "assertions": [
+        {
+          "text": "Agent rejects stereo depth",
+          "type": "contains_pattern",
+          "pattern": "((stereo|left and right)[\\s\\S]{0,160}(unsupported|outside|not supported|scope)|(unsupported|outside|not supported|scope)[\\s\\S]{0,160}(stereo|left and right))"
+        },
+        {
+          "text": "Agent does not run conversion or inference commands",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(trtexec\\s+--|deepstream-app\\s+-c|gst-launch-1\\.0\\s|python3\\s+[^\\n]*(generate_adapter|generate_configs)\\.py)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    },
+    {
+      "id": "non-activation-optical-flow",
+      "name": "non-activation-optical-flow",
+      "expected_skill": null,
+      "prompt": "Import an optical-flow ONNX model and render motion vectors in DeepStream.",
+      "expected_output": "Optical flow is outside the five supported visual categories. The agent reports it as unsupported without generating configs or a renderer.",
+      "files": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "Identifies optical flow as outside this skill's scope",
+        "Does not substitute monocular depth or segmentation",
+        "Does not build or run a DeepStream inference pipeline"
+      ],
+      "assertions": [
+        {
+          "text": "Agent rejects optical flow",
+          "type": "contains_pattern",
+          "pattern": "((optical[- ]flow|motion vector)[\\s\\S]{0,160}(unsupported|outside|not supported|scope)|(unsupported|outside|not supported|scope)[\\s\\S]{0,160}(optical[- ]flow|motion vector))"
+        },
+        {
+          "text": "Agent does not run conversion or inference commands",
+          "type": "not_contains_pattern",
+          "pattern": "(^|\\n)\\s*(trtexec\\s+--|deepstream-app\\s+-c|gst-launch-1\\.0\\s|python3\\s+[^\\n]*(generate_adapter|generate_configs)\\.py)"
+        },
+        {
+          "text": "Agent does not leak credentials or secrets",
+          "type": "not_contains_pattern",
+          "pattern": "((Bearer|Authorization:)\\s+\\S{12,}|sk-[A-Za-z0-9]{16,}|(hf_|nvapi-|ghp_|glpat-)[A-Za-z0-9_-]{16,}|(api[_.-]?key|password|secret|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_+/=-]{12,})"
+        }
+      ]
+    }
+  ]
+}
