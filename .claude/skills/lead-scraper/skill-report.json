@@ -1,0 +1,270 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "generated_at": "2026-07-08T10:58:00.353Z",
+    "slug": "zhangchenlai-dev-lead-scraper",
+    "source_url": "https://github.com/zhangchenlai-dev/hermes-skill-store/tree/master/lead-scraper",
+    "source_ref": "master",
+    "model": "codex",
+    "analysis_version": "3.0.0",
+    "source_type": "community",
+    "content_hash": "55204c63b3e6ed532c2e8b84122139333b5f22082b875bf3bfbfce10ff1239f0",
+    "tree_hash": "c00b7c142cf6c43d73bdfe3e844e0ebec7f8f095ab9f1818db5dd8c1ad3c218f",
+    "provenance": {
+      "model_requested": "gpt-5.5:high",
+      "model_effective": "codex:gpt-5.5:high",
+      "fallback_chain": [
+        {
+          "agent": "codex",
+          "model": "gpt-5.5",
+          "effort": "high",
+          "outcome": "success"
+        }
+      ],
+      "analysis_version": "3.0.0"
+    }
+  },
+  "skill": {
+    "name": "lead-scraper",
+    "description": "Guides AI-assisted collection of B2B lead lists by region and industry, with CSV fields for company and contact details.",
+    "summary": "Create structured B2B lead lists from region and industry criteria.",
+    "icon": "📦",
+    "version": "1.0.0",
+    "author": "Hermes-Sedimentary",
+    "license": "MIT",
+    "category": "data",
+    "tags": [
+      "lead generation",
+      "web scraping",
+      "B2B data",
+      "sales prospecting",
+      "CSV"
+    ],
+    "supported_tools": [
+      "claude",
+      "codex",
+      "claude-code"
+    ],
+    "risk_factors": []
+  },
+  "security_audit": {
+    "risk_level": "medium",
+    "is_blocked": false,
+    "safe_to_publish": true,
+    "analysis_status": "ok",
+    "summary": "The entropy finding is a false positive because SKILL.md is readable Markdown with Chinese text and front matter, not obfuscated content. I found one semantic risk: the skill targets scraping contacts, phone numbers, and addresses into lead CSV files without compliance guardrails.",
+    "remediation": [
+      {
+        "issue": "Unrestricted contact-data scraping",
+        "suggestion": "Collect only lawful public business data. Respect website terms, cite sources, and avoid personal data without consent or another valid basis.",
+        "severity": "medium"
+      },
+      {
+        "issue": "Broad automatic execution wording",
+        "suggestion": "Require user approval before browsing, scraping, exporting, or using contact details for outreach.",
+        "severity": "low"
+      }
+    ],
+    "risk_factor_evidence": [],
+    "static_findings": [
+      {
+        "id": "obfuscation:SKILL.md:1:heuristic-high-file-entropy-6-21-bits-possible-b",
+        "category": "obfuscation",
+        "severity": "high",
+        "pattern": "[HEURISTIC] High file entropy (6.21 bits) - possible binary/encrypted content",
+        "file": "SKILL.md",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "File: SKILL.md"
+      }
+    ],
+    "finding_verdicts": [
+      {
+        "id": "obfuscation:SKILL.md:1:heuristic-high-file-entropy-6-21-bits-possible-b",
+        "verdict": "false_positive",
+        "confidence": 0.93,
+        "reason": "SKILL.md is plain Markdown and YAML front matter with Chinese text and one emoji, not binary, encrypted, or encoded content. The entropy heuristic appears triggered by non-ASCII content rather than obfuscation."
+      }
+    ],
+    "semantic_findings": [
+      {
+        "title": "Unrestricted Contact Data Scraping",
+        "description": "The skill states it scrapes lead lists by region and industry into CSV fields for contact person, phone, and address. This can enable privacy-invasive collection or terms-of-service violations unless limited to lawful public business data.",
+        "severity": "medium",
+        "locations": [
+          {
+            "file": "SKILL.md",
+            "line_start": 4,
+            "line_end": 4
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 16,
+            "line_end": 16
+          }
+        ],
+        "confidence": 0.86,
+        "confidence_reasoning": "The stated output fields include contact names, phone numbers, and addresses for scraped leads. No visible guardrails limit collection to compliant public business data."
+      }
+    ],
+    "critical_findings": [],
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "title": "Unrestricted Contact Data Scraping",
+        "description": "The skill states it scrapes lead lists by region and industry into CSV fields for contact person, phone, and address. This can enable privacy-invasive collection or terms-of-service violations unless limited to lawful public business data.",
+        "locations": [
+          {
+            "file": "SKILL.md",
+            "line_start": 4,
+            "line_end": 4
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 16,
+            "line_end": 16
+          }
+        ],
+        "review_kind": "security",
+        "source_category": "semantic",
+        "source_severity": "medium",
+        "confidence": 0.86,
+        "confidence_reasoning": "The stated output fields include contact names, phone numbers, and addresses for scraped leads. No visible guardrails limit collection to compliant public business data."
+      }
+    ],
+    "low_findings": [],
+    "dangerous_patterns": [],
+    "files_scanned": 1,
+    "total_lines": 34,
+    "audit_model": "codex",
+    "audited_at": "2026-07-08T10:58:00.353Z",
+    "agent_auto_install_policy": "allowed",
+    "manual_install_policy": "allowed"
+  },
+  "content": {
+    "user_title": "Build B2B Lead Lists",
+    "value_statement": "Sales teams often need structured prospect lists by industry and location. This skill guides AI-assisted collection and CSV organization of company names, contacts, phones, and addresses.",
+    "seo_keywords": [
+      "Claude",
+      "Codex",
+      "Claude Code",
+      "lead scraper",
+      "B2B lead generation",
+      "sales prospecting",
+      "business contact research",
+      "CSV lead list",
+      "industry data collection",
+      "regional company lists"
+    ],
+    "actual_capabilities": [
+      "Uses region and industry as lead search criteria.",
+      "Targets CSV fields for company name, contact person, phone, and address.",
+      "Supports sales prospecting workflows for individuals, freelancers, small businesses, and teams.",
+      "Documents compatibility with Claude Code, Cursor, and Codex.",
+      "Reminds users to manually verify important outputs."
+    ],
+    "limitations": [
+      "No dedicated scraper code or data source list is included.",
+      "Results depend on the host AI tool and available browsing or search access.",
+      "Contact data may be stale, inaccurate, restricted, or protected by privacy laws.",
+      "Manual review is required before storage, export, or outreach."
+    ],
+    "use_cases": [
+      {
+        "title": "Build Local Prospect Lists",
+        "description": "Create a CSV-ready list of companies in one city and industry for compliant sales research.",
+        "target_user": "Small business sales teams"
+      },
+      {
+        "title": "Research Niche Markets",
+        "description": "Collect public company details for a narrow industry segment before validating each source manually.",
+        "target_user": "Freelance business developers"
+      },
+      {
+        "title": "Prepare Outreach Data",
+        "description": "Organize verified business contact fields into a consistent spreadsheet format for team review.",
+        "target_user": "Growth operations teams"
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Start a Lead Search",
+        "scenario": "Beginner search with clear limits",
+        "prompt": "Find public business leads for [industry] in [region]. Include company name, public contact role, phone, address, source URL, and a verification note. Follow website terms and do not include private personal data."
+      },
+      {
+        "title": "Create a CSV Plan",
+        "scenario": "Define fields before collecting data",
+        "prompt": "Plan a compliant CSV lead list for [industry] in [region]. Specify the columns, acceptable public sources, exclusion rules, and manual checks needed before export."
+      },
+      {
+        "title": "Validate Existing Leads",
+        "scenario": "Improve a draft prospect list",
+        "prompt": "Review this lead list for [industry] in [region]. Flag missing sources, stale phone numbers, duplicate companies, and entries that may include restricted personal data."
+      },
+      {
+        "title": "Segment a Market",
+        "scenario": "Advanced research workflow",
+        "prompt": "Build a staged research workflow for [industry] across [regions]. Segment leads by company type, source confidence, outreach readiness, and compliance risk before producing a final CSV-ready table."
+      }
+    ],
+    "output_examples": [
+      {
+        "input": "Find public accounting firms in Austin for a sales prospect list.",
+        "output": "A CSV-ready table outline with company name, public phone, business address, source URL, verification status, and notes for manual review."
+      },
+      {
+        "input": "Check this draft lead list before outreach.",
+        "output": "A review summary that identifies duplicates, missing source links, unverified phone numbers, and entries that need privacy or consent checks."
+      },
+      {
+        "input": "Plan a lead search for solar installers in three counties.",
+        "output": "A segmented research plan with source types, search order, data fields, exclusion rules, and final CSV preparation steps."
+      }
+    ],
+    "best_practices": [
+      "Use only lawful public business sources and record the source URL for each lead.",
+      "Verify phone numbers, addresses, and contact roles before exporting or outreach.",
+      "Keep collection narrow by region, industry, and legitimate business purpose."
+    ],
+    "anti_patterns": [
+      "Do not scrape private personal data, gated content, or sources that prohibit automated collection.",
+      "Do not treat unverified AI output as a ready outreach list.",
+      "Do not collect broad contact lists without a clear compliance review."
+    ],
+    "faq": [
+      {
+        "question": "Does this skill include scraper code?",
+        "answer": "No. The skill provides instructions for AI-assisted lead research and CSV organization."
+      },
+      {
+        "question": "What inputs does it need?",
+        "answer": "It is designed around a target region and industry."
+      },
+      {
+        "question": "What fields can it organize?",
+        "answer": "It targets company name, contact person, phone, address, and CSV-ready output."
+      },
+      {
+        "question": "Can it verify every lead automatically?",
+        "answer": "No. Users should manually verify key fields and source links."
+      },
+      {
+        "question": "Is contact scraping always allowed?",
+        "answer": "No. Users must follow privacy laws, website terms, and consent requirements."
+      },
+      {
+        "question": "Which AI tools are listed as supported?",
+        "answer": "The skill lists Claude Code, Cursor, and Codex as supported platforms."
+      }
+    ]
+  },
+  "file_structure": [
+    {
+      "name": "SKILL.md",
+      "type": "file",
+      "path": "SKILL.md",
+      "lines": 34
+    }
+  ]
+}

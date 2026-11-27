@@ -1,0 +1,40 @@
+/* 设计令牌：每款游戏的视觉真源。⑤ 阶段从参考截图提取后全部改到这里，
+   组件里只用 var()，不写死颜色/圆角/阴影（含 JSX 内联 style——字面量颜色换主题必炸）。以下为占位值。
+   多主题：默认主题写 :root；备选主题在本文件末尾加 [data-theme="<name>"] { ... }
+   覆盖同名变量，settings 里切 document.documentElement.dataset.theme 并持久化。 */
+:root {
+  /* 色板 */
+  --bg: #f4f1fb;
+  --surface: #ffffff;
+  --ink: #2a2440;
+  --ink-soft: #6f6890;
+  --accent: #6c4fd8;
+  --accent-soft: #e8e1fb;
+  --accent-ink: #ffffff;
+  --danger: #e05a5a;
+  --line: #d9d2ef;
+
+  /* 结构色与文字色分离：描边/硬阴影用 --edge、小控件底色用 --chip。
+     暗色主题里文字（--ink）变浅时，--edge 必须保持深色，否则满屏白粗边 */
+  --edge: #2a2440;
+  --chip: #ffffff;
+
+  /* 形状 */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --stroke: 2px;
+
+  /* 硬阴影：卡通质感来自位移阴影而非模糊 */
+  --shadow-card: 0 6px 0 rgba(42, 36, 64, 0.12);
+  --shadow-press: 0 2px 0 rgba(42, 36, 64, 0.12);
+
+  /* 字体 */
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+
+  /* 动效 */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-quick: 120ms;
+  --dur-base: 220ms;
+}

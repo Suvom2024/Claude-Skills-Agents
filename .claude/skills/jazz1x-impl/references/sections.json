@@ -1,0 +1,49 @@
+{
+  "_comment": "Required sections by type. Shared for template generation and quality verification.",
+  "failure": {
+    "required_sections": ["Surface Symptom", "Root Cause", "Resolution Process", "Generalized Pattern"],
+    "template": [
+      "## Surface Symptom\n",
+      "## Root Cause\n",
+      "## Resolution Process\n",
+      "## Generalized Pattern\n"
+    ]
+  },
+  "pattern": {
+    "required_sections": ["Applicable Situation", "Approach", "Why It Works", "Scope and Limitations"],
+    "template": [
+      "## Applicable Situation (Prerequisites)\n",
+      "## Approach\n",
+      "## Why It Works\n",
+      "## Scope and Limitations\n"
+    ]
+  },
+  "guardrail": {
+    "required_sections": ["Rule", "Reason"],
+    "template": [
+      "## Rule\n",
+      "## Reason\n",
+      "## Consequences of Violation\n",
+      "## Exception Conditions\n"
+    ]
+  },
+  "snippet": {
+    "required_sections": [],
+    "required_patterns": ["```"],
+    "template": [
+      "## Purpose\n",
+      "## Code\n",
+      "```\n```\n",
+      "## Usage Example\n"
+    ]
+  },
+  "decision": {
+    "required_sections": ["Decision", "Selection Rationale"],
+    "template": [
+      "## Decision\n",
+      "## Considered Alternatives\n",
+      "## Selection Rationale\n",
+      "## Validity Conditions (Context in which this decision may change)\n"
+    ]
+  }
+}

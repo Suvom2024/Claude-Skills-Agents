@@ -1,0 +1,4 @@
+interface:
+  display_name: "生成式读书教练"
+  short_description: "先确定阅读路线，再用原文锚点、费曼输出和即时反馈带读非小说"
+  default_prompt: "使用 $generative-book-learning 先按我的目标确定这本非小说的阅读路线，再带我逐课学习并即时纠偏。"

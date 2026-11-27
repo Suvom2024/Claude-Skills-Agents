@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: Weekly Brief
+  short_description: Last week vs the week before, top movers, one action
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

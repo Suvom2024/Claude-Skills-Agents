@@ -1,0 +1,95 @@
+@import './tokens.css';
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  /* 游戏界面禁用双击缩放与长按选择 */
+  touch-action: manipulation;
+  user-select: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* reset 清掉了浏览器默认焦点样式，这里补回可见焦点（键盘可达性硬要求） */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 屏幕容器：clamp 响应式，移动优先。
+   index.html 开了 viewport-fit=cover，必须用 env() 让内容避开刘海/圆角/home 条。
+   锁死一屏（100dvh + clip），页面永不出滚动条；超出一屏的内容放 .page-body 内部滚动 */
+.screen {
+  width: min(100%, 860px);
+  height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px);
+  padding-top: max(clamp(16px, 4vw, 40px), env(safe-area-inset-top));
+  padding-bottom: max(clamp(16px, 4vw, 40px), env(safe-area-inset-bottom));
+  padding-left: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left));
+  padding-right: max(clamp(16px, 4vw, 40px), env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+
+/* 长内容（关卡列表、玩法说明等）的内部滚动区：header 钉住，只有这里滚 */
+.page-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+/* 棋盘容器：占据屏内剩余高度，棋盘尺寸用容器查询取 min(100cqw, 100cqh)，
+   保证任意窗口高度下整板入屏（禁止 calc(100dvh - 估算值) 这类硬编码预算） */
+.board-wrap {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 系统减少动态设置下，杀掉一切动画/过渡（juice 的无障碍红线） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

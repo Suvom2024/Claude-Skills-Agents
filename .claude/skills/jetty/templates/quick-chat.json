@@ -1,0 +1,15 @@
+{
+  "init_params": {
+    "prompt": "Hello!",
+    "model": "gpt-5.6-terra"
+  },
+  "step_configs": {
+    "chat": {
+      "activity": "litellm_chat",
+      "model_path": "init_params.model",
+      "prompt_path": "init_params.prompt",
+      "temperature": 0.7
+    }
+  },
+  "steps": ["chat"]
+}

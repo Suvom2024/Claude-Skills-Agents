@@ -1,0 +1,13 @@
+Supplier_ID,Supplier_Name,Country,Category,Annual_Spend_CAD,OTD_Pct,Avg_Lead_Time_Wks,Lead_Time_Variability_Wks,POs_Last_12M,Late_Deliveries,Quality_PPM,Sole_Source_Flag,Financial_Risk,Risk_Score,Risk_Rating
+SUP-001,Copeland Emerson,USA,Compressors,8400000,71,16,4.2,48,14,850,Y,MEDIUM,88,HIGH
+SUP-002,Danfoss Canada,Denmark,Compressors,5600000,84,14,2.8,36,6,320,N,LOW,52,MEDIUM
+SUP-003,Tecumseh Products,Canada,Compressors,2800000,68,18,5.5,22,7,1200,N,HIGH,91,HIGH
+SUP-004,ArcelorMittal,Canada,Sheet Metal,4200000,92,5,1.1,180,14,180,N,LOW,28,LOW
+SUP-005,Russel Metals,Canada,Sheet Metal,2400000,89,4,0.9,120,13,220,N,LOW,31,LOW
+SUP-006,Wieland Metals,Germany,Coil Stock,2100000,87,6,1.4,96,12,190,N,LOW,35,LOW
+SUP-007,Siemens Building Tech,Germany,Controls,3200000,79,14,3.1,42,9,450,N,LOW,61,MEDIUM
+SUP-008,Honeywell Canada,USA,Controls,2400000,83,12,2.4,38,6,380,N,LOW,48,MEDIUM
+SUP-009,Johnson Controls,USA,Controls,1800000,76,16,4.8,28,7,620,Y,MEDIUM,72,HIGH
+SUP-010,Baldor Electric,USA,Motors,2100000,88,8,1.8,54,6,280,N,LOW,38,LOW
+SUP-011,Nidec Motor Corp,Japan,EC Motors,1900000,74,10,3.9,44,11,520,Y,HIGH,85,HIGH
+SUP-012,Camfil Canada,Canada,Filters,1200000,95,3,0.6,240,12,90,N,LOW,18,LOW

@@ -1,0 +1,7 @@
+interface:
+  display_name: "ClearSpeech"
+  short_description: "Clarify fragmented input before acting"
+  default_prompt: "Use $clearspeech to rewrite my message clearly before you respond."
+
+policy:
+  allow_implicit_invocation: true

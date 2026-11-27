@@ -1,0 +1,41 @@
+# gyoz.ai
+
+> domain: gyoz.ai
+
+AI browser copilot platform with extension downloads, recipe directory, demo sites, documentation, and user authentication.
+
+## Routes
+
+- [Home](/): Landing page with hero section, feature highlights, and call-to-action
+- [Recipes](/recipes): Browse and search community-contributed recipes for popular websites
+- [Docs - Extension](/docs/extension): Guide for installing and configuring the gyoza browser extension
+- [Docs - Recipes](/docs/recipes): Guide for writing and publishing recipes in llms.txt format
+- [Docs - Actions](/docs/actions): Reference for all action types the AI can perform (navigate, click, execute-js, etc.)
+- [Sign In](/signin): OAuth sign-in page with Google, GitHub, Discord, Apple, and Twitter providers
+- [Terms](/terms): Terms of service
+- [Privacy](/privacy): Privacy policy
+- [Ginko Demo](/demos/ginko): Japanese banking demo site
+- [FreshCart Demo](/demos/grocery): Online grocery store demo site
+
+## UI Elements
+
+- `a[href='/recipes']` link "Recipes" in navbar on /
+- `a[href='/docs/extension']` link "Docs" in navbar on /
+- `a[href='/signin']` link "Sign In" in navbar on /
+- `a[href*='chrome.google.com/webstore']` link "Add to Chrome" on /
+- `a[href*='addons.mozilla.org']` link "Add to Firefox" on /
+- `#recipe-search` input "Search recipes" on /recipes
+- `.recipe-card a` link "Recipe card" on /recipes (multiple)
+- `a[href='/demos/ginko']` link "Ginko Bank Demo" on /
+- `a[href='/demos/grocery']` link "FreshCart Demo" on /
+
+## Page Descriptions
+
+- /: Landing page. Hero section with tagline, browser extension download buttons (Chrome, Firefox), feature cards explaining what gyoza does, demo site links, and footer with company info.
+- /recipes: Recipe directory. Searchable grid of community recipes. Each card shows site name, domain, description, download count, and rating. Users can search by name or domain.
+- /docs/extension: Extension setup guide. Step-by-step instructions for installing the browser extension, configuring API keys (BYOK mode), and importing recipes.
+- /docs/recipes: Recipe writing guide. Explains the llms.txt format with examples, best practices for CSS selectors, and how to test and publish recipes.
+- /docs/actions: Actions reference. Documents all seven action types (navigate, click, execute-js, show-message, highlight-ui, fetch, clarify) with fields and usage examples.
+- /signin: Sign-in page. Shows OAuth provider buttons for Google, GitHub, Discord, Apple, and Twitter. Used for managed mode and recipe publishing.
+- /demos/ginko: Interactive Japanese banking demo. Fully functional demo site used to showcase gyoza capabilities with a non-English interface.
+- /demos/grocery: Interactive grocery store demo. Fully functional e-commerce demo with product browsing, cart management, and checkout flow.

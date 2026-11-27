@@ -1,0 +1,233 @@
+{
+  "_comment": "L0 Contract — 전체 시스템의 데이터 계약. 모든 레이어는 이 스키마를 준수한다.",
+
+  "frontmatter": {
+    "_comment": "자산 마크다운 파일의 YAML frontmatter 필드 정의",
+    "required": {
+      "type": {
+        "enum": ["failure", "pattern", "guardrail", "snippet", "decision", "compressed"],
+        "description": "자산 유형"
+      },
+      "date": {
+        "format": "YYYY-MM-DD",
+        "description": "기록 일자"
+      },
+      "tags": {
+        "format": "[\"tag1\", \"tag2\"]",
+        "description": "검색·그룹화용 태그. 소문자 kebab-case, 3~5개 권장"
+      }
+    },
+    "optional": {
+      "context": {
+        "type": "string",
+        "description": "기록 배경 (검색성 향상)"
+      },
+      "scope": {
+        "enum": ["generic", "project", "team"],
+        "default": "generic",
+        "description": "적용 범위. generic=범용, project=프로젝트한정, team=팀한정"
+      },
+      "stability": {
+        "type": "integer",
+        "default": 1,
+        "applies_to": ["pattern", "snippet"],
+        "description": "재사용 횟수 기반 안정도. 3 이상이면 스킬화 후보"
+      },
+      "resolved": {
+        "type": "boolean",
+        "applies_to": ["failure"],
+        "description": "해결 여부"
+      },
+      "level": {
+        "enum": ["soft", "hard"],
+        "applies_to": ["guardrail"],
+        "description": "규칙 강도"
+      },
+      "confidence": {
+        "enum": ["low", "medium", "high"],
+        "applies_to": ["decision"],
+        "description": "결정 확신도"
+      },
+      "summarized": {
+        "type": "boolean",
+        "applies_to": ["compressed"],
+        "description": "Claude 요약 완료 여부"
+      },
+      "source_session": {
+        "type": "string",
+        "description": "기록한 세션 ID"
+      },
+      "environment": {
+        "type": "string",
+        "description": "기록 환경"
+      },
+      "localized_from": {
+        "type": "string",
+        "description": "localize 원본 파일명 (localize-asset.sh가 설정)"
+      },
+      "abstracted_from": {
+        "type": "string",
+        "description": "abstract 원본 파일명 (abstract-asset.sh가 설정)"
+      }
+    }
+  },
+
+  "asset_record": {
+    "_comment": "harnish-assets.jsonl 각 레코드의 필드 정의. v0.0.2부터 3개 필드 필수.",
+    "required": {
+      "schema_version": {
+        "format": "X.Y.Z",
+        "default": "0.0.2",
+        "description": "레코드가 따르는 스키마 버전. 향후 마이그레이션 판별용."
+      },
+      "last_accessed_at": {
+        "format": "YYYY-MM-DDTHH:MM:SSZ",
+        "default_on_migration": "기존 레코드의 .date 값 (created_at 역할)",
+        "description": "마지막 조회 시각. query-assets.sh가 갱신."
+      },
+      "access_count": {
+        "type": "integer",
+        "default": 0,
+        "description": "조회 횟수 누적. purge 정책의 min_access_count 판정에 사용."
+      }
+    }
+  },
+
+  "storage": {
+    "_comment": "JSONL 기반 단일 파일 저장. .meta/index.json 불필요.",
+    "asset_file": {
+      "path": ".harnish/harnish-assets.jsonl",
+      "description": "모든 자산을 1줄=1레코드로 저장하는 JSONL 파일 (Tier 1 episodic memory). v0.0.4까지는 harnish-rag.jsonl이었음 — init-assets.sh가 자동 마이그레이션."
+    },
+    "work_file": {
+      "path": ".harnish/harnish-current-work.json",
+      "description": "ralph 루프 작업 좌표 (세션 앵커)"
+    },
+    "thresholds": {
+      "compression_trigger": 5,
+      "skillification_stability": 3,
+      "guardrail_consolidation": 3
+    },
+    "mutators": [
+      "init-assets.sh (생성)",
+      "record-asset.sh (JSONL append)",
+      "compress-assets.sh (compressed:true 마킹 + 요약 append)",
+      "check-thresholds.sh (태그별 카운트 집계)"
+    ]
+  },
+
+  "hook_io": {
+    "_comment": "detect-asset.sh의 stdin/stdout 계약",
+    "input": {
+      "source": "Claude Code hook system (PostToolUse, PostToolUseFailure, Stop)",
+      "format": "JSON via stdin",
+      "fields": {
+        "hook_event_name": "PostToolUse | PostToolUseFailure | Stop | SessionEnd",
+        "tool_name": "Bash | Edit | Write | NotebookEdit | ...",
+        "session_id": "string",
+        "tool_output": "string (PostToolUseFailure의 에러 메시지)",
+        "tool_input": "object (선택적)"
+      }
+    },
+    "output": {
+      "format": "JSON via stdout (없으면 빈 출력)",
+      "schema": {
+        "hookSpecificOutput": {
+          "hookEventName": "string",
+          "additionalContext": "string ([asset-recorder] 프리픽스)"
+        }
+      }
+    }
+  },
+
+  "script_io": {
+    "_comment": "각 스크립트의 I/O 계약 요약",
+    "common_args": {
+      "--base-dir": "자산 루트 경로 (기본: 환경변수 또는 상대경로 해석)"
+    },
+    "record-asset.sh": {
+      "input": "--type, --tags, --title, --body|--body-file, [--scope, --context, --session-id, --stdin, --base-dir]",
+      "output": "{status, type, slug, tags, alerts, rca}"
+    },
+    "quality-gate.sh": {
+      "input": "[--base-dir, --format json|text]",
+      "output": "json: {status, issue_count, issues[]} | text: 품질 게이트 PASS 또는 보완 필요 목록"
+    },
+    "check-thresholds.sh": {
+      "input": "[--base-dir, --threshold N]",
+      "output": "text: tag(N건) [⚠ 압축 권장] 목록 (exit 0)"
+    },
+    "compress-assets.sh": {
+      "input": "--tag TAG | --all, [--threshold N, --dry-run, --base-dir]",
+      "output": "{status: compressed, compressed: N} | {status: no_targets} | {status: empty} | dry-run: {status: dry_run, candidates: []}"
+    },
+    "localize-asset.sh": {
+      "input": "--slug SLUG, [--base-dir]",
+      "output": "{status: localized, slug: SLUG-local}"
+    },
+    "abstract-asset.sh": {
+      "input": "--slug SLUG, [--base-dir]",
+      "output": "{status: abstracted, slug: SLUG-generic}"
+    },
+    "skillify.sh": {
+      "input": "--tag TAG, --skill-name NAME, [--output-dir DIR, --base-dir]",
+      "output": "{status: generated, skill_dir: DIR/NAME, asset_count: N}"
+    },
+    "purge-assets.sh": {
+      "input": "[--execute, --base-dir] (기본 dry-run; --execute 없으면 {status:dry_run,candidates,count} 출력만)",
+      "output": "dry-run: {status:dry_run, candidates:[], count:N} | execute: {status:purged, purged:N, archive:PATH} | no-op: {status:no-op|no_candidates}"
+    },
+    "validate-progress.sh": {
+      "input": "[harnish-current-work.json 경로]",
+      "output": "구조 정상/오류 메시지 (exit 0=정상, 1=오류)"
+    },
+    "loop-step.sh": {
+      "input": "[harnish-current-work.json 경로] [--format json|text]",
+      "output": "{status, current_task, current_title, current_phase, next_action, prd_path, todo_remaining, phase_todo_remaining, phase_milestone, milestone_phase, done_count}"
+    },
+    "compress-progress.sh": {
+      "input": "[harnish-current-work.json 경로] --trigger milestone|count [--phase N] [--dry-run]",
+      "output": "압축 결과 메시지 + harnish-progress-archive.jsonl append"
+    },
+    "check-violations.sh": {
+      "input": "[harnish-current-work.json 경로]",
+      "output": "위반/에스컬레이션 건수 + 상세"
+    },
+    "progress-report.sh": {
+      "input": "[harnish-current-work.json 경로]",
+      "output": "마크다운 형태의 사람용 보고서 (stdout)"
+    }
+  },
+
+  "layers": {
+    "_comment": "구현 레이어 정의. 하위 레이어는 상위를 호출하지 않는다.",
+    "L0_Contract": {
+      "files": ["references/schema.json", "references/sections.json"],
+      "rule": "데이터 계약만 정의. 코드 없음."
+    },
+    "L1_Storage": {
+      "files": ["scripts/common.sh", "scripts/init-assets.sh"],
+      "rule": "디렉토리·인덱스 관리, 공용 함수. L2 이상을 호출하지 않음.",
+      "exports": ["resolve_base_dir()", "resolve_progress_file()", "resolve_asset_file()", "resolve_legacy_asset_file()", "resolve_rag_file()", "resolve_skill_dir()", "resolve_sections_file()", "slugify()"]
+    },
+    "L2_Operation": {
+      "files": ["scripts/record-asset.sh", "scripts/quality-gate.sh", "scripts/localize-asset.sh", "scripts/abstract-asset.sh"],
+      "rule": "단일 자산 CRUD·검증·변환. L1만 source 가능.",
+      "depends_on": ["L1_Storage", "L0_Contract"]
+    },
+    "L3_Aggregate": {
+      "files": ["scripts/check-thresholds.sh", "scripts/compress-assets.sh", "scripts/skillify.sh", "scripts/purge-assets.sh"],
+      "rule": "다중 자산 분석·변환. L1 source 가능, L2 호출 가능.",
+      "depends_on": ["L1_Storage", "L2_Operation", "L0_Contract"]
+    },
+    "L4_Interface": {
+      "files": ["scripts/detect-asset.sh", "scripts/validate-progress.sh", "scripts/loop-step.sh", "scripts/compress-progress.sh", "scripts/check-violations.sh", "scripts/progress-report.sh", "SKILL.md", "hooks/hooks.json"],
+      "rule": "외부 경계. hook 핸들러는 L2·L3를 호출 가능. SKILL.md는 Claude의 진입점.",
+      "depends_on": ["L1_Storage", "L2_Operation", "L3_Aggregate"]
+    },
+    "L5_Test": {
+      "files": ["scripts/test-all.sh"],
+      "rule": "검증 전용. 모든 레이어 호출 가능. 프로덕션 코드에서 호출하지 않음."
+    }
+  }
+}

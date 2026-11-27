@@ -1,0 +1,23 @@
+{
+  "schema": "greenbubbles.personal-memory-selection-policy.v2",
+  "formatVersion": 2,
+  "corpusMode": "allMessages",
+  "timezone": "Asia/Singapore",
+  "minimumSelfMessagesPerActiveMonth": 1,
+  "recentLookbackMonths": 12,
+  "minimumSelfActiveMonthsInLookback": 0,
+  "directSessionGapMinutes": 720,
+  "groupSessionGapMinutes": 60,
+  "directContextBefore": 24,
+  "directContextAfter": 24,
+  "groupContextBefore": 12,
+  "groupContextAfter": 16,
+  "maximumMessageTextBytes": 4096,
+  "maximumUnitMessages": 160,
+  "maximumUnitTextBytes": 49152,
+  "deliveryOrder": "accountHolderRelevance",
+  "includeDirectConversations": true,
+  "includeGroupConversations": true,
+  "includeOfficialAccounts": true,
+  "includeServiceAccounts": true
+}

@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: Brand Voice
+  short_description: Capture how your brand writes and use it in every draft
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

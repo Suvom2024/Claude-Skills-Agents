@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: Account Overview
+  short_description: See what's set up, how it's performing, and where to start
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

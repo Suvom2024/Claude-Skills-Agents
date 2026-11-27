@@ -1,0 +1,104 @@
+# What a Dozal can do
+
+Generated from the platform registry. Do not edit by hand.
+Each line says when a job needs the ability.
+
+- Review before sending: When the job sends something to other people or changes something that matters, and the owner should see it first.
+- Running on its own once trusted: When a job has proven reliable and the owner wants it to act without asking each time.
+- Schedules and time zones: When the job should run at set times, such as every morning, in a specific time zone.
+- Start the moment something happens: When the job should start as soon as something happens in a connected app, not at a set time.
+- A value that changes every run: When part of the job changes each time it runs, such as a date, a name or an address to work on.
+- Hand-offs between Dozals: When the result of one job should start another job, so each does one thing well.
+- Voice notes turned into text: When people send voice notes over WhatsApp and the job needs to read what was said.
+- Saved scripts the Dozal builds for itself: When the job repeats the same multi-step work and is better off keeping it as a saved script.
+- Reading the open web: When the job needs to search the web or read a public page to find or check something.
+- Process recordings: When the person has recorded themselves doing the task on screen and the job should follow it.
+- Check app: When the job needs to know, without publishing, whether a changed app passes the publish checks.
+- Prepare app: When the job needs to get an app working directory ready, starting from the app as it is now.
+- Publish app: When the job needs to check an app it changed and publish it, getting back the preview address.
+- Browse: When the job needs to open a web page in a browser and interact with it by searching, reading, clicking, filling in and pressing keys.
+- Execute: When the job needs to run an action in a connected third-party app such as Notion, Linear or Gmail, which can read or change data there.
+- Jira search: When the job needs to search the issues of the connected Jira account and read their full details.
+- List actions: When the job needs to discover which actions a connected Composio app offers and read the inputs one action takes.
+- Call: When the job needs to call a customer-defined web endpoint by name, filling in its placeholders and optionally sending a body.
+- Read: When the job needs what a photo, scan, PDF, spreadsheet or text file says, such as the figures on a receipt, bill or statement.
+- Api call: When the job needs to change a connected GitHub repository: write a file, open or update an issue or pull request, comment, label or create a branch.
+- Api get: When the job needs to read files, issues, pull requests, commits or branches from a connected GitHub repository.
+- Get token: When the job needs a short-lived GitHub access token so it can read or change code in a connected GitHub repository.
+- Generate: When the job needs to create a new picture from a written description, including any exact words the picture must carry.
+- List cities: When the job needs to look up which United States cities have public Inside Airbnb listing data.
+- List hosts: When the job needs to look up the hosts with many listings in one city from public Inside Airbnb data, biggest first.
+- Nearby count: When the job needs to count the under-booked single-listing homes near the listings of one property manager, using public Inside Airbnb data.
+- Nearby homes: When the job needs to build a list of nearby under-booked homes owned by a single owner, from public Inside Airbnb data.
+- Get application form: When the job needs to know what a job application form will ask before applying.
+- List postings: When the job needs to find open roles posted on companies' own careers pages.
+- Search: When the job needs to read the organization's stored knowledge, shared or about one entity.
+- Approved text: When the job needs to save the approved text of a run, with an optional closing line, so a later step can send it unchanged.
+- Assemble output: When the job needs to join written commentary onto a finished report and prepare the final message and its record for submission.
+- Build report: When the job needs to build a report from counted figures and keep a record of it for later runs.
+- Calculate: When the job needs an exact arithmetic result instead of working a calculation out in its head.
+- Categorize: When the job needs to sort many items into a fixed set of options and flag the ones it is not sure about.
+- Check cards: When a reply holds a chart, a diagram, a web page or a document and it should be checked before it is sent.
+- Claim work item: When the job finds work while running and must make sure the same item is never acted on twice.
+- Count run output items: When the job needs to count the items with a given field in what a named job delivered on its finished runs.
+- Count runs: When the job needs to count how many runs of named jobs started in a time window, by status and outcome, with their cost.
+- Diagnose: When the job needs to fetch the investigation record of its own task so it can look into what went wrong.
+- Evaluate: When the job needs to compute a result from structured data with a written expression and save the result for a later step.
+- Fit message: When the job needs to fit a long list of items into one text message within a size limit, saying how many were left out.
+- Forget lookup: When a remembered link is shown wrong by reading the thing it points at, and the job must look the right one up again.
+- Get dozal instructions: When the job needs to know whether a Dozal's instructions have changed since a script was built against them: its live version and the md5 of its steps.
+- Join records: When the job needs to attach the earliest matching time from one set of records onto another set of records.
+- Match names to runs: When the job needs to count how many records have a name that appears in the earlier finished runs of a named job.
+- Page evidence: When the job needs to prove that given text really appears on a web page and cite that proof beside the claim it backs.
+- Past results: When the job repeats and should not send something it already sent, or should build on what it found last time.
+- Previous record: When the job needs to look up its own stored record for the latest period before a given date.
+- Recall lookup: When the job needs something an earlier run may already have worked out (the folder of a phone number, the record of a name) before looking for it again.
+- Record recipient: When the job needs to record who its finished work is for, so the delivery step sends it to the right place.
+- Remember lookup: When the job works out that one thing belongs to another (a phone number to a folder, a name to a record) and a later run will need the same answer.
+- Render card: When a chart, a diagram or a document has to reach a person outside the app (Slack, email, a file to attach) as a picture or a file instead of as text.
+- Report issue: When something a job relies on fails in a way worth reporting, and the failure must be recorded for the people who maintain the platform.
+- Resolve time window: When the job needs to turn a start date, a length and a time zone into exact window start and end times saved for later steps.
+- Submit output: When the job is finished and needs to declare its outcome and hand in its result, once.
+- Summarize records: When the job needs to count, group or compute statistics over saved records under conditions.
+- Change draft files: When the job needs to change a website page and show the change live.
+- Draft history: When the job needs the list of changes made to a website draft.
+- Read draft files: When the job needs to see a website page's current code before changing it.
+- Redo draft: When the person asks to bring back a change they took back.
+- Undo draft: When the person asks to take back the last change to their website draft.
+- Prepare site: When the job needs to get the website working directory ready, including pulling in already published pages to build on top of them.
+- Publish site: When the job needs to check a composed customer website and publish it, getting back the live address.
+- Post guest approval: When the job needs to post a guest message approval card to Slack so a person can review it.
+- Post message: When the job needs to post a message to a Slack channel, optionally with formatted blocks.
+- Post message from file: When the job needs to post a long or multi-line message to Slack whose text is stored in a file.
+- Post message inline: When the job needs to post a short message to Slack whose text is given directly.
+- Read channels: When the job needs to read recent messages from one or more Slack channels.
+- Send message: When the job needs to send a WhatsApp text message to a recipient.
+- Send message from file: When the job needs to send a WhatsApp text message whose body is stored in a file.
+- Send message inline: When the job needs to send a WhatsApp text message whose body is given directly.
+- Airbnb: When the job needs to read or change something in Airbnb.
+- DoorLoop: When the job needs to read or change something in DoorLoop.
+- Doorloop_web: When the job needs to read or change something in Doorloop_web.
+- Gmail: When the job needs to read or change something in Gmail.
+- GoHighLevel: When the job needs to read or change something in GoHighLevel.
+- Googlecalendar: When the job needs to read or change something in Googlecalendar.
+- Googledocs: When the job needs to read or change something in Googledocs.
+- Googledrive: When the job needs to read or change something in Googledrive.
+- Googlesheets: When the job needs to read or change something in Googlesheets.
+- Googleslides: When the job needs to read or change something in Googleslides.
+- Googletasks: When the job needs to read or change something in Googletasks.
+- Hostfully: When the job needs to read or change something in Hostfully.
+- Jira: When the job needs to read or change something in Jira.
+- MongoDB: When the job needs to read or change something in MongoDB.
+- MySQL: When the job needs to read or change something in MySQL.
+- Ninety: When the job needs to read or change something in Ninety.
+- OlaClick: When the job needs to read or change something in OlaClick.
+- PostgreSQL: When the job needs to read or change something in PostgreSQL.
+- PriceLabs: When the job needs to read or change something in PriceLabs.
+- Prospecting: When the job needs to read or change something in Prospecting.
+- Quickbooks: When the job needs to read or change something in Quickbooks.
+- Quickbooks_web: When the job needs to read or change something in Quickbooks_web.
+- Sifely: When the job needs to read or change something in Sifely.
+- Smartlead: When the job needs to read or change something in Smartlead.
+- Turno: When the job needs to read or change something in Turno.
+- Web: When the job needs to read or change something in Web.
+- Workspace: When the job needs to read or change something in Workspace.

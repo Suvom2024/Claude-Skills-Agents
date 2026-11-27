@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: Insight to Draft
+  short_description: Turn a finding into a draft segment, campaign, or flow edit
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

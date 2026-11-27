@@ -1,0 +1,51 @@
+SKU_ID,SKU_Name,Product_Line,Unit_Cost_CAD,List_Price_CAD,Annual_Units_2024,Annual_Revenue_CAD,Revenue_Cumulative_Pct,ABC_Class,CV_Demand,XYZ_Class,ABC_XYZ_Segment,Recommended_Action
+RTU-001,RTU 10-Ton Packaged,RTU,6800,12400,885,10974000,11.3,A,0.63,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+RTU-002,RTU 7.5-Ton Packaged,RTU,5200,9500,943,8958500,20.6,A,0.79,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+RTU-005,RTU 15-Ton Commercial,RTU,9400,17000,480,8160000,29.0,A,0.68,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+RTU-003,RTU 5-Ton Packaged,RTU,3900,7100,955,6780500,36.0,A,0.58,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+RTU-006,RTU Heat Pump 10-Ton,RTU,7600,13800,472,6513600,42.8,A,0.56,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+AHU-001,AHU Custom 6000 CFM,AHU,4200,7800,733,5717400,48.7,A,0.72,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+HRV-003,HRV Commercial 500 CFM,HRV,1900,3500,1395,4882500,53.7,A,0.57,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+RTU-004,RTU 3-Ton Packaged,RTU,2800,5100,938,4783800,58.7,A,0.81,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+AHU-002,AHU Custom 4000 CFM,AHU,3100,5700,742,4229400,63.0,A,0.85,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+AHU-005,AHU Cleanroom 5000 CFM,AHU,5800,10500,390,4095000,67.3,A,0.84,Y,AY,"Collaborative forecasting with Sales — use ML model, not moving average"
+AHU-003,AHU Standard 3000 CFM,AHU,2400,4400,753,3313200,70.7,B,0.75,Y,BY,Statistical forecasting with seasonal adjustment — quarterly review
+AHU-007,AHU Energy Recovery 3000,AHU,3900,7100,389,2761900,73.6,B,0.8,Y,BY,Statistical forecasting with seasonal adjustment — quarterly review
+AHU-004,AHU Standard 2000 CFM,AHU,1900,3500,776,2716000,76.4,B,0.9,Y,BY,Statistical forecasting with seasonal adjustment — quarterly review
+FCU-001,FCU Ceiling 4-Pipe 2400,FCU,1200,2200,1161,2554200,79.0,B,0.18,X,BX,Standard MRP-driven replenishment — review monthly
+AHU-006,AHU Makeup Air 4000,AHU,3600,6600,384,2534400,81.6,B,0.79,Y,BY,Statistical forecasting with seasonal adjustment — quarterly review
+HRV-001,HRV Residential 200 CFM,HRV,890,1650,1460,2409000,84.1,B,0.62,Y,BY,Statistical forecasting with seasonal adjustment — quarterly review
+FCU-002,FCU Ceiling 2-Pipe 1800,FCU,950,1750,1155,2021250,86.2,B,0.3,X,BX,Standard MRP-driven replenishment — review monthly
+HRV-004,HRV Commercial 300 CFM,HRV,1400,2600,743,1931800,88.2,B,0.95,Y,BY,Statistical forecasting with seasonal adjustment — quarterly review
+HRV-002,HRV Residential 150 CFM,HRV,720,1340,1397,1871980,90.1,C,0.68,Y,CY,Reduce safety stock — current levels 3x appropriate — flag for E&O review
+FCU-004,FCU Horizontal 3000,FCU,1350,2500,609,1522500,91.7,C,0.3,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+FCU-003,FCU Vertical Console 2400,FCU,1100,2000,598,1196000,92.9,C,0.13,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+SPC-005,Refrigerant R-410A 25lb,SPC,180,340,2657,903380,93.9,C,0.4,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+VRF-002,VRF Outdoor Unit 12HP,VRF,12400,22500,37,832500,94.7,C,1.45,Z,CZ,Classify as E&O candidate — review for write-off or redistribution
+AHU-008,AHU Modular Frame Kit,AHU,850,1600,393,628800,95.4,C,0.16,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+VRF-001,VRF Outdoor Unit 8HP,VRF,8900,16200,36,583200,96.0,C,1.73,Z,CZ,Classify as E&O candidate — review for write-off or redistribution
+HRV-005,HRV Core Assembly,HRV,340,640,747,478080,96.5,C,0.86,Y,CY,Reduce safety stock — current levels 3x appropriate — flag for E&O review
+RTU-009,RTU Compressor R-410A,RTU,980,1800,244,439200,96.9,C,0.64,Y,CY,Reduce safety stock — current levels 3x appropriate — flag for E&O review
+RTU-007,RTU Economizer Kit,RTU,480,890,476,423640,97.4,C,0.11,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+HRV-006,HRV Controls Module,HRV,210,390,781,304590,97.7,C,0.29,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+SPC-001,Filter MERV-13 24x24x4,SPC,28,54,4983,269082,98.0,C,0.1,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+RTU-010,RTU Control Board ECM,RTU,540,1000,240,240000,98.2,C,0.57,Y,CY,Reduce safety stock — current levels 3x appropriate — flag for E&O review
+AHU-009,AHU Coil Assembly Kit,AHU,620,1150,196,225400,98.5,C,0.39,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+SPC-003,Bearing Kit Universal,SPC,45,85,2547,216495,98.7,C,0.25,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+FCU-005,FCU Fan Motor 1/4HP,FCU,180,340,585,198900,98.9,C,0.45,Y,CY,Reduce safety stock — current levels 3x appropriate — flag for E&O review
+RTU-008,RTU Curb Adapter 48in,RTU,320,600,238,142800,99.0,C,0.16,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+SPC-002,Filter MERV-8 20x20x2,SPC,12,23,5216,119968,99.2,C,0.17,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+SPC-004,Belt Set AHU Standard,SPC,22,42,2713,113946,99.3,C,0.14,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+AHU-011,AHU Fan Wheel 18in,AHU,290,540,194,104760,99.4,C,0.32,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+SPC-006,Compressor Oil 1L,SPC,35,66,1307,86262,99.5,C,0.17,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+AHU-010,AHU Filter Section 24x24,AHU,180,340,192,65280,99.5,C,0.29,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+VRF-003,VRF Indoor Cassette 1HP,VRF,980,1800,36,64800,99.6,C,1.84,Z,CZ,Classify as E&O candidate — review for write-off or redistribution
+HRV-007,HRV Duct Transition Kit,HRV,85,160,367,58720,99.7,C,0.36,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+FCU-006,FCU Coil Valve 2-way,FCU,95,180,305,54900,99.7,C,0.19,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+AHU-012,AHU Damper Actuator,AHU,145,270,199,53730,99.8,C,0.08,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+VRF-004,VRF Indoor Cassette 2HP,VRF,1340,2450,21,51450,99.8,C,1.91,Z,CZ,Classify as E&O candidate — review for write-off or redistribution
+SPC-007,Gasket Kit AHU/RTU,SPC,18,34,1304,44336,99.9,C,0.26,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+FCU-007,FCU Thermostat Kit,FCU,65,120,305,36600,99.9,C,0.09,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+VRF-005,VRF Branch Controller,VRF,1100,2000,18,36000,100.0,C,1.78,Z,CZ,Classify as E&O candidate — review for write-off or redistribution
+HRV-008,HRV Filter Set 12pk,HRV,45,85,379,32215,100.0,C,0.13,X,CX,Min/max replenishment — reduce reorder frequency to quarterly
+VRF-006,VRF Refrigerant Piping Kit,VRF,290,540,23,12420,100.0,C,2.2,Z,CZ,Classify as E&O candidate — review for write-off or redistribution
