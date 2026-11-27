@@ -1,0 +1,128 @@
+pub mod acp;
+pub mod agent;
+pub mod agentless_scanning;
+pub mod alias;
+pub mod annotations;
+pub mod api;
+pub mod api_keys;
+pub mod apm;
+pub mod app_builder;
+pub mod app_keys;
+pub mod audit_logs;
+pub mod auth;
+#[cfg(not(all(
+    generated_op = "authn-mappings.list",
+    generated_op = "authn-mappings.get",
+    generated_op = "authn-mappings.create",
+    generated_op = "authn-mappings.update",
+    generated_op = "authn-mappings.delete"
+)))]
+pub mod authn_mappings;
+pub mod bits;
+pub mod cases;
+pub mod change_management;
+pub mod change_stories;
+pub mod cicd;
+pub mod cloud;
+pub mod cloud_auth;
+pub mod cloudflare;
+pub mod code_coverage;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod completions;
+pub mod confluent_cloud;
+pub mod containers;
+pub mod cost;
+pub mod cost_ccm;
+pub mod csm_threats;
+pub mod dashboards;
+pub mod data_deletion;
+pub mod data_governance;
+pub mod databricks;
+pub mod datasets;
+pub mod dbm;
+pub mod ddsql;
+pub mod debugger;
+pub mod deployment_gates;
+pub mod docs;
+pub mod docs_api;
+#[cfg(not(all(
+    generated_op = "downtime.list",
+    generated_op = "downtime.get",
+    generated_op = "downtime.create",
+    generated_op = "downtime.cancel"
+)))]
+pub mod downtime;
+pub mod elastic_cloud;
+pub mod error_tracking;
+pub mod events;
+pub mod experiments;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod extension;
+pub mod fastly;
+pub mod feature_flags;
+pub mod fleet;
+#[cfg(any(not(target_arch = "wasm32"), feature = "browser"))]
+pub mod format;
+pub mod google_chat;
+pub mod governance;
+pub mod gpu_benchmarks;
+pub mod hamr;
+pub mod idp;
+pub mod incidents;
+pub mod infrastructure;
+pub mod integrations;
+pub mod investigations;
+pub mod kafka;
+pub mod lassie;
+pub mod llm_obs;
+pub mod logs;
+pub mod logs_restriction;
+pub mod mcp_gateway;
+pub mod metrics;
+pub mod misc;
+pub mod model_lab;
+pub mod monitors;
+pub mod ms_teams;
+pub mod network;
+pub mod notebook_images;
+pub mod notebooks;
+pub mod obs_pipelines;
+pub mod okta;
+pub mod on_call;
+pub mod organizations;
+pub mod processes;
+pub mod product_analytics;
+pub mod profiling;
+pub mod reference_tables;
+pub mod rum;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod runbooks;
+pub mod scorecards;
+pub mod seats;
+pub mod security;
+pub mod service_catalog;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod setup;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod setup_help;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod skills;
+pub mod slos;
+pub mod snapshots;
+pub mod snowflake;
+pub mod software_catalog;
+pub mod static_analysis;
+pub mod status_pages;
+pub mod statuspage;
+pub mod symdb;
+pub mod synthetics;
+pub mod tag_rules;
+pub mod tags;
+pub mod test;
+pub mod test_optimization;
+pub mod traces;
+pub mod twilio;
+pub mod usage;
+pub mod users;
+pub mod widgets;
+pub mod workflows;

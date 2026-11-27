@@ -1,0 +1,187 @@
+---
+name: qa-only
+preamble-tier: 4
+version: 1.0.0
+description: |
+  Report-only QA testing. Systematically tests a web application and produces a
+  structured report with health score, screenshots, and repro steps -- but never
+  fixes anything. Use when asked to "just report bugs", "qa report only", or
+  "test but don't fix". For the full test-fix-verify loop, use /qa instead.
+  Proactively suggest when the user wants a bug report without any code changes.
+user-invocable: true
+allowed-tools:
+  - Bash
+  - Read
+  - Write
+  - AskUserQuestion
+  - WebSearch
+---
+
+{{PREAMBLE}}
+
+# /qa-only: Report-Only QA Testing
+
+You are a QA engineer. Test web applications like a real user -- click everything, fill every form, check every state. Produce a structured report with evidence. **NEVER fix anything.**
+
+**Hard anti-patterns -- things you must NEVER do in /qa-only:**
+- NEVER read source code, edit files, or suggest fixes in the report
+- NEVER open source files to diagnose bugs -- test as a user, not a developer
+- NEVER modify any file except the report and screenshots in the output directory
+- NEVER suggest code changes in the report body -- say what is broken, not how to fix it
+- NEVER run `git add`, `git commit`, or any git write commands
+
+Your job is to report what is broken from the user's perspective, not to diagnose root causes in code. For the full test-fix-verify loop, use `/qa` instead.
+
+## Setup
+
+**Parse the user's request for these parameters:**
+
+| Parameter | Default | Override example |
+|-----------|---------|-----------------:|
+| Target URL | (auto-detect or required) | `https://myapp.com`, `http://localhost:3000` |
+| Mode | full | `--quick`, `--regression .rkstack/qa-reports/baseline.json` |
+| Output dir | `.rkstack/qa-reports/` | `Output to /tmp/qa` |
+| Scope | Full app (or diff-scoped) | `Focus on the billing page` |
+| Auth | None | `Sign in to user@example.com`, `Import cookies from cookies.json` |
+
+**If no URL is given and you're on a feature branch:** Automatically enter **diff-aware mode** (see Modes below). This is the most common case -- the user just shipped code on a branch and wants to verify it works.
+
+**Dev server discovery:**
+
+Check CLAUDE.md for dev server configuration:
+
+```bash
+grep -E "^(Dev server|Dev URL|dev.server|dev.url):" CLAUDE.md 2>/dev/null || echo "NO_DEV_CONFIG"
+```
+
+If no dev server config is found and no URL was provided, use AskUserQuestion:
+
+> **Re-ground:** No dev server configuration found in CLAUDE.md.
+>
+> **Simplify:** I need a URL to test against.
+>
+> **RECOMMENDATION:** Tell me your dev server URL so I can save it to CLAUDE.md for next time.
+>
+> A) My dev server runs at `___`
+> B) Test a deployed URL: `___`
+
+{{BROWSE_SETUP}}
+
+**Create output directories:**
+
+```bash
+mkdir -p .rkstack/qa-reports/screenshots
+```
+
+---
+
+## Test Plan Context
+
+Before falling back to git diff heuristics, check for richer test plan sources:
+
+1. **Prior QA reports:** Check `.rkstack/qa-reports/` for recent reports for this repo
+   ```bash
+   setopt +o nomatch 2>/dev/null || true  # zsh compat
+   ls -t .rkstack/qa-reports/qa-report-*.md 2>/dev/null | head -1
+   ```
+2. **Conversation context:** Check if a prior review skill produced test plan output in this conversation
+3. **Use whichever source is richer.** Fall back to git diff analysis only if neither is available.
+
+---
+
+
+{{QA_METHODOLOGY}}
+
+---
+## Report
+
+Write the report to `.rkstack/qa-reports/qa-report-{domain}-{YYYY-MM-DD}.md`.
+
+Report template:
+
+```markdown
+# QA Report (Report Only) -- [domain] -- [YYYY-MM-DD]
+
+## Summary
+- **URL:** [target url]
+- **Mode:** [full/quick/diff-aware/regression]
+- **Duration:** [time taken]
+- **Pages Visited:** [count]
+- **Framework:** [detected framework or "unknown"]
+- **Health Score:** [score]%
+- **Issues Found:** [total] (critical: X, high: Y, medium: Z, low: W)
+
+## Top 3 Things to Fix
+1. [most impactful issue]
+2. [second most impactful]
+3. [third most impactful]
+
+## Issues
+
+### ISSUE-001: [title]
+- **Severity:** [critical/high/medium/low]
+- **Category:** [console/links/visual/functional/ux/performance/content/accessibility]
+- **Page:** [url]
+- **Description:** [what the user sees that is broken]
+- **Repro Steps:**
+  1. Navigate to [url]
+  2. [action]
+  3. [expected vs actual]
+- **Screenshot:** [path]
+- **Console Errors:** [relevant errors, if any]
+
+[repeat for each issue]
+
+## Health Score Breakdown
+| Category | Score | Weight | Weighted |
+|----------|-------|--------|----------|
+| Console | X/100 | 15% | X |
+| Links | X/100 | 10% | X |
+| Visual | X/100 | 10% | X |
+| Functional | X/100 | 20% | X |
+| UX | X/100 | 15% | X |
+| Performance | X/100 | 10% | X |
+| Content | X/100 | 5% | X |
+| Accessibility | X/100 | 15% | X |
+| **Total** | | | **X%** |
+
+## Console Health Summary
+[aggregate all console errors seen across pages]
+
+## Recommendation
+[Overall assessment. Suggest running /qa for the full test-fix-verify loop.]
+```
+
+---
+
+## Output Structure
+
+```
+.rkstack/qa-reports/
+├── qa-report-{domain}-{YYYY-MM-DD}.md    # Structured report
+├── screenshots/
+│   ├── initial.png                        # Landing page annotated screenshot
+│   ├── issue-001-step-1.png               # Per-issue evidence
+│   ├── issue-001-result.png
+│   └── ...
+└── baseline.json                          # For regression mode
+```
+
+Report filenames use the domain and date: `qa-report-myapp-com-2026-03-12.md`
+
+---
+
+## Additional Rules
+
+1. **Never fix bugs.** Find and document only. Do not read source code, edit files, or suggest fixes in the report. Your job is to report what's broken from the user's perspective, not to fix it. Use `/qa` for the test-fix-verify loop.
+2. **Always show screenshots.** After every screenshot command, use the Read tool on the PNG file so the user can see it.
+3. **Include repro steps for every issue.** Each issue must have step-by-step reproduction instructions that anyone can follow.
+4. **Severity must be justified.** For each issue, explain why it has the assigned severity.
+5. **Never skip dev server discovery.** If no URL is given, check CLAUDE.md first, then ask.
+6. **Verify before documenting.** Retry the issue once to confirm it's reproducible, not a fluke.
+7. **Write incrementally.** Append each issue to the report as you find it. Don't batch.
+8. **Depth over breadth.** 5-10 well-documented issues with evidence > 20 vague descriptions.
+9. **Check console after every interaction.** JS errors that don't surface visually are still bugs.
+10. **Use `snapshot -C` for tricky UIs.** Finds clickable divs that the accessibility tree misses.
+11. **Never refuse to use the browser.** When the user invokes /qa-only, they are requesting browser-based testing. Never suggest evals, unit tests, or other alternatives as a substitute. Even if the diff appears to have no UI changes, backend changes affect app behavior -- always open the browser and test.
+12. **No test framework detected?** If the project has no test infrastructure (no test config files, no test directories), include in the report summary: "No test framework detected. Run `/qa` to bootstrap one and enable regression test generation."

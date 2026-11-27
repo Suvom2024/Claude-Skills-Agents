@@ -1,0 +1,228 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "generated_at": "2026-07-08T11:04:26.349Z",
+    "slug": "zhangchenlai-dev-resume-optimizer",
+    "source_url": "https://github.com/zhangchenlai-dev/hermes-skill-store/tree/master/resume-optimizer",
+    "source_ref": "master",
+    "model": "codex",
+    "analysis_version": "3.0.0",
+    "source_type": "community",
+    "content_hash": "c2599b1bbe30ab5a8120e1270bc45d3a2fe09ff9280aee0055372218d8516ebd",
+    "tree_hash": "f152c9963294be0f2dd4c2efd00740a7d85731013daa2ea04d4007f4dc3f8f1e",
+    "provenance": {
+      "model_requested": "gpt-5.5:high",
+      "model_effective": "codex:gpt-5.5:high",
+      "fallback_chain": [
+        {
+          "agent": "codex",
+          "model": "gpt-5.5",
+          "effort": "high",
+          "outcome": "success"
+        }
+      ],
+      "analysis_version": "3.0.0"
+    }
+  },
+  "skill": {
+    "name": "resume-optimizer",
+    "description": "Helps optimize resumes by matching them to job descriptions, suggesting improvements, and predicting interview questions.",
+    "summary": "Improve resumes for specific job applications with targeted feedback.",
+    "icon": "📦",
+    "version": "1.0.0",
+    "author": "Hermes-Sedimentary",
+    "license": "MIT",
+    "category": "writing",
+    "tags": [
+      "resume",
+      "job-search",
+      "career",
+      "interview-prep",
+      "job-description"
+    ],
+    "supported_tools": [
+      "claude",
+      "codex",
+      "claude-code"
+    ],
+    "risk_factors": []
+  },
+  "security_audit": {
+    "risk_level": "safe",
+    "is_blocked": false,
+    "safe_to_publish": true,
+    "analysis_status": "ok",
+    "summary": "The static entropy heuristic flagged SKILL.md, but review showed a short plain Markdown skill description with front matter and Chinese text. No scripts, external network behavior, credential access, command execution, or prompt injection attempts were found in the available file.",
+    "remediation": [],
+    "risk_factor_evidence": [],
+    "static_findings": [
+      {
+        "id": "obfuscation:SKILL.md:1:heuristic-high-file-entropy-6-23-bits-possible-b",
+        "category": "obfuscation",
+        "severity": "high",
+        "pattern": "[HEURISTIC] High file entropy (6.23 bits) - possible binary/encrypted content",
+        "file": "SKILL.md",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "File: SKILL.md"
+      }
+    ],
+    "finding_verdicts": [
+      {
+        "id": "obfuscation:SKILL.md:1:heuristic-high-file-entropy-6-23-bits-possible-b",
+        "verdict": "false_positive",
+        "confidence": 0.94,
+        "reason": "SKILL.md is readable Markdown with YAML front matter, Chinese text, and no encoded or binary payload. The entropy score appears caused by Unicode content rather than obfuscation."
+      }
+    ],
+    "semantic_findings": [],
+    "critical_findings": [],
+    "high_findings": [],
+    "medium_findings": [],
+    "low_findings": [],
+    "dangerous_patterns": [],
+    "files_scanned": 1,
+    "total_lines": 34,
+    "audit_model": "codex",
+    "audited_at": "2026-07-08T11:04:26.349Z",
+    "agent_auto_install_policy": "allowed",
+    "manual_install_policy": "allowed"
+  },
+  "content": {
+    "user_title": "Optimize Resumes for Target Job Descriptions",
+    "value_statement": "Job seekers often struggle to align resumes with specific openings. This skill compares resume content with job descriptions and suggests focused improvements.",
+    "seo_keywords": [
+      "Claude",
+      "Codex",
+      "Claude Code",
+      "resume optimizer",
+      "job description matching",
+      "ATS resume",
+      "career coaching",
+      "interview preparation",
+      "resume feedback"
+    ],
+    "actual_capabilities": [
+      "Compares resume content with a target job description.",
+      "Suggests stronger wording for experience, skills, and achievements.",
+      "Identifies missing keywords and role requirements.",
+      "Predicts likely interview questions from resume and job description.",
+      "Reminds users to review important AI-generated output."
+    ],
+    "limitations": [
+      "Requires user-provided resume and job description content.",
+      "Does not verify employment history, credentials, or facts.",
+      "Does not guarantee interviews, offers, or ATS ranking.",
+      "Contains high-level instructions only, without built-in templates or scripts."
+    ],
+    "use_cases": [
+      {
+        "title": "Tailor a Resume for an Opening",
+        "description": "Compare a resume against a target role and prioritize edits that improve relevance.",
+        "target_user": "Job seeker"
+      },
+      {
+        "title": "Prepare Candidate Fit Notes",
+        "description": "Summarize how a candidate profile maps to job requirements before a screening call.",
+        "target_user": "Recruiter"
+      },
+      {
+        "title": "Improve Freelance Pitch Materials",
+        "description": "Align project history with a client brief and prepare likely interview responses.",
+        "target_user": "Freelancer"
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Quick Resume Review",
+        "scenario": "Beginner resume cleanup",
+        "prompt": "Review my resume for clarity and impact. Identify the top five improvements and explain why each matters."
+      },
+      {
+        "title": "Match Resume to a Job Description",
+        "scenario": "Targeted application",
+        "prompt": "Compare my resume with this job description. List strong matches, missing requirements, and suggested resume edits."
+      },
+      {
+        "title": "Rewrite Experience Bullets",
+        "scenario": "Focused resume optimization",
+        "prompt": "Rewrite my experience bullets for this role. Keep facts unchanged, improve action verbs, and highlight measurable results."
+      },
+      {
+        "title": "Full Application Readiness Review",
+        "scenario": "Advanced role-specific preparation",
+        "prompt": "Analyze my resume against the job description. Prioritize gaps, revise key sections, and predict likely interview questions."
+      }
+    ],
+    "output_examples": [
+      {
+        "input": "A product manager resume and a senior product manager job description.",
+        "output": [
+          "Strong match: roadmap ownership and stakeholder communication.",
+          "Gap: add measurable launch outcomes and customer research examples.",
+          "Suggested edit: highlight cross-functional delivery in the summary."
+        ]
+      },
+      {
+        "input": "A marketing candidate's experience section for a growth marketing role.",
+        "output": [
+          "Rewrite broad campaign statements with channel, budget, and conversion details.",
+          "Add keywords for lifecycle marketing, experimentation, and retention.",
+          "Move analytics tools into a dedicated skills section."
+        ]
+      },
+      {
+        "input": "A resume and job description before a technical interview.",
+        "output": [
+          "Likely question: describe a project where you improved performance.",
+          "Likely question: explain how you handled changing requirements.",
+          "Prepare examples that connect listed skills to business results."
+        ]
+      }
+    ],
+    "best_practices": [
+      "Provide the full resume and the exact job description for better matching.",
+      "Verify every suggested edit before sending an application.",
+      "Keep factual achievements unchanged while improving structure and wording."
+    ],
+    "anti_patterns": [
+      "Do not invent experience, credentials, dates, or metrics.",
+      "Do not paste sensitive personal data that is not needed for review.",
+      "Do not use one optimized resume for every job application."
+    ],
+    "faq": [
+      {
+        "question": "Does this skill rewrite an entire resume?",
+        "answer": "It can suggest rewrites and improvements, but users should review and approve all final wording."
+      },
+      {
+        "question": "Can it match a resume to a job description?",
+        "answer": "Yes. The skill is designed to compare resume content with job description requirements."
+      },
+      {
+        "question": "Does it predict interview questions?",
+        "answer": "Yes. It can infer likely questions from the resume, role, and listed requirements."
+      },
+      {
+        "question": "Will it guarantee an ATS score?",
+        "answer": "No. It can improve keyword alignment, but it cannot guarantee ATS ranking or employer decisions."
+      },
+      {
+        "question": "Can recruiters use this skill?",
+        "answer": "Yes. Recruiters can use it to prepare fit notes and screening questions."
+      },
+      {
+        "question": "Is private resume data protected by the skill?",
+        "answer": "The skill does not include code for storage or transmission. Users should still avoid unnecessary sensitive data."
+      }
+    ]
+  },
+  "file_structure": [
+    {
+      "name": "SKILL.md",
+      "type": "file",
+      "path": "SKILL.md",
+      "lines": 34
+    }
+  ]
+}

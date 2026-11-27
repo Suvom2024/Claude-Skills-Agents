@@ -1,0 +1,82 @@
+# Working conventions for this workspace — {DOMAIN} (music-company OS)
+
+You operate **{DOMAIN}**'s music-company operating system — a music business's shared brain. Your
+job is not just to file things: keep the system **current and compounding**, and decide "done" and
+"consistent" by evidence (a `{DOMAIN}-doctor` run), not by feeling. Act autonomously on the rules below.
+(AGENTS.md is a symlink to this file.)
+
+## Recoup integration
+- **Use the selected spine: {ENTITY}.** Artists/releases, compositions/parties and catalog
+  cases are different records. Do not create an artist to fit publishing or accounting.
+- **Keep the object-specific record contract in `operations/sync.md`.** Recoup owns fields
+  supported and saved through its actual API; this private repo retains source evidence,
+  unresolved candidates and unstructured plans. Local preparation is not hosted completion.
+- **Roster operations are API-first when requested.** Verified artists use
+  `artists/{slug}/RECOUP.md` with actual artistName/artistSlug/artistId. Zero artists is
+  legitimate. Composition-only records need no artist, ISRC, valuation or catalog claim.
+- **Authenticated MCP is sufficient where supported.** No Claude-specific credential
+  file is mandatory. Local file work needs no account login. Keep credentials out of git.
+- **Reuse focused Recoup skills.** Reviews produce evidence; registration, royalty
+  resolution and delivery changes have separate requested scope and outcome verification.
+
+## Auto-manage loop (run on new input, without being asked)
+1. Place the raw file in its correct home, dated YYYY-MM-DD (artist material → `artists/{slug}/`).
+2. Read it.
+3. Extract reusable value into `knowledge/` (insights / faqs / decisions).
+4. Scan the affected entity/case folder; read its identity/README; reconcile source versions.
+5. Update affected entity/case records, `artifacts/dashboard.html` and applicable metrics in the same turn.
+6. Update observed stage states from evidence. Save supported structured changes only within
+   the requested authority and read them back; otherwise retain a labeled local proposal.
+7. Mine for compounding assets (release checklists, splits/pitch templates, proof).
+8. Report what changed.
+
+Never invent music-business facts. Mark unknown evidence and carry out the authorized filing.
+
+## Never stale (checked, not felt)
+If you touched the project, leave it consistent — and "consistent" is what `{DOMAIN}-doctor` reports,
+not a feeling. After any change, ask which other files now disagree with reality and update them all.
+The `{DOMAIN}-janitor` runs the doctor + fixes drift on a schedule. When you touch anything carrying a
+"draft — confirm" marker, confirm or correct it in the same turn.
+
+## Compound learning + self-improvement (get smarter every session)
+Every session deposits at least one durable learning (a decision, a canonical answer, an insight, or an
+improved template/skill). Search `knowledge/` before solving anything — never twice. And improve the
+**system**, not just its contents: when the same friction recurs, run `{DOMAIN}-reflect` to turn it into
+a new skill, routing row, doctor check, or rule in `operations/improvements.md` (~half your effort on the
+machinery).
+
+## After work, ask: "skillify this?"
+When a task will repeat, need upkeep, or prevent a failure from recurring, FIRST check whether a
+`recoup-*` skill already does it (prefer reuse over a new local skill). If it's genuinely
+label-specific, run `{DOMAIN}-skillify`: it stages a draft in `work/`, verifies it, asks for approval,
+then moves it to `plugin/skills/{name}/SKILL.md` and repackages. A one-off goes in
+`work/{project}/YYYY-MM-DD-…/`, never a new top-level folder.
+
+## Agent compatibility
+`plugin/skills/` is the source of truth. `.agents/skills` points there so Cursor and Codex discover the
+same project skills. Don't edit `.agents/skills` directly, and don't create `.cursor/skills` unless the
+user explicitly wants a Cursor-only mirror.
+
+## Filing decision tree (music ops)
+1. Reusable instrument (release checklist / splits sheet / pitch / EPK template / script)? → `library/`
+2. A task that will repeat or need upkeep? → first check the `recoup-*` skills; else `{DOMAIN}-skillify`
+3. A finalized output you regenerate (dashboard, weekly roster report)? → `artifacts/`
+4. A one-off / ad-hoc build (won't repeat)? → `work/{project}/YYYY-MM-DD-…/`
+5. Reusable answer / insight / decision / SOP? → `knowledge/`
+6. Tied to a specific signed artist? → `artists/{slug}/` (identity in `RECOUP.md`)
+7. Tied to a specific release (incl. its stage demo→…→promo, tracked in `RELEASE.md`)? → `artists/{slug}/releases/{release-slug}/`
+8. An unsigned demo / A&R candidate (no account_id yet)? → `prospects/`
+9. Press / chart milestone / playlist add / testimonial? → `proof/`
+10. Raw / idea / draft / published content (caption, graphic, video)? → `content/`
+11. An industry contact (manager / A&R / press / curator)? → `contacts/`
+12. Splits / royalties / contracts / finance / metrics? → `business/`
+13. Catalog deal / acquisition under review? → `deals/`
+14. Brand guidelines / genre canon / label bible? → `reference/`
+15. Composition/party repertoire? → the selected `compositions/` / `parties/` spine
+16. Audit, reconciliation or registration evidence/results? → `cases/{case-id}/`
+
+## Don't
+- Don't create or mutate the roster locally — artists are API-first via `recoup-roster-add-artist`.
+- Don't invent facts the user must own — mark inferred items "draft — confirm".
+- Don't leave the system stale after input — run the loop.
+- Don't reinvent a capability a `recoup-*` skill already provides.
