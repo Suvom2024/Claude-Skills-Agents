@@ -6,14 +6,14 @@ listed here with its source, so nothing has to be cloned blindly.
 
 | What | Count |
 |------|------:|
-| Source repositories scanned (GitHub + DOE GitLab) | 23,063 |
-| Repositories containing skills / agents / commands / plugins | 21,531 |
-| `SKILL.md` files seen | 940,529 |
-| Exact duplicate copies removed (identical content) | 347,763 |
-| **Unique skills in this catalog** | **590,960** |
-| Claude Code plugin marketplaces found (`.claude-plugin/marketplace.json`) | 11,008 |
-| Plugins listed in those marketplaces | 66,735 |
-| Newly vendored into `.claude/` in this update | 46,803 skills · 4,462 agents · 4,353 commands |
+| Source repositories scanned (GitHub + DOE GitLab) | 23,068 |
+| Repositories containing skills / agents / commands / plugins | 21,536 |
+| `SKILL.md` files seen | 940,583 |
+| Exact duplicate copies removed (identical content) | 347,811 |
+| **Unique skills in this catalog** | **590,966** |
+| Claude Code plugin marketplaces found (`.claude-plugin/marketplace.json`) | 11,010 |
+| Plugins listed in those marketplaces | 66,737 |
+| Newly vendored into `.claude/` in this update | 46,930 skills · 4,466 agents · 4,355 commands |
 | Not vendored because of malicious-looking patterns (`quarantined.tsv`) | 1,806 |
 
 ## Files
@@ -107,3 +107,17 @@ The pipeline that produced this snapshot is in `tools/refresh-pipeline/` (see it
 2. Shallow-clone each repo with `--filter=blob:none`.
 3. Sparse-checkout `**/SKILL.md`.
 4. Diff the results against `catalog/skills/*.tsv`.
+
+## Delta re-check (same day, later)
+
+Every source above was re-crawled and diffed against the snapshot:
+
+- skills.sh sitemaps, SkillsMP, claudemarketplaces, claudepluginhub, and both Anthropic marketplaces.
+- A HEAD comparison of all 625 official-vendor and Anthropic repos.
+
+What the re-crawl found:
+
+- **5 newly indexed repos** (53 skills): `caveman-ai/caveman-code`, `dekitproject/ux-ui-promax-skill`, `gongnyang/reelforge`, `superpilot69/vida-open-archive`, `zytedata/claude-skills`. All are catalogued, and qualifying ones are vendored.
+- **69 official repos** had new commits. Their skill files changed in 22 places: 1 new skill (`google-gemini/demolab` deep-research) and 21 edited skills. The 15 edited skills that are vendored here were refreshed to the new upstream commit.
+- **0 new plugin marketplaces.**
+- Re-ranking against the refreshed popularity lists added 132 more distinct skills, including the UK-law variants of the `claude-for-legal` plugins, Shopify agent skills, Zyte, and Chinese, Japanese and Korean translations. 428 candidates were rejected as near-duplicates of skills already present.

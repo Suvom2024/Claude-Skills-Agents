@@ -2166,7 +2166,7 @@ automattic/agent-skills	2026-01-31	13	0	0
 automattic/claude-code-wordpress.com	2026-04-21	1	0	3
 automattic/claude-woocommerce-toolkit	2026-06-08	3	2	0
 automattic/pocket-casts-ios	2026-11-26	5	0	0
-automattic/radical-pipelines	2026-11-26	1	4	0
+automattic/radical-pipelines	2026-11-27	1	4	0
 automattic/studio	2026-11-27	30	0	0
 automattic/wordpress-activitypub	2026-11-27	18	7	0
 automattic/wordpress-agent-skills	2026-02-28	4	0	5
@@ -2263,11 +2263,11 @@ aws-samples/sample-well-architected-skills-and-steering	2026-09-24	6	1	11
 aws-solutions/konductor	2026-11-26	81	0	0
 aws/agent-toolkit-for-aws	2026-11-27	224	7	16
 awslabs/agent-plugins	2026-11-26	34	0	0
-awslabs/cli-agent-orchestrator	2026-11-27	66	0	0
+awslabs/cli-agent-orchestrator	2026-11-28	66	0	0
 awslabs/codeknit	2026-11-23	1	0	0
 awslabs/hcls-agent-skills	2026-11-23	43	1	0
 awslabs/mcp	2026-11-24	8	0	0
-awslabs/nx-plugin-for-aws	2026-11-26	1	0	0
+awslabs/nx-plugin-for-aws	2026-11-27	1	0	0
 awslabs/startups	2026-11-13	22	14	0
 awss1i/assay	2026-11-23	1	0	0
 awv-informatik/smlibpy	2026-10-27	2	0	0
@@ -3335,7 +3335,7 @@ callstackincubator/cordierite	2026-11-03	14	0	0
 callstackincubator/react-native-ai	2026-11-11	1	0	0
 callstackincubator/react-native-harness	2026-11-03	1	2	0
 callstackincubator/rozenite	2026-11-24	1	13	0
-callstackincubator/voltra	2026-11-20	1	3	0
+callstackincubator/voltra	2026-11-27	1	3	0
 calm-north/seojuice-skills	2026-02-27	14	0	0
 calumhrmurray/lectern	2026-11-17	1	0	0
 calumjs/armada	2026-07-05	12	0	0
@@ -3470,6 +3470,7 @@ caura-ai/caura-memclaw	2026-11-26	5	0	0
 causa-prima-ai/scribo-skill	2026-11-23	1	0	0
 cavaleiro-ai/android-optimizer	2026-11-04	1	0	0
 cavaleiro-ai/xiaomi-poco-otimizador	2026-11-10	1	0	0
+caveman-ai/caveman-code	2026-11-25	39	13	1
 caviraoss/longmemory	2026-11-26	6	0	0
 caviri/rete	2026-11-27	7	1	0
 cavoiie/fluent-cfd-skill	2026-09-30	1	0	0
@@ -4975,6 +4976,7 @@ dejanvasic85/williamstownsc	2026-11-27	8	0	0
 dekan-aleksandr/biodiscovery-skills	2026-08-08	2	0	0
 dekart-xyz/dekart	2026-11-15	7	0	0
 dekart-xyz/geosql	2026-11-09	1	0	0
+dekitproject/ux-ui-promax-skill	2026-03-24	7	0	0
 delancy827/cad-skills	2026-10-07	2	0	0
 delancy827/solidworks-skills	2026-10-07	2	0	0
 deleonio/ai-llm-skills	2026-10-17	1	0	0
@@ -6214,7 +6216,7 @@ explorium-ai/vibeprospecting-plugin	2026-11-01	2	0	1
 expo/agent-templates	2026-05-26	4	0	0
 expo/exact	2026-11-27	8	1	0
 expo/expo	2026-11-27	8	12	0
-expo/skills	2026-11-26	26	0	0
+expo/skills	2026-11-27	26	0	0
 exquisitecore/cnki-search	2026-04-29	1	0	0
 exsinger-hub/sivia	2026-11-14	7	0	0
 extelligence-ai/bagel	2026-11-17	4	1	0
@@ -6259,7 +6261,7 @@ fabriciofs/mcp-sql-server	2026-07-31	4	0	8
 fabriciosantana/mcdia	2026-11-20	44	3	0
 fabricioveronez/harness-publico	2026-11-14	7	0	0
 fabriqaai/ffmpeg-analyse-video-skill	2026-02-15	1	0	0
-facebook/buck2	2026-11-26	1	0	0
+facebook/buck2	2026-11-27	1	0	0
 facebook/hermes	2026-11-26	6	2	0
 facebook/react	2026-11-25	14	4	0
 facebook/relay	2026-11-25	3	0	1
@@ -6510,7 +6512,7 @@ firatcand/founder-skills	2026-06-18	15	0	0
 firatmio/aletheia	2026-10-25	1	0	0
 firebase/agent-skills	2026-11-09	14	1	0
 firebase/firebase-tools	2026-11-25	4	0	0
-firebase/genkit	2026-11-26	11	1	0
+firebase/genkit	2026-11-27	11	1	0
 firebase/skills	2026-11-09	14	1	0
 firebenders/sync-figma-token-skill	2026-03-23	1	0	0
 firecrawl/agent	2026-10-22	24	0	0
@@ -7157,7 +7159,7 @@ getsentry/sentry-for-ai	2026-11-26	34	2	0
 getsentry/sentry-for-claude	2026-11-26	34	2	0
 getsentry/sentry-for-cursor	2026-02-26	6	0	1
 getsentry/sentry-javascript	2026-11-27	20	0	0
-getsentry/sentry-mcp	2026-11-27	10	2	43
+getsentry/sentry-mcp	2026-11-27	10	2	44
 getsentry/sentry-skills	2026-11-14	31	2	0
 getsentry/skills	2026-11-14	31	2	0
 getsentry/tattletale	2026-11-12	1	0	0
@@ -7249,10 +7251,10 @@ githits-com/githits-cli	2026-11-27	11	0	0
 github/awesome-copilot	2026-11-24	481	227	0
 github/copilot-cli-for-beginners	2026-11-23	8	7	0
 github/copilot-plugins	2026-10-14	2	0	0
-github/gh-aw	2026-11-26	119	21	0
-github/gh-aw-firewall	2026-11-26	10	5	0
+github/gh-aw	2026-11-27	119	21	0
+github/gh-aw-firewall	2026-11-27	10	5	0
 github/gh-stack	2026-11-16	1	0	0
-github/github-mcp-server	2026-11-25	18	1	0
+github/github-mcp-server	2026-11-27	18	1	0
 github/spec-kit	2026-11-25	2	0	36
 github/squad	2026-11-25	290	3	5
 githubnext/ado-aw	2026-11-26	8	3	0
@@ -7405,6 +7407,7 @@ gonetone/pdfscribe	2026-03-22	1	0	0
 gongdear/cline-pilot	2026-10-06	1	0	0
 gongnyang/awesome-ai-motion	2026-09-30	1	0	0
 gongnyang/bookforge	2026-09-01	1	0	0
+gongnyang/reelforge	2026-07-30	1	0	0
 gonimar/claude-web-studio	2026-09-27	51	30	0
 gonta223/humanizer-ja	2026-03-23	1	0	0
 gonzalochale/skills	2026-04-07	2	0	0
@@ -7422,7 +7425,7 @@ google-ai-edge/litert-samples	2026-11-26	13	0	0
 google-antigravity/antigravity-sdk-python	2026-11-18	1	0	0
 google-deepmind/mujoco	2026-11-27	8	0	0
 google-deepmind/science-skills	2026-11-10	40	0	0
-google-gemini/demolab	2026-11-10	1	0	0
+google-gemini/demolab	2026-11-27	2	0	0
 google-gemini/gemini-api-cli	2026-11-26	1	0	0
 google-gemini/gemini-cli	2026-11-25	25	1	4
 google-gemini/gemini-skill	2026-11-18	4	0	0
@@ -7439,7 +7442,7 @@ google/adk-docs	2026-11-25	5	7	0
 google/adk-python	2026-11-25	21	0	0
 google/agents-cli	2026-11-24	16	1	0
 google/elephant-goldfish-model	2026-11-25	8	37	0
-google/mantis	2026-11-23	21	0	0
+google/mantis	2026-11-27	21	0	0
 google/meridian	2026-11-25	5	0	0
 google/skills	2026-11-27	227	0	0
 googlechrome/lighthouse	2026-11-25	3	0	0
@@ -10625,7 +10628,7 @@ langchain-ai/langsmith-claude-code-plugins	2026-11-20	0	0	7
 langchain-ai/langsmith-skills	2026-11-20	7	0	0
 langchain-ai/lca-skills	2026-02-18	2	0	0
 langchain-ai/lca-tutors	2026-11-24	1	0	0
-langchain-ai/open-swe	2026-11-26	10	0	0
+langchain-ai/open-swe	2026-11-27	10	0	0
 langchain-ai/skills-benchmarks	2026-08-18	21	0	0
 langerrr/distributed-architect	2026-11-09	4	0	0
 langflow-ai/langflow	2026-11-24	11	6	0
@@ -13992,8 +13995,8 @@ nvidia/generativeaiexamples	2026-09-09	5	0	0
 nvidia/isaaccapture	2026-11-26	3	0	0
 nvidia/k8s-launch-kit	2026-11-27	11	0	0
 nvidia/k8s-nim-operator	2026-11-10	2	0	0
-nvidia/megatron-lm	2026-11-26	16	0	0
-nvidia/model-optimizer	2026-11-26	32	6	0
+nvidia/megatron-lm	2026-11-27	16	0	0
+nvidia/model-optimizer	2026-11-27	32	6	0
 nvidia/nemo	2026-11-26	11	0	0
 nvidia/nemo-agent-toolkit	2026-11-24	11	2	0
 nvidia/nemo-fabric	2026-11-23	25	0	0
@@ -17206,7 +17209,7 @@ shokai/agent-skills	2026-11-23	32	0	0
 shoootyou/get-shit-done-multi	2026-03-20	34	11	0
 shopify/agent-skills	2026-04-01	30	0	0
 shopify/flash-list	2026-10-01	7	0	0
-shopify/hydrogen	2026-11-26	27	0	0
+shopify/hydrogen	2026-11-27	27	0	0
 shopify/liquid-skills	2026-03-18	3	0	0
 shopify/shop	2026-11-10	2	0	0
 shopify/shopify-ai-toolkit	2026-11-25	23	0	0
@@ -18111,6 +18114,7 @@ supermemoryai/supermemory	2026-11-24	1	0	0
 supermetrics-public/claude-marketing-plugin	2026-11-09	21	1	15
 supernova-labs/agent-smith	2026-08-01	1	0	0
 supernovae-st/nika	2026-11-27	8	6	18
+superpilot69/vida-open-archive	2026-04-06	1	0	0
 superplanehq/skills	2026-07-09	3	0	0
 superpositionhq/anson-v2	2026-06-02	1	0	0
 superradcompany/skills	2026-11-26	1	0	0
@@ -19634,7 +19638,7 @@ vercel-labs/agent-desktop	2026-11-23	8	0	0
 vercel-labs/agent-eval	2026-11-06	3	0	0
 vercel-labs/agent-skills	2026-11-20	9	0	0
 vercel-labs/agentic-commerce-skills	2026-02-04	1	0	0
-vercel-labs/ai	2026-11-26	14	0	0
+vercel-labs/ai	2026-11-27	14	0	0
 vercel-labs/ai-cli	2026-11-16	2	0	0
 vercel-labs/ai-python	2026-11-20	1	0	0
 vercel-labs/autoship	2026-11-03	1	0	0
@@ -19675,7 +19679,7 @@ vercel-labs/webreel	2026-11-06	1	0	0
 vercel-labs/zero	2026-09-16	1	0	0
 vercel-labs/zero-native	2026-11-09	7	0	0
 vercel-labs/zerolang	2026-09-16	1	0	0
-vercel/ai	2026-11-26	14	0	0
+vercel/ai	2026-11-27	14	0	0
 vercel/ai-elements	2026-10-14	1	0	0
 vercel/board	2026-11-26	15	0	0
 vercel/chat	2026-11-25	6	0	0
@@ -21519,6 +21523,7 @@ zyliu0/interior-vibing	2026-03-02	1	0	0
 zylos-ai/zylos-core	2026-11-12	14	0	0
 zysilm-ai/gemini-video-producer	2026-10-09	1	0	0
 zystem-io/zymtrace-skills	2026-11-18	11	1	0
+zytedata/claude-skills	2026-10-26	5	0	0
 zytedata/skills	2026-10-26	5	0	0
 zyx77550/sparda	2026-11-27	1	0	0
 zzci/skills	2026-11-12	13	0	0

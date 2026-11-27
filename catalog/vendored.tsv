@@ -381,7 +381,10 @@ agent	autofix.md	coderabbitai/skills	agents/autofix.md	f0c27e8b1c8f	official-ven
 agent	automation-engineer.md	balamuthu1/claude-crew	profiles/qa/agents/automation-engineer.md	b4de25e699be	anthropic-marketplace-plugin	
 agent	automation-writer.md	anasss/qa-orchestra	.claude/agents/automation-writer.md	5df9ad4012f7	anthropic-marketplace-plugin	
 agent	automattic-code-reviewer.md	automattic/claude-woocommerce-toolkit	agents/code-reviewer.md	d70538707247	official-vendor	
+agent	automattic-design-doc-producer.md	automattic/radical-pipelines	agents/design-doc-producer.md	44866b89eb3f	official-vendor	
+agent	automattic-implementer.md	automattic/radical-pipelines	agents/implementer.md	44866b89eb3f	official-vendor	
 agent	automattic-reviewer.md	automattic/radical-pipelines	agents/reviewer.md	d2bbd7864de1	official-vendor	
+agent	automattic-spec-producer.md	automattic/radical-pipelines	agents/spec-producer.md	44866b89eb3f	official-vendor	
 agent	autonomous-continuation-plan.md	homenshum/nodebench-ai	docs/agents/AUTONOMOUS_CONTINUATION_PLAN.md	20f44c2201b0	anthropic-marketplace-plugin	
 agent	autonomous-qa-agent-operating-model.md	homenshum/nodebench-ai	docs/agents/AUTONOMOUS_QA_AGENT_OPERATING_MODEL.md	20f44c2201b0	anthropic-marketplace-plugin	
 agent	autoresearch-orchestrator.md	proyecto26/autoresearch-ai-plugin	agents/autoresearch-orchestrator.md	65f6f60f5915	anthropic-marketplace-plugin	
@@ -2701,6 +2704,7 @@ agent	mutonby-content-strategist.md	mutonby/upload-post-plugin	agents/content-st
 agent	mvp-scoper.md	arslan70/haytham	agents/mvp-scoper.md	c00da8d583ec	anthropic-marketplace-plugin	
 agent	mvstepanek-seo-auditor.md	mvstepanek/nextjs-ecommerce-seo-skills	agents/seo-auditor.md	1dbe1de9af9b	anthropic-marketplace-plugin	
 agent	mykpono-readme.md	mykpono/ultimate-seo-geo	agents/README.md	c92fdbaf1ddf	anthropic-marketplace-plugin	
+agent	n8n-io-agents-design-language.md	n8n-io/n8n	packages/frontend/editor-ui/src/features/agents/agents-design-language.md	577ac6b2f6b1	official-vendor	
 agent	n8n-io-agents.md	n8n-io/n8n	packages/@n8n/agents/AGENTS.md	a42cc1bf82e5	official-vendor	
 agent	n8n-io-claude.md	n8n-io/n8n	packages/frontend/editor-ui/src/features/agents/CLAUDE.md	a42cc1bf82e5	official-vendor	
 agent	naming-auditor.md	trailofbits/skills	plugins/code-improver/tests/fixtures/review-panel/agents/naming-auditor.md	149d7b21f406	official-vendor	
@@ -7067,6 +7071,7 @@ command	n8n-io-audit.md	n8n-io/n8n	packages/@n8n/cli/docs/commands/audit.md	a42c
 command	n8n-io-package.md	n8n-io/n8n	packages/@n8n/cli/docs/commands/package.md	a42cc1bf82e5	official-vendor	
 command	n8n-io-plan.md	n8n-io/n8n	.claude/plugins/n8n/commands/plan.md	a42cc1bf82e5	official-vendor	
 command	n8n-io-project.md	n8n-io/n8n	packages/@n8n/cli/docs/commands/project.md	a42cc1bf82e5	official-vendor	
+command	n8n-io-promotions.md	n8n-io/n8n	packages/@n8n/cli/docs/commands/promotions.md	577ac6b2f6b1	official-vendor	
 command	naksha-browse.md	adityaraj0421/naksha-studio	commands/naksha-browse.md	f5275255d1c5	anthropic-marketplace-plugin	
 command	naksha-help.md	adityaraj0421/naksha-studio	commands/naksha-help.md	f5275255d1c5	anthropic-marketplace-plugin	
 command	naksha-init.md	adityaraj0421/naksha-studio	commands/naksha-init.md	f5275255d1c5	anthropic-marketplace-plugin	
@@ -8688,6 +8693,7 @@ command	windsor-ai-setup.md	windsor-ai/claude-windsor-ai-plugin	commands/setup.m
 command	windsor-ai-wasted-spend.md	windsor-ai/claude-windsor-ai-plugin	commands/wasted-spend.md	94adf0a047d2	anthropic-marketplace-plugin	
 command	windsor-sources.md	windsor-ai/claude-windsor-ai-plugin	commands/windsor-sources.md	94adf0a047d2	anthropic-marketplace-plugin	
 command	windsor-types.md	windsor-ai/claude-windsor-ai-plugin	commands/windsor-types.md	94adf0a047d2	anthropic-marketplace-plugin	
+command	wizard.md	getsentry/sentry-mcp	apps/cli-docs/src/fragments/commands/wizard.md	acaf48e8f12f	official-vendor	
 command	work-ceremonies.md	qwerfunch/harness-boot	commands/_work-ceremonies.md	4eb1511d4a57	anthropic-marketplace-plugin	
 command	work-on-android.md	bitwarden/android	.claude/commands/work-on-android.md	4aa3c962082b	official-vendor	
 command	work-orchestration.md	qwerfunch/harness-boot	commands/_work-orchestration.md	4eb1511d4a57	anthropic-marketplace-plugin	
@@ -12988,7 +12994,7 @@ skill	authoring-log-alerts	posthog/posthog	products/logs/skills/authoring-log-al
 skill	authoring-mwaa-workflow	aws/agent-toolkit-for-aws	plugins/aws-data-analytics/skills/authoring-mwaa-workflow/SKILL.md	c31bf85f757e	official-vendor	
 skill	authoring-patterns	nvidia/elements	.agents/skills/authoring-patterns/SKILL.md	8b8604fea09a	official-vendor	
 skill	authoring-projects	nvidia/elements	.agents/skills/authoring-projects/SKILL.md	8b8604fea09a	official-vendor	
-skill	authoring-scouts	posthog/posthog	products/signals/skills/authoring-scouts/SKILL.md	722b05febb78	official-vendor	
+skill	authoring-scouts	posthog/posthog	products/signals/skills/authoring-scouts/SKILL.md	3dbfabd8cac7	official-vendor	
 skill	authoring-skills	vercel/next.js	.agents/skills/authoring-skills/SKILL.md	701aac257853	official-vendor	
 skill	authoring-tests	nvidia/elements	.agents/skills/authoring-tests/SKILL.md	8b8604fea09a	official-vendor	
 skill	authoring-typescript	nvidia/elements	.agents/skills/authoring-typescript/SKILL.md	8b8604fea09a	official-vendor	
@@ -13960,6 +13966,7 @@ skill	benefits-cliff-check	mohitagw15856/pm-claude-skills	plugins/pm-hardship/sk
 skill	benefits-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/benefits-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	benefits-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/ja/benefits-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	benefits-decoder-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/benefits-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	benefits-decoder-4	mohitagw15856/pm-claude-skills	skills-i18n/zh/benefits-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	benefits-summary	microsoft/aibast-agents-library	solutions/ask-hr/manual/skills/aibast_benefits-summary_06/SKILL.md	777d45d085bc	official-vendor	
 skill	bengali-nlp	affaan-m/ecc	pi/core/skills/bengali-nlp/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	benjaroy-checkpoint	benjaroy/riff	riff/skills/checkpoint/SKILL.md	4193fe155fe4	claude-plugins-community	
@@ -14688,6 +14695,7 @@ skill	brand-kit-assistant	contentstack/contentstack-agent-skills	skills/brand-ki
 skill	brand-landingpage	wshobson/agents	plugins/brand-landingpage/skills/brand-landingpage/SKILL.md	c96b5f6552db	skills.sh-top20k	
 skill	brand-language-codifier	aaron-he-zhu/aaron-marketing-skills	narrative/architect/brand-language-codifier/SKILL.md	9baaeeacbec9	skills.sh-top20k	
 skill	brand-launch	arnabbagxd/brand-building-skills	skills/brand-launch/SKILL.md	4a0a8b5b7a0f	skills.sh-top20k	
+skill	brand-launch-video-star	vibe-motion/skills	brand-launch-video-star/SKILL.md	f558ec411484	skills.sh-top20k	
 skill	brand-manifesto	arnabbagxd/brand-building-skills	skills/brand-manifesto/SKILL.md	4a0a8b5b7a0f	skills.sh-top20k	
 skill	brand-marketing	dylantarre/animation-principles	skills/01-by-domain/brand-marketing/SKILL.md	83597134ba8f	skills.sh-top20k	
 skill	brand-marketing-mode	adologyai/content-intelligence-plugin	skills/brand-marketing-mode/SKILL.md	2c2d5b368b2e	claude-plugins-community	
@@ -15135,7 +15143,7 @@ skill	building-ui-ux	microsoft/fluidframework	.agency/plugins/nori/skills/buildi
 skill	building-versions-and-planning-cycles	gopigment/ai-plugins	skills/building-versions-and-planning-cycles/SKILL.md	44165ebed044	claude-plugins-official	
 skill	building-voice-agents	meetstream-ai/claude-plugin	plugins/agent-plugin/skills/building-voice-agents/SKILL.md	1a97b5ff1b86	claude-plugins-community	
 skill	building-with-medusa	medusajs/medusa-agent-skills	plugins/medusa-dev/skills/building-with-medusa/SKILL.md	91734f2d0f9e	official-vendor	
-skill	building-workflows	posthog/posthog	products/workflows/skills/building-workflows/SKILL.md	722b05febb78	official-vendor	
+skill	building-workflows	posthog/posthog	products/workflows/skills/building-workflows/SKILL.md	3dbfabd8cac7	official-vendor	
 skill	buildkite-agent-runtime	buildkite/skills	skills/buildkite-agent-runtime/SKILL.md	818920d4c67b	claude-plugins-official	
 skill	buildkite-api	buildkite/skills	skills/buildkite-api/SKILL.md	818920d4c67b	claude-plugins-official	
 skill	buildkite-cache	buildkite/skills	skills/buildkite-cache/SKILL.md	818920d4c67b	claude-plugins-official	
@@ -15493,7 +15501,7 @@ skill	canwhite-resume-optimizer	canwhite/krebs	skills/resume-optimizer/SKILL.md	
 skill	cao-agent-plugin-audit	awslabs/cli-agent-orchestrator	agent-plugin/cao-agent-plugin-lifecycle/skills/cao-agent-plugin-audit/SKILL.md	d36c8c8a3a44	official-vendor	
 skill	cao-agent-plugin-creator	awslabs/cli-agent-orchestrator	agent-plugin/cao-agent-plugin-lifecycle/skills/cao-agent-plugin-creator/SKILL.md	d36c8c8a3a44	official-vendor	
 skill	cao-agent-routing	awslabs/cli-agent-orchestrator	agent-plugin/cao/skills/cao-agent-routing/SKILL.md	d36c8c8a3a44	official-vendor	
-skill	cao-contributing	awslabs/cli-agent-orchestrator	agent-plugin/cao-contributor/skills/cao-contributing/SKILL.md	d36c8c8a3a44	official-vendor	
+skill	cao-contributing	awslabs/cli-agent-orchestrator	agent-plugin/cao-contributor/skills/cao-contributing/SKILL.md	d6afc7cf0046	official-vendor	
 skill	cao-event-plugin	awslabs/cli-agent-orchestrator	agent-plugin/cao-contributor/skills/cao-event-plugin/SKILL.md	d36c8c8a3a44	official-vendor	
 skill	cao-learning	awslabs/cli-agent-orchestrator	skills/cao-learning/SKILL.md	d36c8c8a3a44	official-vendor	
 skill	cao-mcp-apps	awslabs/cli-agent-orchestrator	skills/cao-mcp-apps/SKILL.md	d36c8c8a3a44	official-vendor	
@@ -15633,6 +15641,7 @@ skill	career-changer-cv	mohitagw15856/pm-claude-skills	plugins/pm-cv/skills/care
 skill	career-changer-translator	paramchoudhary/resumeskills	skills/career-changer-translator/SKILL.md	74ae19e7c62b	skills.sh-top20k	
 skill	career-inventory	mohitagw15856/pm-claude-skills	plugins/pm-cv/skills/career-inventory/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	career-inventory-2	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/career-inventory/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	career-inventory-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/career-inventory/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	career-ladder-map	mohitagw15856/pm-claude-skills	plugins/pm-career/skills/career-ladder-map/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	career-ops	career-ops-hq/career-ops	.agents/skills/career-ops/SKILL.md	12c3811efbdf	skills.sh-top20k	
 skill	career-ops-init	skytow/claude-career-plugin	skills/career-ops-init/SKILL.md	14de655c5b8d	claude-plugins-community	
@@ -16497,6 +16506,7 @@ skill	claim-chart	anthropics/claude-for-legal	litigation-legal/skills/claim-char
 skill	claim-check	microsoft/cat-agent-skills	submissions/product-content-catalog-enrichment/claim-check/SKILL.md	2166cd4b1152	official-vendor	
 skill	claim-denial-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/claim-denial-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	claim-denial-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/vi/claim-denial-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	claim-denial-decoder-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/claim-denial-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	claim-form-extraction	weikhjan/worker-k	skills/claim-form-extraction/SKILL.md	48acc8535c4b	claude-plugins-community	
 skill	claim-intake	microsoft/aibast-agents-library	solutions/claims-processing/manual/skills/aibast_claim-intake_01/SKILL.md	777d45d085bc	official-vendor	
 skill	claim-precheck	microsoft/aibast-agents-library	solutions/warranty-registration/manual/skills/aibast_claim-precheck_02/SKILL.md	777d45d085bc	official-vendor	
@@ -16557,6 +16567,7 @@ skill	claude-directory-quieter	educlopez/ui-craft	plugins/claude-directory/skill
 skill	claude-directory-remember	educlopez/ui-craft	plugins/claude-directory/skills/remember/SKILL.md	57606b2c7d4c	skills.sh-top20k	
 skill	claude-directory-start	educlopez/ui-craft	plugins/claude-directory/skills/start/SKILL.md	57606b2c7d4c	skills.sh-top20k	
 skill	claude-email-marketing-skill	reason-machines/marketing-skills	skills/claude-email-marketing-skill/SKILL.md	71a14ae6d967	skills.sh-top20k	
+skill	claude-flow-brainstorming	cookirui/claude-flow	plugins/claude-flow/skills/brainstorming/SKILL.md	0f7b424eae36	claude-plugins-community	
 skill	claude-for-safari	sdlll/claude-for-safari	SKILL.md	8e0e6ed3c55c	skills.sh-top20k	
 skill	claude-handoff	mattpocock/skills	skills/in-progress/claude-handoff/SKILL.md	6f7f7831a625	claude-plugins-official	
 skill	claude-harness-canary	gtapps/claude-code-hermit	.agents/skills/claude-harness-canary/SKILL.md	699cf33f1dee	claude-plugins-community	
@@ -17015,9 +17026,9 @@ skill	cloud-monitoring-promql-query	google/skills	skills/cloud/cloud-monitoring-
 skill	cloud-network-insights	google/skills	skills/cloud/cloud-network-insights/SKILL.md	27c1beae9cd7	official-vendor	
 skill	cloud-networking	kienbui1995/magic-powers	skills/cloud/gcp/cloud-networking/SKILL.md	1451c9aaf4f2	claude-plugins-community	
 skill	cloud-onboarding	elastic/agent-skills	plugins/cloud/skills/onboarding/SKILL.md	c0a85e3f7d40	skills.sh-top20k	
-skill	cloud-operator	google/skills	skills/cloud/cloud-operator/SKILL.md	27c1beae9cd7	official-vendor	
+skill	cloud-operator	google/skills	skills/cloud/cloud-operator/SKILL.md	4d3b4526d541	official-vendor	
 skill	cloud-operator-admin-setup	google/skills	skills/cloud/cloud-operator-admin-setup/SKILL.md	27c1beae9cd7	official-vendor	
-skill	cloud-operator-setup	google/skills	skills/cloud/cloud-operator-setup/SKILL.md	27c1beae9cd7	official-vendor	
+skill	cloud-operator-setup	google/skills	skills/cloud/cloud-operator-setup/SKILL.md	4d3b4526d541	official-vendor	
 skill	cloud-operator-share-context	google/skills	skills/cloud/cloud-operator-share-context/SKILL.md	27c1beae9cd7	official-vendor	
 skill	cloud-provisioning	elastic/agent-skills	plugins/cloud/skills/provisioning/SKILL.md	c0a85e3f7d40	skills.sh-top20k	
 skill	cloud-run-alert-configuration	google/skills	skills/cloud/cloud-run-alert-configuration/SKILL.md	27c1beae9cd7	official-vendor	
@@ -17767,6 +17778,7 @@ skill	company-research	browserbase/skills	skills/company-research/SKILL.md	bac30
 skill	company-summary	revelata/deepkpi-agents	skills/company-summary/SKILL.md	91d4d188ec5a	claude-plugins-community	
 skill	company-tailored-cv	mohitagw15856/pm-claude-skills	plugins/pm-cv/skills/company-tailored-cv/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	company-tailored-cv-2	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/company-tailored-cv/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	company-tailored-cv-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/company-tailored-cv/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	company-teardown-model-revenue-signals-weak-points-on-a-template	drnabeelkhan/maxim	.claude/skills/company-teardown/SKILL.md	227e5e7faf0e	claude-plugins-community	
 skill	company-tearsheet	openai/plugins	plugins/public-equity-investing/skills/company-tearsheet/SKILL.md	981b02c0c440	official-vendor	
 skill	company-valuation	himself65/finance-skills	plugins/market-analysis/skills/company-valuation/SKILL.md	a0850786e72a	skills.sh-top20k	
@@ -17812,6 +17824,7 @@ skill	competition-law	mlobo2012/germany-smb-legal-plugin	skills/competition-law/
 skill	competitive	estevanhernandez-stack-ed/vibe-iterate	plugins/vibe-iterate/skills/competitive/SKILL.md	45e4f8c5e39b	claude-plugins-community	
 skill	competitive-ads-extractor	composiohq/awesome-claude-skills	competitive-ads-extractor/SKILL.md	be2a406907db	skills.sh-top20k	
 skill	competitive-analysis	anthropics/financial-services	plugins/agent-plugins/market-researcher/skills/competitive-analysis/SKILL.md	3e32c2287dcb	anthropic-or-gov-official	
+skill	competitive-analysis-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/competitive-analysis/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	competitive-analysis-framework	pmprompt/claude-plugin-product-management	skills/competitive-analysis-framework/SKILL.md	9b9a4929de8c	claude-plugins-community	
 skill	competitive-analysis-process	deanpeters/product-manager-skills	plugins/pm-determine/skills/competitive-analysis-process/SKILL.md	476ae12917b8	skills.sh-top20k	
 skill	competitive-analyst	drnabeelkhan/maxim	.claude/skills/product-development-research/competitive-analyst/SKILL.md	227e5e7faf0e	claude-plugins-community	
@@ -18678,8 +18691,10 @@ skill	core-motion	dpearson2699/swift-ios-skills	skills/core-motion/SKILL.md	8d90
 skill	core-nfc	dpearson2699/swift-ios-skills	skills/core-nfc/SKILL.md	8d90fd121a26	skills.sh-top20k	
 skill	core-nxtg-forge	nxtg-ai/forge-plugin	plugins/nxtg-forge/skills/core-nxtg-forge/SKILL.md	113ba2cb1bf0	claude-plugins-community	
 skill	core-quarkus-patterns	affaan-m/ecc	pi/core/skills/quarkus-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	core-quarkus-security	affaan-m/ecc	pi/core/skills/quarkus-security/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	core-quarkus-tdd	affaan-m/ecc	pi/core/skills/quarkus-tdd/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	core-quarkus-verification	affaan-m/ecc	pi/core/skills/quarkus-verification/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	core-redis-patterns	affaan-m/ecc	pi/core/skills/redis-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	core-web-vitals	addyosmani/web-quality-skills	skills/core-web-vitals/SKILL.md	afa8da942115	skills.sh-top20k	
 skill	corehaptics	prisma-labs-dev/apple-skills	skills/corehaptics/SKILL.md	498626005e65	skills.sh-top20k	
 skill	corememapp-learn	corememapp/claude-plugin	plugin/skills/learn/SKILL.md	af52650558c5	claude-plugins-community	
@@ -18857,6 +18872,7 @@ skill	cover-letter-2	mohitagw15856/pm-claude-skills	skills-i18n/fr/cover-letter/
 skill	cover-letter-3	mohitagw15856/pm-claude-skills	skills-i18n/id/cover-letter/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	cover-letter-4	mohitagw15856/pm-claude-skills	skills-i18n/vi/cover-letter/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	cover-letter-5	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/cover-letter/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	cover-letter-6	mohitagw15856/pm-claude-skills	skills-i18n/zh/cover-letter/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	cover-letter-generator	paramchoudhary/resumeskills	skills/cover-letter-generator/SKILL.md	74ae19e7c62b	skills.sh-top20k	
 skill	cover-letter-writer	jirawatp/resume-career-toolkit	skills/cover-letter-writer/SKILL.md	85189e64c79d	claude-plugins-community	
 skill	coverage	alirezarezvani/claude-skills	engineering-team/playwright-pro/skills/coverage/SKILL.md	d3cc4c620288	claude-plugins-community	
@@ -21332,6 +21348,7 @@ skill	developmental-progression-synthesis	garethmanning/claude-education-skills	
 skill	devex-review	garrytan/gstack	devex-review/SKILL.md	306ff23b9d2b	registry-popular	
 skill	devfleet	affaan-m/ecc	docs/ja-JP/skills/devfleet/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	devhimanshulohani-agent	devhimanshulohani/claude-agent-manager	skills/agent/SKILL.md	0ff9c3156fa1	claude-plugins-community	
+skill	device-frames	ibelick/ui-skills	skills/device-frames/SKILL.md	49289efa4ce2	skills.sh-top20k	
 skill	device-integration	dtsong/agentic-council	skills/pathfinder-device-integration/SKILL.md	36cf1d333899	claude-plugins-community	
 skill	device-integrity	dpearson2699/swift-ios-skills	skills/device-integrity/SKILL.md	8d90fd121a26	skills.sh-top20k	
 skill	device-interaction	superagents-lab/xcode27-skills	device-interaction/SKILL.md	6f9ff8d5ad60	skills.sh-top20k	
@@ -22686,7 +22703,7 @@ skill	earthquake-watch	mohitagw15856/pm-claude-skills	plugins/pm-live/skills/ear
 skill	eas-app-stores	expo/skills	plugins/expo/skills/eas-app-stores/SKILL.md	335359577cbb	official-vendor	
 skill	eas-hosting	expo/skills	plugins/expo/skills/eas-hosting/SKILL.md	335359577cbb	official-vendor	
 skill	eas-observe	expo/skills	plugins/expo/skills/eas-observe/SKILL.md	335359577cbb	official-vendor	
-skill	eas-simulator	expo/skills	plugins/expo/skills/eas-simulator/SKILL.md	335359577cbb	official-vendor	
+skill	eas-simulator	expo/skills	plugins/expo/skills/eas-simulator/SKILL.md	8f2b6c0c6553	official-vendor	
 skill	eas-update	expo/skills	plugins/expo/skills/eas-update/SKILL.md	335359577cbb	official-vendor	
 skill	eas-update-insights	expo/skills	plugins/expo/skills/eas-update-insights/SKILL.md	335359577cbb	official-vendor	
 skill	eas-workflows	expo/skills	plugins/expo/skills/eas-workflows/SKILL.md	335359577cbb	official-vendor	
@@ -23064,6 +23081,7 @@ skill	email-to-estimate-invoice	intuit/quickbooks-claude-plugin	skills/email-to-
 skill	email-to-issue	clhbid/agent-context	skills/email-to-issue/SKILL.md	1310e9f924b2	skills.sh-top20k	
 skill	email-to-tasks	mohitagw15856/pm-claude-skills	plugins/pm-cowork/skills/email-to-tasks/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	email-triage	mohitagw15856/pm-claude-skills	plugins/pm-operations/skills/email-triage/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	email-triage-get-context	context-link/email-triage-plugin	plugins/email-triage/skills/get-context/SKILL.md	704ed736cd26	claude-plugins-community	
 skill	email-triage-system	mohitagw15856/pm-claude-skills	plugins/pm-cowork/skills/email-triage-system/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	email-validation	nikhilreddy3888/public-api-toolkit	skills/email_validation/SKILL.md	c2ff02b175dc	claude-plugins-community	
 skill	email-verifier	hunter-io/claude-plugin	skills/email-verifier/SKILL.md	26ef5761342e	claude-plugins-official	
@@ -23972,6 +23990,7 @@ skill	executive-summary	microsoft/aibast-agents-library	solutions/fs-regulatory-
 skill	executive-summary-2	mohitagw15856/pm-claude-skills	skills-i18n/id/executive-summary/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	executive-summary-3	mohitagw15856/pm-claude-skills	skills-i18n/ja/executive-summary/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	executive-summary-4	mohitagw15856/pm-claude-skills	skills-i18n/vi/executive-summary/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	executive-summary-5	mohitagw15856/pm-claude-skills	skills-i18n/zh/executive-summary/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	executive-update	mohitagw15856/pm-claude-skills	plugins/pm-strategy/skills/executive-update/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	exhibition-design	a5c-ai/babysitter	library/specializations/domains/social-sciences-humanities/arts-culture/skills/exhibition-design/SKILL.md	feb68abe397a	registry-popular	
 skill	exhibition-layout-planner	siri2026-design/exhibition-layout-planner	skill/SKILL.md	084920896d57	registry-popular	
@@ -27193,6 +27212,7 @@ skill	google-drive-upload	msapps-mobile/claude-plugins	plugins/google-drive-uplo
 skill	google-flights	skillhq/flight-search	SKILL.md	49ed0d291fef	skills.sh-top20k	
 skill	google-gemini-code-reviewer	google-gemini/gemini-cli	.gemini/skills/code-reviewer/SKILL.md	60f8082b14ff	official-vendor	
 skill	google-gemini-critique	google-gemini/gemini-cli	tools/gemini-cli-bot/.gemini/skills/critique/SKILL.md	60f8082b14ff	official-vendor	
+skill	google-gemini-deep-research	google-gemini/demolab	skills/deep-research/SKILL.md	6a5e364114af	official-vendor	
 skill	google-gemini-embeddings	ovachiever/droid-tings	skills/google-gemini-embeddings/SKILL.md	7acd12a7547d	registry-popular	
 skill	google-gemini-github-issue-creator	google-gemini/gemini-cli	.gemini/skills/github-issue-creator/SKILL.md	60f8082b14ff	official-vendor	
 skill	google-gemini-memory	google-gemini/gemini-cli	tools/gemini-cli-bot/.gemini/skills/memory/SKILL.md	60f8082b14ff	official-vendor	
@@ -28433,6 +28453,7 @@ skill	hmdb-skill	coderabbitai/codex-plugin	plugins/life-science-research/skills/
 skill	hn-digest	mohitagw15856/pm-claude-skills	plugins/pm-live/skills/hn-digest/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	hni-advisory	revanupoju/wealth-stack	skills/hni-advisory/SKILL.md	94f76987f607	claude-plugins-community	
 skill	hoa-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/hoa-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	hoa-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/zh/hoa-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	hoa-violation-response	mohitagw15856/pm-claude-skills	plugins/pm-legal/skills/hoa-violation-response/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	hoangsonww-health-check	hoangsonww/claude-code-agent-monitor	plugins/ccam-devtools/skills/health-check/SKILL.md	fa7d302d72ba	registry-popular	
 skill	hobby-starter-kit	mohitagw15856/pm-claude-skills	plugins/pm-hobbies/skills/hobby-starter-kit/SKILL.md	678d3ee45b74	claude-plugins-community	
@@ -28816,6 +28837,7 @@ skill	hunk-review	modem-dev/hunk	.agents/skills/hunk-review/SKILL.md	015d39bf325
 skill	hunt	tw93/waza	plugins/waza/skills/hunt/SKILL.md	b944ba7b815f	skills.sh-top20k	
 skill	hunt-a-handle	useosint/skills	skills/hunt-a-handle/SKILL.md	06243a5620b0	skills.sh-top20k	
 skill	hunt-auth-bypass	elementalsouls/claude-bughunter	skills/hunt-auth-bypass/SKILL.md	9b7fc8dcf599	skills.sh-top20k	
+skill	hunt-idor	elementalsouls/claude-bughunter	skills/hunt-idor/SKILL.md	9b7fc8dcf599	skills.sh-top20k	
 skill	hunt-regressions	trailofbits/skills	plugins/regression-hunt/skills/hunt-regressions/SKILL.md	149d7b21f406	official-vendor	
 skill	hunt-xss	elementalsouls/claude-bughunter	skills/hunt-xss/SKILL.md	9b7fc8dcf599	skills.sh-top20k	
 skill	huntabyte-shadcn-svelte	huntabyte/shadcn-svelte	skills/shadcn-svelte/SKILL.md	23daf0e26e65	skills.sh-top20k	
@@ -29495,6 +29517,7 @@ skill	incident-io-skill-authoring	incident-io/skills	plugins/incident-io/skills/
 skill	incident-io-telemetry	incident-io/skills	plugins/incident-io/skills/telemetry/SKILL.md	4cb3e0f299c4	claude-plugins-official	
 skill	incident-narrative-cleanup	whitegloveai/claude-skills-gov	plugins/public-safety/skills/incident-narrative-cleanup/SKILL.md	862b0ba5f6f7	claude-plugins-community	
 skill	incident-postmortem	anthropics/claude-tag-plugins	claude-tag-oncall/skills/incident-postmortem/SKILL.md	b6ee25f8f00a	anthropic-or-gov-official	
+skill	incident-postmortem-2	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/incident-postmortem/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	incident-public-statement	mohitagw15856/pm-claude-skills	plugins/pm-crisis/skills/incident-public-statement/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	incident-report	microsoft/aibast-agents-library	solutions/supply-chain-disruption-alert/manual/skills/aibast_incident-report_09/SKILL.md	777d45d085bc	official-vendor	
 skill	incident-reporting-navigator	davila7/claude-code-templates	cli-tool/components/skills/security/incident-reporting-navigator/SKILL.md	77e05e435a9c	registry-popular	
@@ -29842,6 +29865,7 @@ skill	insurance-claim-medical-review	aliyun/qwen-dianjin	DianJin-SKILLS/claim-ex
 skill	insurance-expert	personamanagmentlayer/pcl	stdlib/domains/insurance-expert/SKILL.md	79ccaa982048	skills.sh-top20k	
 skill	insurance-policy-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/insurance-policy-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	insurance-policy-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/vi/insurance-policy-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	insurance-policy-decoder-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/insurance-policy-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	insurgent-campaign	bencium/bencium-marketplace	insurgent-campaign/skills/insurgent-campaign/SKILL.md	5de46a39b464	skills.sh-top20k	
 skill	int-patterns	microsoft/skills-for-copilot-studio	skills/int-patterns/SKILL.md	9c42d3a612c6	official-vendor	
 skill	int-project-context	microsoft/skills-for-copilot-studio	skills/int-project-context/SKILL.md	9c42d3a612c6	official-vendor	
@@ -30022,6 +30046,7 @@ skill	interview-prep-2	mohitagw15856/pm-claude-skills	skills-i18n/fr/interview-p
 skill	interview-prep-3	mohitagw15856/pm-claude-skills	skills-i18n/id/interview-prep/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	interview-prep-4	mohitagw15856/pm-claude-skills	skills-i18n/vi/interview-prep/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	interview-prep-5	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/interview-prep/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	interview-prep-6	mohitagw15856/pm-claude-skills	skills-i18n/zh/interview-prep/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	interview-prep-generator	paramchoudhary/resumeskills	.agents/skills/interview-prep-generator/SKILL.md	74ae19e7c62b	skills.sh-top20k	
 skill	interview-question-bank	mohitagw15856/pm-claude-skills	plugins/pm-recruiting/skills/interview-question-bank/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	interview-script	phuryn/pm-skills	pm-product-discovery/skills/interview-script/SKILL.md	9af7bfd0bc47	skills.sh-top20k	
@@ -30344,6 +30369,7 @@ skill	ja-jp-continuous-learning	affaan-m/ecc	docs/ja-JP/skills/continuous-learni
 skill	ja-jp-continuous-learning-v2	affaan-m/ecc	docs/ja-JP/skills/continuous-learning-v2/SKILL.md	4adeee6732a1	registry-popular	
 skill	ja-jp-database-migrations	affaan-m/ecc	docs/ja-JP/skills/database-migrations/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ja-jp-deployment-patterns	affaan-m/ecc	docs/ja-JP/skills/deployment-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	ja-jp-django-patterns	affaan-m/ecc	docs/ja-JP/skills/django-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ja-jp-docker-patterns	affaan-m/ecc	docs/ja-JP/skills/docker-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ja-jp-eval-harness	affaan-m/ecc	docs/ja-JP/skills/eval-harness/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ja-jp-exa-search	affaan-m/ecc	docs/ja-JP/skills/exa-search/SKILL.md	4adeee6732a1	skills.sh-top20k	
@@ -30890,6 +30916,7 @@ skill	jupyter-notebook-32	microsoft/ai-agents-for-beginners	translations/sw/.age
 skill	jupyter-notebook-33	microsoft/ai-agents-for-beginners	translations/tl/.agents/skills/jupyter-notebook/SKILL.md	3bee2ddf8e7a	official-vendor	
 skill	jupyter-notebook-34	microsoft/ai-agents-for-beginners	translations/tr/.agents/skills/jupyter-notebook/SKILL.md	3bee2ddf8e7a	official-vendor	
 skill	jupyter-notebook-35	microsoft/ai-agents-for-beginners	translations/ur/.agents/skills/jupyter-notebook/SKILL.md	3bee2ddf8e7a	official-vendor	
+skill	jupyter-notebook-39	microsoft/ai-agents-for-beginners	translations/zh-TW/.agents/skills/jupyter-notebook/SKILL.md	3bee2ddf8e7a	official-vendor	
 skill	jupyter-notebook-4	microsoft/ai-agents-for-beginners	translations/da/.agents/skills/jupyter-notebook/SKILL.md	3bee2ddf8e7a	official-vendor	
 skill	jupyter-notebook-5	microsoft/ai-agents-for-beginners	translations/de/.agents/skills/jupyter-notebook/SKILL.md	3bee2ddf8e7a	official-vendor	
 skill	jupyter-notebook-6	microsoft/ai-agents-for-beginners	translations/el/.agents/skills/jupyter-notebook/SKILL.md	3bee2ddf8e7a	official-vendor	
@@ -31007,9 +31034,9 @@ skill	k8s-debug	akin-ozer/cc-devops-skills	devops-skills-plugin/skills/k8s-debug
 skill	k8s-launch-kit-clean	nvidia/k8s-launch-kit	skills/k8s-launch-kit-clean/SKILL.md	ae1e971fd298	official-vendor	
 skill	k8s-launch-kit-config	nvidia/k8s-launch-kit	skills/k8s-launch-kit-config/SKILL.md	ae1e971fd298	official-vendor	
 skill	k8s-launch-kit-deploy	nvidia/k8s-launch-kit	skills/k8s-launch-kit-deploy/SKILL.md	ae1e971fd298	official-vendor	
-skill	k8s-launch-kit-discover	nvidia/k8s-launch-kit	skills/k8s-launch-kit-discover/SKILL.md	ae1e971fd298	official-vendor	
+skill	k8s-launch-kit-discover	nvidia/k8s-launch-kit	skills/k8s-launch-kit-discover/SKILL.md	a353263cab9f	official-vendor	
 skill	k8s-launch-kit-dryrun	nvidia/k8s-launch-kit	skills/k8s-launch-kit-dryrun/SKILL.md	ae1e971fd298	official-vendor	
-skill	k8s-launch-kit-generate	nvidia/k8s-launch-kit	skills/k8s-launch-kit-generate/SKILL.md	ae1e971fd298	official-vendor	
+skill	k8s-launch-kit-generate	nvidia/k8s-launch-kit	skills/k8s-launch-kit-generate/SKILL.md	a353263cab9f	official-vendor	
 skill	k8s-launch-kit-pipeline	nvidia/k8s-launch-kit	skills/k8s-launch-kit-pipeline/SKILL.md	ae1e971fd298	official-vendor	
 skill	k8s-launch-kit-shared	nvidia/k8s-launch-kit	skills/k8s-launch-kit-shared/SKILL.md	ae1e971fd298	official-vendor	
 skill	k8s-launch-kit-troubleshoot	nvidia/k8s-launch-kit	skills/k8s-launch-kit-troubleshoot/SKILL.md	ae1e971fd298	official-vendor	
@@ -31447,9 +31474,13 @@ skill	knowledge-viz	bob798/ai-skills	creative/knowledge-viz/SKILL.md	a275ec6fc47
 skill	knowledgepa3-find-leads	knowledgepa3/gia-prospecting-engine	skills/find-leads/SKILL.md	8e7c09a5812d	claude-plugins-community	
 skill	knowmine	yiing99/knowmine-claude-plugin	skills/knowmine/SKILL.md	613cec9ff55f	claude-plugins-community	
 skill	known-good-comparison	omermaksutii/rugproof	skills/known-good-comparison/SKILL.md	7091cf5e2523	claude-plugins-community	
+skill	ko-kr-clickhouse-io	affaan-m/ecc	docs/ko-KR/skills/clickhouse-io/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	ko-kr-continuous-learning	affaan-m/ecc	docs/ko-KR/skills/continuous-learning/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ko-kr-continuous-learning-v2	affaan-m/ecc	docs/ko-KR/skills/continuous-learning-v2/SKILL.md	4adeee6732a1	registry-popular	
 skill	ko-kr-eval-harness	affaan-m/ecc	docs/ko-KR/skills/eval-harness/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ko-kr-iterative-retrieval	affaan-m/ecc	docs/ko-KR/skills/iterative-retrieval/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	ko-kr-postgres-patterns	affaan-m/ecc	docs/ko-KR/skills/postgres-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	ko-kr-security-review	affaan-m/ecc	docs/ko-KR/skills/security-review/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ko-kr-strategic-compact	affaan-m/ecc	docs/ko-KR/skills/strategic-compact/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ko-kr-tdd-workflow	affaan-m/ecc	docs/ko-KR/skills/tdd-workflow/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	ko-kr-verification-loop	affaan-m/ecc	docs/ko-KR/skills/verification-loop/SKILL.md	4adeee6732a1	skills.sh-top20k	
@@ -32125,6 +32156,7 @@ skill	learning-tutor	shauigewhite/learning-tutor	skills/learning-tutor/SKILL.md	
 skill	lease-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/lease-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	lease-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/ja/lease-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	lease-decoder-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/lease-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	lease-decoder-4	mohitagw15856/pm-claude-skills	skills-i18n/zh/lease-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	lease-deed-draft	wolfgangrush/indian-contracts-drafting-litigation	skills/lease-deed-draft/SKILL.md	49a52c75ed4c	claude-plugins-community	
 skill	lease-impact-advisor	moverlyltd/conveyancing-toolkit	lease-impact-advisor/SKILL.md	171d70f2df25	claude-plugins-community	
 skill	least-cost-routing	verivus-oss/llm-cli-gateway	.agents/skills/least-cost-routing/SKILL.md	8ad771922bbd	claude-plugins-community	
@@ -32670,6 +32702,7 @@ skill	loan-covenant-review	mohitagw15856/pm-claude-skills	plugins/pm-banking/ski
 skill	loan-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/loan-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	loan-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/ja/loan-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	loan-decoder-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/loan-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	loan-decoder-4	mohitagw15856/pm-claude-skills	skills-i18n/zh/loan-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	lobehub-drizzle	lobehub/lobehub	.agents/skills/drizzle/SKILL.md	1a24804a32de	skills.sh-top20k	
 skill	lobehub-i18n	lobehub/lobehub	.agents/skills/i18n/SKILL.md	1a24804a32de	skills.sh-top20k	
 skill	lobehub-modal	lobehub/lobehub	.agents/skills/modal/SKILL.md	1a24804a32de	skills.sh-top20k	
@@ -34000,6 +34033,7 @@ skill	medical-appointment-advocate	mohitagw15856/pm-claude-skills	plugins/pm-car
 skill	medical-bill-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/medical-bill-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	medical-bill-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/ja/medical-bill-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	medical-bill-decoder-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/medical-bill-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	medical-bill-decoder-4	mohitagw15856/pm-claude-skills	skills-i18n/zh/medical-bill-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	medical-device-software-compliance	awslabs/hcls-agent-skills	skills/medical-device-software-compliance/SKILL.md	336e2211c39e	official-vendor	
 skill	medical-imaging-review	luwill/research-skills	medical-imaging-review/SKILL.md	5e5add482637	skills.sh-top20k	
 skill	medical-negligence-complaint-draft	wolfgangrush/indian-consumer-drafting	skills/medical-negligence-complaint-draft/SKILL.md	5e905ef098c3	claude-plugins-community	
@@ -34054,6 +34088,7 @@ skill	meeting-notes	claude-office-skills/skills	meeting-notes/SKILL.md	9c4c7d5cd
 skill	meeting-notes-2	mohitagw15856/pm-claude-skills	skills-i18n/id/meeting-notes/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	meeting-notes-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/meeting-notes/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	meeting-notes-4	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/meeting-notes/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	meeting-notes-6	mohitagw15856/pm-claude-skills	skills-i18n/zh/meeting-notes/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	meeting-notes-and-actions	composio-community/awesome-codex-skills	meeting-notes-and-actions/SKILL.md	0930e1373789	skills.sh-top20k	
 skill	meeting-notetaker	aiunlocked1412/claude-skill-unlock	skills/09-productivity/meeting-notetaker/SKILL.md	f40e6c332784	registry-popular	
 skill	meeting-participate	cronusl-1141/ai-company	plugin/skills/meeting-participate/SKILL.md	8e910e80eb44	claude-plugins-community	
@@ -34312,7 +34347,7 @@ skill	mergify-merge-protections	mergifyio/mergify-cli	skills/mergify-merge-prote
 skill	mergify-merge-queue	mergifyio/mergify-cli	skills/mergify-merge-queue/SKILL.md	34a9620e097c	claude-plugins-official	
 skill	mergify-stack	mergifyio/mergify-cli	skills/mergify-stack/SKILL.md	34a9620e097c	claude-plugins-official	
 skill	mergify-test-engine-setup	mergifyio/mergify-cli	skills/mergify-test-engine-setup/SKILL.md	34a9620e097c	claude-plugins-official	pipe-to-shell-unknown-host
-skill	merging-prs	posthog/posthog	.agents/skills/merging-prs/SKILL.md	722b05febb78	official-vendor	
+skill	merging-prs	posthog/posthog	.agents/skills/merging-prs/SKILL.md	3dbfabd8cac7	official-vendor	
 skill	meridian-budget-optimization	google/meridian	skills/meridian_budget_optimization/SKILL.md	24f23e32edc3	official-vendor	
 skill	meridian-doc-consultant	google/meridian	skills/meridian_doc_consultant/SKILL.md	24f23e32edc3	official-vendor	
 skill	meridian-model-building	google/meridian	skills/meridian_model_building/SKILL.md	24f23e32edc3	official-vendor	
@@ -34428,6 +34463,7 @@ skill	metrics-dashboard	phuryn/pm-skills	pm-product-discovery/skills/metrics-das
 skill	metrics-definition	owl-listener/designer-skills	ux-strategy/skills/metrics-definition/SKILL.md	9a6930cf84a8	skills.sh-top20k	
 skill	metrics-finder	jirawatp/resume-career-toolkit	skills/metrics-finder/SKILL.md	85189e64c79d	claude-plugins-community	
 skill	metrics-framework	mohitagw15856/pm-claude-skills	i18n/es/skills/metrics-framework/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	metrics-framework-2	mohitagw15856/pm-claude-skills	skills-i18n/zh/metrics-framework/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	metrics-observability	controlplane-com/ai-plugin	plugins/cpln/skills/metrics-observability/SKILL.md	bc117b845a7f	claude-plugins-community	
 skill	metrics-queries	honeycombio/agent-skill	honeycomb/skills/metrics-queries/SKILL.md	bfeca3a3cb54	claude-plugins-official	
 skill	metrics-reporting	jaskaranhundal/usap-skills	.agents/skills/metrics-reporting/SKILL.md	1e0c636ac5c2	claude-plugins-community	
@@ -35404,6 +35440,7 @@ skill	mohitagw15856-performance-review	mohitagw15856/pm-claude-skills	plugins/pm
 skill	mohitagw15856-personal-bio	mohitagw15856/pm-claude-skills	skills-i18n/de/personal-bio/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pipl-gdpr-crosswalk	mohitagw15856/pm-claude-skills	skills-i18n/zh/pipl-gdpr-crosswalk/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-benefits-decoder	mohitagw15856/pm-claude-skills	skills-i18n/id/benefits-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	mohitagw15856-pm-claude-skills-bilingual-cv-zh-en	mohitagw15856/pm-claude-skills	skills-i18n/zh/bilingual-cv-zh-en/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-career-inventory	mohitagw15856/pm-claude-skills	skills-i18n/vi/career-inventory/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-claim-denial-decoder	mohitagw15856/pm-claude-skills	skills-i18n/ja/claim-denial-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-company-tailored-cv	mohitagw15856/pm-claude-skills	skills-i18n/vi/company-tailored-cv/SKILL.md	678d3ee45b74	claude-plugins-community	
@@ -35411,6 +35448,7 @@ skill	mohitagw15856-pm-claude-skills-competitive-analysis	mohitagw15856/pm-claud
 skill	mohitagw15856-pm-claude-skills-cover-letter	mohitagw15856/pm-claude-skills	skills-i18n/de/cover-letter/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-email-triage	mohitagw15856/pm-claude-skills	skills-i18n/vi/email-triage/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-executive-summary	mohitagw15856/pm-claude-skills	skills-i18n/es/executive-summary/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	mohitagw15856-pm-claude-skills-go-to-market	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/go-to-market/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-hoa-decoder	mohitagw15856/pm-claude-skills	skills-i18n/ja/hoa-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-incident-postmortem	mohitagw15856/pm-claude-skills	skills-i18n/es/incident-postmortem/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-insurance-policy-decoder	mohitagw15856/pm-claude-skills	skills-i18n/ja/insurance-policy-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
@@ -35434,6 +35472,7 @@ skill	mohitagw15856-pm-claude-skills-rice-prioritisation	mohitagw15856/pm-claude
 skill	mohitagw15856-pm-claude-skills-salary-negotiation	mohitagw15856/pm-claude-skills	skills-i18n/vi/salary-negotiation/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-security-deposit-recovery	mohitagw15856/pm-claude-skills	skills-i18n/vi/security-deposit-recovery/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-self-review	mohitagw15856/pm-claude-skills	skills-i18n/de/self-review/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	mohitagw15856-pm-claude-skills-severance-agreement-decoder	mohitagw15856/pm-claude-skills	skills-i18n/zh/severance-agreement-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-sop-writer	mohitagw15856/pm-claude-skills	skills-i18n/fr/sop-writer/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-stakeholder-update	mohitagw15856/pm-claude-skills	skills-i18n/id/stakeholder-update/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	mohitagw15856-pm-claude-skills-technical-spec-template	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/technical-spec-template/SKILL.md	678d3ee45b74	claude-plugins-community	
@@ -37553,6 +37592,7 @@ skill	offer	hisn00w/asu-skills	skills/offer/SKILL.md	5d6592acadcd	registry-popul
 skill	offer-claims-registry	aaron-he-zhu/aaron-marketing-skills	protocol/offer-claims-registry/SKILL.md	9baaeeacbec9	skills.sh-top20k	
 skill	offer-comparison	mohitagw15856/pm-claude-skills	plugins/pm-calculators/skills/offer-comparison/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	offer-comparison-2	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/offer-comparison/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	offer-comparison-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/offer-comparison/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	offer-comparison-analyzer	paramchoudhary/resumeskills	.agents/skills/offer-comparison-analyzer/SKILL.md	74ae19e7c62b	skills.sh-top20k	
 skill	offer-evaluator	jirawatp/resume-career-toolkit	skills/offer-evaluator/SKILL.md	85189e64c79d	claude-plugins-community	
 skill	offer-letter	mohitagw15856/pm-claude-skills	plugins/pm-recruiting/skills/offer-letter/SKILL.md	678d3ee45b74	claude-plugins-community	
@@ -37618,6 +37658,7 @@ skill	okr	ironyjk/strategy-frameworks	okr/SKILL.md	146aa1c4dfe0	claude-plugins-c
 skill	okr-builder	mohitagw15856/pm-claude-skills	i18n/es/skills/okr-builder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	okr-builder-2	mohitagw15856/pm-claude-skills	skills-i18n/vi/okr-builder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	okr-builder-3	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/okr-builder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	okr-builder-4	mohitagw15856/pm-claude-skills	skills-i18n/zh/okr-builder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	okr-goal-setting	mrthames/lean-pm-skills	skills/okr-goal-setting/SKILL.md	fa70a77738a7	claude-plugins-community	
 skill	okr-writer	yohayetsion/product-org-os	skills/okr-writer/SKILL.md	8b19a49c51fc	claude-plugins-community	
 skill	okrs	drnabeelkhan/maxim	composable-skills/frameworks/okrs/SKILL.md	227e5e7faf0e	claude-plugins-community	
@@ -40609,6 +40650,7 @@ skill	prd-sonnet	vivek-cactus/token-wise	skills/prd-sonnet/SKILL.md	7d2d7363b092
 skill	prd-template	mohitagw15856/pm-claude-skills	i18n/es/skills/prd-template/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	prd-template-2	mohitagw15856/pm-claude-skills	skills-i18n/id/prd-template/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	prd-template-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/prd-template/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	prd-template-5	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/prd-template/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	prd-to-issues	qhuang20/shazam	skills/prd-to-issues/SKILL.md	cb33290d644a	claude-plugins-community	
 skill	prd-to-kanban	xmu-csnoob/prd-to-kanban	plugins/prd-to-kanban/SKILL.md	d820c7785b5e	claude-plugins-community	
 skill	prd-to-plan	qhuang20/shazam	skills/prd-to-plan/SKILL.md	cb33290d644a	claude-plugins-community	
@@ -41054,6 +41096,7 @@ skill	product-interview	helixis-plugins/pm	skills/product-interview/SKILL.md	c84
 skill	product-knowledge-graph	mohitagw15856/pm-claude-skills	plugins/pm-fieldwork/skills/product-knowledge-graph/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	product-launch	kostja94/marketing-skills	skills/strategies/launch/product-launch/SKILL.md	ac823a127782	skills.sh-top20k	
 skill	product-launch-checklist	mohitagw15856/pm-claude-skills	i18n/es/skills/product-launch-checklist/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	product-launch-checklist-2	mohitagw15856/pm-claude-skills	skills-i18n/zh/product-launch-checklist/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	product-launch-motion	abubakrchan/product-launch-motion	SKILL.md	edbfb105382f	skills.sh-top20k	
 skill	product-launch-strategy	nexscope-ai/ecommerce-skills	product-launch-strategy/SKILL.md	c5ba892a1cc3	skills.sh-top20k	
 skill	product-led-growth	pmprompt/claude-plugin-product-management	skills/product-led-growth/SKILL.md	9b9a4929de8c	claude-plugins-community	
@@ -43360,6 +43403,7 @@ skill	resume-2	mohitagw15856/pm-claude-skills	skills-i18n/fr/resume/SKILL.md	678
 skill	resume-3	mohitagw15856/pm-claude-skills	skills-i18n/id/resume/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	resume-4	mohitagw15856/pm-claude-skills	skills-i18n/ja/resume/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	resume-5	mohitagw15856/pm-claude-skills	skills-i18n/vi/resume/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	resume-6	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/resume/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	resume-at	jnuyens/gsd-plugin	dist/bm/skills/resume-at/SKILL.md	62bcaf994574	claude-plugins-community	
 skill	resume-ats-optimizer	paramchoudhary/resumeskills	skills/resume-ats-optimizer/SKILL.md	74ae19e7c62b	skills.sh-top20k	
 skill	resume-auditor	remotivated/job-hunt-skills	plugins/job-hunt-skills/skills/resume-auditor/SKILL.md	51e827c5850a	claude-plugins-community	
@@ -43417,6 +43461,7 @@ skill	retro-analysis	mohitagw15856/pm-claude-skills	i18n/es/skills/retro-analysi
 skill	retro-analysis-2	mohitagw15856/pm-claude-skills	skills-i18n/id/retro-analysis/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	retro-analysis-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/retro-analysis/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	retro-analysis-4	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/retro-analysis/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	retro-analysis-5	mohitagw15856/pm-claude-skills	skills-i18n/zh/retro-analysis/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	retro-enforcement	github/gh-aw	.squad/templates/skills/retro-enforcement/SKILL.md	ca7ccb770ff7	official-vendor	
 skill	retro-marimo-pair	marimo-team/marimo-pair	skills/retro-marimo-pair/SKILL.md	2dfdaf9514e0	skills.sh-top20k	
 skill	retrodiffusion	playableintelligence/game-creator	skills/retrodiffusion/SKILL.md	53676bd2a524	skills.sh-top20k	
@@ -43722,6 +43767,7 @@ skill	rhythm-pacing	dylantarre/animation-principles	skills/02-by-thinking-style/
 skill	ricardo-vae-awesome-ai-research-writing	ricardo-vae/codex-research-skills	skills/awesome-ai-research-writing/SKILL.md	992d0bc3df12	registry-popular	
 skill	rice-impact-matrix	mohitagw15856/pm-claude-skills	i18n/es/skills/rice-impact-matrix/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	rice-prioritisation	mohitagw15856/pm-claude-skills	i18n/es/skills/rice-prioritisation/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	rice-prioritisation-2	mohitagw15856/pm-claude-skills	skills-i18n/zh/rice-prioritisation/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	rich-html-presentation	microsoft/cat-agent-skills	submissions/rich-html-presentation/SKILL.md	2166cd4b1152	official-vendor	
 skill	rich-text	bidah/react-native-hifi	skills/software-mansion-best-practices/rich-text/SKILL.md	8698a5c8ebd1	claude-plugins-community	
 skill	richard0901-ai-research-writing	richard0901/skill-warehouse	ai-research-writing/SKILL.md	7bf1d8184dbe	registry-popular	
@@ -44418,6 +44464,7 @@ skill	sakanaai-cad	sakanaai/fugu	demos/text-to-cad/skills/cad/SKILL.md	6335cb9c9
 skill	salary-benchmarking	mohitagw15856/pm-claude-skills	plugins/pm-career/skills/salary-benchmarking/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	salary-negotiation	mohitagw15856/pm-claude-skills	plugins/pm-career/skills/salary-negotiation/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	salary-negotiation-2	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/salary-negotiation/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	salary-negotiation-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/salary-negotiation/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	salary-negotiation-prep	paramchoudhary/resumeskills	skills/salary-negotiation-prep/SKILL.md	74ae19e7c62b	skills.sh-top20k	
 skill	salary-negotiator	jirawatp/resume-career-toolkit	skills/salary-negotiator/SKILL.md	85189e64c79d	claude-plugins-community	
 skill	salary-research	tmargolis/career-navigator	skills/salary-research/SKILL.md	9ebe2f37f77b	claude-plugins-community	
@@ -45099,8 +45146,10 @@ skill	scout	aimsise/simple-workflow	skills/scout/SKILL.md	b4796ea801cf	claude-pl
 skill	scout-issue	github/awesome-copilot	skills/scout-issue/SKILL.md	93fc8b9ee3ef	official-vendor	
 skill	scoutqa-test	github/awesome-copilot	skills/scoutqa-test/SKILL.md	93fc8b9ee3ef	official-vendor	
 skill	scrape	brightdata/skills	skills/scrape/SKILL.md	103b4cf93361	claude-plugins-official	
+skill	scrape-analyze-page	zytedata/claude-skills	skills/scrape-analyze-page/SKILL.md	90aed088d13d	claude-plugins-official	
 skill	scrape-batch	anakin-inc/anakin-claude-plugin	skills/scrape-batch/SKILL.md	bd1cb3352a87	claude-plugins-community	
 skill	scrape-company	msapps-mobile/claude-plugins	plugins/linkedin-scraper/skills/scrape-company/SKILL.md	310db48f6075	claude-plugins-community	
+skill	scrape-plan	zytedata/claude-skills	skills/scrape-plan/SKILL.md	90aed088d13d	claude-plugins-official	
 skill	scrape-profile	msapps-mobile/claude-plugins	plugins/linkedin-scraper/skills/scrape-profile/SKILL.md	310db48f6075	claude-plugins-community	
 skill	scrape-webpage	adobe/skills	plugins/aem/edge-delivery-services/skills/scrape-webpage/SKILL.md	2ce3149bf228	skills.sh-top20k	
 skill	scrape-website	anakin-inc/anakin-claude-plugin	skills/scrape-website/SKILL.md	bd1cb3352a87	claude-plugins-community	
@@ -45133,6 +45182,7 @@ skill	scraping-youtube-videos-by-keyword	apidojo-io/apidojo-skills	skills/primit
 skill	scrapling	fengshao1227/ccg-workflow	templates/skills/scrapling/SKILL.md	310c23c87896	registry-popular	
 skill	scrapling-official	d4vinci/scrapling	agent-skill/Scrapling-Skill/SKILL.md	938867232230	skills.sh-top20k	
 skill	scraps-review	getsentry/sentry	.agents/skills/scraps-review/SKILL.md	fd77de9b1833	official-vendor	
+skill	scrapy-extra	zytedata/claude-skills	skills/scrapy-extra/SKILL.md	90aed088d13d	claude-plugins-official	
 skill	scrapy-web-scraping	mindrally/skills	scrapy-web-scraping/SKILL.md	7682ca77710e	skills.sh-top20k	
 skill	scratch-org-shape	forcedotcom/partner-ecosystem-agentic-kit	skills/scratch-org-shape/SKILL.md	a0abbab97c5c	official-vendor	
 skill	scrawl	kitlangton/scrawl	skills/scrawl/SKILL.md	62c333b0f92e	skills.sh-top20k	
@@ -45422,6 +45472,7 @@ skill	security-debt-tracker	jaskaranhundal/usap-skills	.agents/skills/security-d
 skill	security-dependency-audit	lookatitude/guild	skills/specialists/security-dependency-audit/SKILL.md	2e58b0360ca5	claude-plugins-community	
 skill	security-deposit-recovery	mohitagw15856/pm-claude-skills	plugins/pm-renters/skills/security-deposit-recovery/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	security-deposit-recovery-2	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/security-deposit-recovery/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	security-deposit-recovery-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/security-deposit-recovery/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	security-detection-rule-management	elastic/agent-skills	plugins/security/skills/detection-rule-management/SKILL.md	c0a85e3f7d40	skills.sh-top20k	
 skill	security-detections-mcp	reason-machines/security-skills	skills/security-detections-mcp/SKILL.md	1722e1878881	skills.sh-top20k	
 skill	security-diff-scan	openai/codex-security	plugins/codex-security/skills/security-diff-scan/SKILL.md	256cddf5eb50	official-vendor	
@@ -45570,6 +45621,7 @@ skill	self-review-2	mohitagw15856/pm-claude-skills	skills-i18n/fr/self-review/SK
 skill	self-review-3	mohitagw15856/pm-claude-skills	skills-i18n/id/self-review/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	self-review-4	mohitagw15856/pm-claude-skills	skills-i18n/vi/self-review/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	self-review-5	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/self-review/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	self-review-6	mohitagw15856/pm-claude-skills	skills-i18n/zh/self-review/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	self-update	getsentry/junior	packages/junior-maintenance/skills/self-update/SKILL.md	778696373232	official-vendor	
 skill	selfdestruct-eip6780	omermaksutii/rugproof	skills/selfdestruct-eip6780/SKILL.md	7091cf5e2523	claude-plugins-community	
 skill	seller-analytics	amzn/selling-partner-agentic-toolkit	skills/seller-analytics/SKILL.md	4563bfcb17ff	claude-plugins-official	
@@ -46429,6 +46481,12 @@ skill	shopee-review	kikuchiyo1221/claude-shopee-review-plugin	skills/shopee-revi
 skill	shopify	shopify/shopify-ai-toolkit	skills/shopify/SKILL.md	ec86d6a6469a	official-vendor	
 skill	shopify-admin	openai/plugins	plugins/shopify/skills/shopify-admin/SKILL.md	981b02c0c440	official-vendor	
 skill	shopify-agent-device	shopify/flash-list	.claude/skills/agent-device/SKILL.md	527d7678190f	official-vendor	
+skill	shopify-agent-skills-shopify-admin	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-admin/SKILL.md	6b9ed0552d51	official-vendor	
+skill	shopify-agent-skills-shopify-customer	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-customer/SKILL.md	6b9ed0552d51	official-vendor	
+skill	shopify-agent-skills-shopify-partner	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-partner/SKILL.md	6b9ed0552d51	official-vendor	
+skill	shopify-agent-skills-shopify-payments-apps	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-payments-apps/SKILL.md	6b9ed0552d51	official-vendor	
+skill	shopify-agent-skills-shopify-polaris-admin-extensions	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-polaris-admin-extensions/SKILL.md	6b9ed0552d51	official-vendor	
+skill	shopify-agent-skills-shopify-storefront-graphql	shopify/agent-skills	shopify-storefront-graphql/SKILL.md	6b9ed0552d51	official-vendor	
 skill	shopify-agentic-ucp	orcaqubits/agentic-commerce-claude-plugins	dist/antigravity/shopify-commerce/.agent/skills/shopify-agentic-ucp/SKILL.md	e7a890ae7b8e	claude-plugins-community	
 skill	shopify-api-graphql	orcaqubits/agentic-commerce-claude-plugins	dist/antigravity/shopify-commerce/.agent/skills/shopify-api-graphql/SKILL.md	e7a890ae7b8e	claude-plugins-community	
 skill	shopify-api-rest	orcaqubits/agentic-commerce-claude-plugins	dist/antigravity/shopify-commerce/.agent/skills/shopify-api-rest/SKILL.md	e7a890ae7b8e	claude-plugins-community	
@@ -48014,6 +48072,7 @@ skill	stakeholder-qa-prep	microsoft/cat-agent-skills	submissions/finance-for-cow
 skill	stakeholder-summary	anthropics/claude-for-legal	commercial-legal/skills/stakeholder-summary/SKILL.md	4a6c651889c9	anthropic-or-gov-official	
 skill	stakeholder-update-2	mohitagw15856/pm-claude-skills	skills-i18n/vi/stakeholder-update/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	stakeholder-update-3	mohitagw15856/pm-claude-skills	skills-i18n/zh-TW/stakeholder-update/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	stakeholder-update-5	mohitagw15856/pm-claude-skills	skills-i18n/zh/stakeholder-update/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	stakeholder-update-generator	pmprompt/claude-plugin-product-management	skills/stakeholder-update-generator/SKILL.md	9b9a4929de8c	claude-plugins-community	
 skill	stale-content-detector	respira-press/cowork-plugin-wordpress	skills/stale-content-detector/SKILL.md	04742ff5938a	claude-plugins-community	
 skill	stale-expectations	confluentinc/agent-skills	skills/confluent-skill-reviewer/evals/mock-skills/stale-expectations/SKILL.md	e127e0240754	claude-plugins-official	
@@ -48953,6 +49012,7 @@ skill	svg-to-png	bob798/ai-skills	creative/svg-to-png/SKILL.md	a275ec6fc47f	clau
 skill	svm	helius-labs/core-ai	helius-plugin/skills/svm/SKILL.md	23145466f8b6	claude-plugins-community	
 skill	svmnikhil-list	svmnikhil/agent-discovery	skills/list/SKILL.md	ffb22d3d1d9b	claude-plugins-community	
 skill	svmnikhil-recommend	svmnikhil/agent-discovery	skills/recommend/SKILL.md	ffb22d3d1d9b	claude-plugins-community	
+skill	sw-character-conflict	jtydhr88/screenwriting-skills	plugins/screenwriting/skills/sw-character-conflict/SKILL.md	81110874ee98	skills.sh-top20k	
 skill	sw-designer	delancy827/solidworks-skills	sw-designer/SKILL.md	33bc2c04e810	registry-popular	
 skill	sw-dialogue	jtydhr88/screenwriting-skills	plugins/screenwriting/skills/sw-dialogue/SKILL.md	81110874ee98	skills.sh-top20k	
 skill	sw-korean-french-screenwriting	jtydhr88/screenwriting-skills	plugins/screenwriting/skills/sw-korean-french-screenwriting/SKILL.md	81110874ee98	registry-popular	
@@ -49766,6 +49826,7 @@ skill	technical-seo-auditor	drnabeelkhan/maxim	.claude/skills/search-visibility/
 skill	technical-seo-checker	aaron-he-zhu/seo-geo-claude-skills	optimize/technical-seo-checker/SKILL.md	3a1578a63cdd	skills.sh-top20k	
 skill	technical-spec-document	lenar-amirov/product-pipeline-public	.claude/skills/technical-spec-document/SKILL.md	a0997741f4c9	claude-plugins-community	
 skill	technical-spec-template	mohitagw15856/pm-claude-skills	i18n/es/skills/technical-spec-template/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	technical-spec-template-2	mohitagw15856/pm-claude-skills	skills-i18n/zh/technical-spec-template/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	technical-specification	aj-geddes/useful-ai-prompts	skills/technical-specification/SKILL.md	3f5182cfd739	skills.sh-top20k	
 skill	technical-svg-diagrams	somtougeh/dotfiles	agents/skills/technical-svg-diagrams/SKILL.md	b1a52d18b73b	registry-popular	
 skill	technical-video-script	samber/developer-relations-skills	skills/technical-video-script/SKILL.md	c3a1b6912791	skills.sh-top20k	
@@ -50693,6 +50754,7 @@ skill	tornado-sensitivity	mohitagw15856/pm-claude-skills	plugins/pm-calculators/
 skill	tos-decoder	mohitagw15856/pm-claude-skills	plugins/pm-decoders/skills/tos-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	tos-decoder-2	mohitagw15856/pm-claude-skills	skills-i18n/ja/tos-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	tos-decoder-3	mohitagw15856/pm-claude-skills	skills-i18n/vi/tos-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	tos-decoder-4	mohitagw15856/pm-claude-skills	skills-i18n/zh/tos-decoder/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	toss-investment	nomadamas/k-skill	toss-investment/SKILL.md	c41a11703b0e	skills.sh-top20k	
 skill	total-recall-commands	strvmarv/total-recall	skills/commands/SKILL.md	2a8bf1316541	claude-plugins-community	
 skill	tour	mayurpise/draft	skills/tour/SKILL.md	9004d20c9f64	claude-plugins-community	
@@ -51576,7 +51638,7 @@ skill	ui-prototype-wireframe-cellcog	cellcog/cellcog-plugin	skills/ui-prototype-
 skill	ui-refactor	lovropodobnik/refactoring-ui-skill	.claude/skills/ui-refactor/SKILL.md	a9e776a77c38	registry-popular	
 skill	ui-review	arla6ka/design.how	skills/ui-review/SKILL.md	1ce5304466db	skills.sh-top20k	
 skill	ui-screenshots	github/awesome-copilot	skills/ui-screenshots/SKILL.md	93fc8b9ee3ef	official-vendor	
-skill	ui-sdk	vercel-labs/ui	packages/core/skills/ui-sdk/SKILL.md	a19503d8e9f7	official-vendor	
+skill	ui-sdk	vercel-labs/ui	packages/core/skills/ui-sdk/SKILL.md	cd8bf5a55c9b	official-vendor	
 skill	ui-sdk-expert-review	vercel-labs/ui	.agents/skills/ui-sdk-expert-review/SKILL.md	a19503d8e9f7	official-vendor	
 skill	ui-sdk-unslop	vercel-labs/ui	.agents/skills/ui-sdk-unslop/SKILL.md	a19503d8e9f7	official-vendor	
 skill	ui-sdk-write-code	vercel-labs/ui	.agents/skills/ui-sdk-write-code/SKILL.md	a19503d8e9f7	official-vendor	
@@ -52137,6 +52199,7 @@ skill	user-research-analysis	aj-geddes/useful-ai-prompts	skills/user-research-an
 skill	user-research-cookiy	cookiy-ai/user-research-skill	plugins/user-research/skills/user-research-cookiy/SKILL.md	4aa62a47150e	claude-plugins-community	
 skill	user-research-methods	mrthames/lean-pm-skills	skills/user-research-methods/SKILL.md	fa70a77738a7	claude-plugins-community	
 skill	user-research-synthesis	mohitagw15856/pm-claude-skills	i18n/es/skills/user-research-synthesis/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	user-research-synthesis-3	mohitagw15856/pm-claude-skills	skills-i18n/zh/user-research-synthesis/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	user-researcher	drnabeelkhan/maxim	.claude/skills/deprecated/user-researcher/SKILL.md	227e5e7faf0e	claude-plugins-community	
 skill	user-role	zilliztech/zilliz-plugin	plugins/zilliz/skills/user-role/SKILL.md	5b5de9161d97	claude-plugins-official	
 skill	user-segmentation	phuryn/pm-skills	pm-market-research/skills/user-segmentation/SKILL.md	9af7bfd0bc47	skills.sh-top20k	
@@ -52146,6 +52209,7 @@ skill	user-story-mapping	deanpeters/product-manager-skills	plugins/pm-develop/sk
 skill	user-story-mapping-workshop	deanpeters/product-manager-skills	plugins/pm-develop/skills/user-story-mapping-workshop/SKILL.md	476ae12917b8	skills.sh-top20k	
 skill	user-story-splitting	deanpeters/product-manager-skills	plugins/pm-develop/skills/user-story-splitting/SKILL.md	476ae12917b8	skills.sh-top20k	
 skill	user-story-writer	mohitagw15856/pm-claude-skills	i18n/es/skills/user-story-writer/SKILL.md	678d3ee45b74	claude-plugins-community	
+skill	user-story-writer-2	mohitagw15856/pm-claude-skills	skills-i18n/zh/user-story-writer/SKILL.md	678d3ee45b74	claude-plugins-community	
 skill	user-story-writing	aj-geddes/useful-ai-prompts	skills/user-story-writing/SKILL.md	3f5182cfd739	skills.sh-top20k	
 skill	user-testing	lenar-amirov/product-pipeline-public	.claude/skills/user-testing/SKILL.md	a0997741f4c9	claude-plugins-community	
 skill	userinterface-wiki	raphaelsalaja/userinterface-wiki	skills/SKILL.md	256a954080c8	skills.sh-top20k	
@@ -52590,7 +52654,7 @@ skill	vercel-labs-eve	vercel-labs/vercel-plugin	skills/eve/SKILL.md	74b6fd883d4e
 skill	vercel-labs-github	vercel-labs/emulate	skills/github/SKILL.md	8c0306cf59a6	official-vendor	
 skill	vercel-labs-issue-graph-core	vercel-labs/issue-graph	skill-data/core/SKILL.md	c174f3a94265	official-vendor	
 skill	vercel-labs-json-render-core	vercel-labs/json-render	skills/core/SKILL.md	372ae4f487d0	official-vendor	
-skill	vercel-labs-knowledge-update	vercel-labs/vercel-plugin	skills/knowledge-update/SKILL.md	74b6fd883d4e	official-vendor	
+skill	vercel-labs-knowledge-update	vercel-labs/vercel-plugin	skills/knowledge-update/SKILL.md	8b2c4a6491fd	official-vendor	
 skill	vercel-labs-linear	vercel-labs/emulate	skills/linear/SKILL.md	8c0306cf59a6	official-vendor	
 skill	vercel-labs-modern-web-guidance	vercel-labs/agent-browser	skill-data/modern-web-guidance/SKILL.md	3f43a2affd99	official-vendor	
 skill	vercel-labs-native-core	vercel-labs/native	skill-data/core/SKILL.md	4d47c2cfcd25	official-vendor	
@@ -52609,8 +52673,8 @@ skill	vercel-labs-tanstack-start	vercel-labs/json-render	skills/tanstack-start/S
 skill	vercel-labs-triage	vercel-labs/add-skill	.automations/triage/skills/triage/SKILL.md	e7fd0e9e52f0	official-vendor	
 skill	vercel-labs-ucp	vercel-labs/agentic-commerce-skills	ucp/SKILL.md	735241a60ffb	official-vendor	
 skill	vercel-labs-vercel	vercel-labs/agent-browser	skill-data/vercel/SKILL.md	3f43a2affd99	official-vendor	
-skill	vercel-labs-vercel-agent	vercel-labs/vercel-plugin	skills/vercel-agent/SKILL.md	74b6fd883d4e	official-vendor	
-skill	vercel-labs-vercel-cli	vercel-labs/vercel-plugin	skills/vercel-cli/SKILL.md	74b6fd883d4e	official-vendor	
+skill	vercel-labs-vercel-agent	vercel-labs/vercel-plugin	skills/vercel-agent/SKILL.md	8b2c4a6491fd	official-vendor	
+skill	vercel-labs-vercel-cli	vercel-labs/vercel-plugin	skills/vercel-cli/SKILL.md	8b2c4a6491fd	official-vendor	
 skill	vercel-labs-vercel-connect	vercel-labs/vercel-plugin	skills/vercel-connect/SKILL.md	74b6fd883d4e	official-vendor	
 skill	vercel-labs-vercel-deploy	vercel-labs/vercel-deploy-codex-skill	skills/vercel-deploy/SKILL.md	baeeb9d6d0ac	official-vendor	
 skill	vercel-labs-vercel-flags	vercel-labs/vercel-plugin	skills/vercel-flags/SKILL.md	74b6fd883d4e	official-vendor	
@@ -54623,11 +54687,11 @@ skill	writing-commit-messages	gg-mo/repo-hygiene	skills/writing-commit-messages/
 skill	writing-core	norman-bury/research-writing-skill	skills/writing-core/SKILL.md	6f7959554b46	registry-popular	
 skill	writing-dataclasses	posthog/posthog	.agents/skills/writing-dataclasses/SKILL.md	722b05febb78	official-vendor	
 skill	writing-design-docs	riekelt/technical-writer	plugins/technical-writer/skills/writing-design-docs/SKILL.md	85e53729dd95	skills.sh-top20k	
-skill	writing-docs	medusajs/medusa	.claude/skills/writing-docs/SKILL.md	916b9ea707f5	official-vendor	
+skill	writing-docs	medusajs/medusa	.claude/skills/writing-docs/SKILL.md	109089ab034b	official-vendor	
 skill	writing-docstrings	gg-mo/repo-hygiene	skills/writing-docstrings/SKILL.md	09f480d16ef0	claude-plugins-community	
 skill	writing-documentation-with-diataxis	sammcj/agentic-coding	Skills_disabled/diataxis-documentation/SKILL.md	e90e461e419a	skills.sh-top20k	
 skill	writing-end-to-end-tests	bitwarden/clients	.claude/skills/writing-end-to-end-tests/SKILL.md	6a8333cef3fa	official-vendor	
-skill	writing-evals	posthog/posthog	.agents/skills/writing-evals/SKILL.md	722b05febb78	official-vendor	
+skill	writing-evals	posthog/posthog	.agents/skills/writing-evals/SKILL.md	3dbfabd8cac7	official-vendor	pipe-to-shell-unknown-host
 skill	writing-for-agents	mattpocock/skills	skills/productivity/writing-for-agents/SKILL.md	6f7f7831a625	claude-plugins-official	
 skill	writing-for-interfaces	andrewgleave/skills	writing-for-interfaces/SKILL.md	d6c72b885a19	skills.sh-top20k	
 skill	writing-fragments	mattpocock/skills	skills/in-progress/writing-fragments/SKILL.md	6f7f7831a625	claude-plugins-official	
@@ -55331,8 +55395,16 @@ skill	zeta92-ui-ux-pro-max	zeta92/design-library-plugin	skills/ui-ux-pro-max/SKI
 skill	zeta92-web-design-guidelines	zeta92/design-library-plugin	skills/web-design-guidelines/SKILL.md	990f0f06e839	claude-plugins-community	
 skill	zettaranc	lululu811/zettaranc-knowledge	plugin/skills/zettaranc/SKILL.md	4512a341cdff	registry-popular	
 skill	zettelkasten	ironyjk/learning-framework	zettelkasten/SKILL.md	f3b63b6b961b	claude-plugins-community	
+skill	zh-cn-accessibility	affaan-m/ecc	docs/zh-CN/skills/accessibility/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-agent-eval	affaan-m/ecc	docs/zh-CN/skills/agent-eval/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-agent-harness-construction	affaan-m/ecc	docs/zh-CN/skills/agent-harness-construction/SKILL.md	4adeee6732a1	registry-popular	
+skill	zh-cn-agent-introspection-debugging	affaan-m/ecc	docs/zh-CN/skills/agent-introspection-debugging/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-agent-payment-x402	affaan-m/ecc	docs/zh-CN/skills/agent-payment-x402/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-agent-sort	affaan-m/ecc	docs/zh-CN/skills/agent-sort/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-agentic-engineering	affaan-m/ecc	docs/zh-CN/skills/agentic-engineering/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-ai-first-engineering	affaan-m/ecc	docs/zh-CN/skills/ai-first-engineering/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-ai-regression-testing	affaan-m/ecc	docs/zh-CN/skills/ai-regression-testing/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-android-clean-architecture	affaan-m/ecc	docs/zh-CN/skills/android-clean-architecture/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-api-design	affaan-m/ecc	docs/zh-CN/skills/api-design/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-architecture-decision-records	affaan-m/ecc	docs/zh-CN/skills/architecture-decision-records/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-article-writing	affaan-m/ecc	docs/zh-CN/skills/article-writing/SKILL.md	4adeee6732a1	skills.sh-top20k	
@@ -55340,18 +55412,27 @@ skill	zh-cn-autonomous-agent-harness	affaan-m/ecc	docs/zh-CN/skills/autonomous-a
 skill	zh-cn-autonomous-loops	affaan-m/ecc	docs/zh-CN/skills/autonomous-loops/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-benchmark	affaan-m/ecc	docs/zh-CN/skills/benchmark/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-blueprint	affaan-m/ecc	docs/zh-CN/skills/blueprint/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-brand-voice	affaan-m/ecc	docs/zh-CN/skills/brand-voice/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-browser-qa	affaan-m/ecc	docs/zh-CN/skills/browser-qa/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-bun-runtime	affaan-m/ecc	docs/zh-CN/skills/bun-runtime/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-canary-watch	affaan-m/ecc	docs/zh-CN/skills/canary-watch/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-carrier-relationship-management	affaan-m/ecc	docs/zh-CN/skills/carrier-relationship-management/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-ck	affaan-m/ecc	docs/zh-CN/skills/ck/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-click-path-audit	affaan-m/ecc	docs/zh-CN/skills/click-path-audit/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-codebase-onboarding	affaan-m/ecc	docs/zh-CN/skills/codebase-onboarding/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-coding-standards	affaan-m/ecc	docs/zh-CN/skills/coding-standards/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-compose-multiplatform-patterns	affaan-m/ecc	docs/zh-CN/skills/compose-multiplatform-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-configure-ecc	affaan-m/ecc	docs/zh-CN/skills/configure-ecc/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-connections-optimizer	affaan-m/ecc	docs/zh-CN/skills/connections-optimizer/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-content-engine	affaan-m/ecc	docs/zh-CN/skills/content-engine/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-content-hash-cache-pattern	affaan-m/ecc	docs/zh-CN/skills/content-hash-cache-pattern/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-context-budget	affaan-m/ecc	docs/zh-CN/skills/context-budget/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-continuous-agent-loop	affaan-m/ecc	docs/zh-CN/skills/continuous-agent-loop/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-continuous-learning-v2	affaan-m/ecc	docs/zh-CN/skills/continuous-learning-v2/SKILL.md	4adeee6732a1	registry-popular	
+skill	zh-cn-cost-aware-llm-pipeline	affaan-m/ecc	docs/zh-CN/skills/cost-aware-llm-pipeline/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-council	affaan-m/ecc	docs/zh-CN/skills/council/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-cpp-coding-standards	affaan-m/ecc	docs/zh-CN/skills/cpp-coding-standards/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-cpp-testing	affaan-m/ecc	docs/zh-CN/skills/cpp-testing/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-crosspost	affaan-m/ecc	docs/zh-CN/skills/crosspost/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-customer-billing-ops	affaan-m/ecc	docs/zh-CN/skills/customer-billing-ops/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-customs-trade-compliance	affaan-m/ecc	docs/zh-CN/skills/customs-trade-compliance/SKILL.md	4adeee6732a1	skills.sh-top20k	
@@ -55360,10 +55441,22 @@ skill	zh-cn-database-migrations	affaan-m/ecc	docs/zh-CN/skills/database-migratio
 skill	zh-cn-deep-research	affaan-m/ecc	docs/zh-CN/skills/deep-research/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-deployment-patterns	affaan-m/ecc	docs/zh-CN/skills/deployment-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-design-system	affaan-m/ecc	docs/zh-CN/skills/design-system/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-django-verification	affaan-m/ecc	docs/zh-CN/skills/django-verification/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-dmux-workflows	affaan-m/ecc	docs/zh-CN/skills/dmux-workflows/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-documentation-lookup	affaan-m/ecc	docs/zh-CN/skills/documentation-lookup/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-eval-harness	affaan-m/ecc	docs/zh-CN/skills/eval-harness/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-exa-search	affaan-m/ecc	docs/zh-CN/skills/exa-search/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-fal-ai-media	affaan-m/ecc	docs/zh-CN/skills/fal-ai-media/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-flutter-dart-code-review	affaan-m/ecc	docs/zh-CN/skills/flutter-dart-code-review/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-golang-patterns	affaan-m/ecc	docs/zh-CN/skills/golang-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-iterative-retrieval	affaan-m/ecc	docs/zh-CN/skills/iterative-retrieval/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-java-coding-standards	affaan-m/ecc	docs/zh-CN/skills/java-coding-standards/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-jira-integration	affaan-m/ecc	docs/zh-CN/skills/jira-integration/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-jpa-patterns	affaan-m/ecc	docs/zh-CN/skills/jpa-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-kotlin-coroutines-flows	affaan-m/ecc	docs/zh-CN/skills/kotlin-coroutines-flows/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-laravel-patterns	affaan-m/ecc	docs/zh-CN/skills/laravel-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-laravel-security	affaan-m/ecc	docs/zh-CN/skills/laravel-security/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-laravel-tdd	affaan-m/ecc	docs/zh-CN/skills/laravel-tdd/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-laravel-verification	affaan-m/ecc	docs/zh-CN/skills/laravel-verification/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-lead-intelligence	affaan-m/ecc	docs/zh-CN/skills/lead-intelligence/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-liquid-glass-design	affaan-m/ecc	docs/zh-CN/skills/liquid-glass-design/SKILL.md	4adeee6732a1	skills.sh-top20k	
@@ -55373,6 +55466,9 @@ skill	zh-cn-market-research	affaan-m/ecc	docs/zh-CN/skills/market-research/SKILL
 skill	zh-cn-mcp-server-patterns	affaan-m/ecc	docs/zh-CN/skills/mcp-server-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-nanoclaw-repl	affaan-m/ecc	docs/zh-CN/skills/nanoclaw-repl/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-nestjs-patterns	affaan-m/ecc	docs/zh-CN/skills/nestjs-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-nextjs-turbopack	affaan-m/ecc	docs/zh-CN/skills/nextjs-turbopack/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-nutrient-document-processing	affaan-m/ecc	docs/zh-CN/skills/nutrient-document-processing/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-nuxt4-patterns	affaan-m/ecc	docs/zh-CN/skills/nuxt4-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-opensource-pipeline	affaan-m/ecc	docs/zh-CN/skills/opensource-pipeline/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-perl-patterns	affaan-m/ecc	docs/zh-CN/skills/perl-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-perl-security	affaan-m/ecc	docs/zh-CN/skills/perl-security/SKILL.md	4adeee6732a1	skills.sh-top20k	
@@ -55383,19 +55479,54 @@ skill	zh-cn-product-lens	affaan-m/ecc	docs/zh-CN/skills/product-lens/SKILL.md	4a
 skill	zh-cn-production-scheduling	affaan-m/ecc	docs/zh-CN/skills/production-scheduling/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-project-flow-ops	affaan-m/ecc	docs/zh-CN/skills/project-flow-ops/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-prompt-optimizer	affaan-m/ecc	docs/zh-CN/skills/prompt-optimizer/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-python-testing	affaan-m/ecc	docs/zh-CN/skills/python-testing/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-quality-nonconformance	affaan-m/ecc	docs/zh-CN/skills/quality-nonconformance/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-regex-vs-llm-structured-text	affaan-m/ecc	docs/zh-CN/skills/regex-vs-llm-structured-text/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-remotion-video-creation	affaan-m/ecc	docs/zh-CN/skills/remotion-video-creation/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-repo-scan	affaan-m/ecc	docs/zh-CN/skills/repo-scan/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-returns-reverse-logistics	affaan-m/ecc	docs/zh-CN/skills/returns-reverse-logistics/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-rules-distill	affaan-m/ecc	docs/zh-CN/skills/rules-distill/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-rust-testing	affaan-m/ecc	docs/zh-CN/skills/rust-testing/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-safety-guard	affaan-m/ecc	docs/zh-CN/skills/safety-guard/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-santa-method	affaan-m/ecc	docs/zh-CN/skills/santa-method/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-search-first	affaan-m/ecc	docs/zh-CN/skills/search-first/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-security-scan	affaan-m/ecc	docs/zh-CN/skills/security-scan/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-seo	affaan-m/ecc	docs/zh-CN/skills/seo/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-skill-comply	affaan-m/ecc	docs/zh-CN/skills/skill-comply/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-skill-stocktake	affaan-m/ecc	docs/zh-CN/skills/skill-stocktake/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-social-graph-ranker	affaan-m/ecc	docs/zh-CN/skills/social-graph-ranker/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-springboot-patterns	affaan-m/ecc	docs/zh-CN/skills/springboot-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-springboot-security	affaan-m/ecc	docs/zh-CN/skills/springboot-security/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-springboot-tdd	affaan-m/ecc	docs/zh-CN/skills/springboot-tdd/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-springboot-verification	affaan-m/ecc	docs/zh-CN/skills/springboot-verification/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-cn-strategic-compact	affaan-m/ecc	docs/zh-CN/skills/strategic-compact/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-swift-actor-persistence	affaan-m/ecc	docs/zh-CN/skills/swift-actor-persistence/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-swift-concurrency-6-2	affaan-m/ecc	docs/zh-CN/skills/swift-concurrency-6-2/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-swift-protocol-di-testing	affaan-m/ecc	docs/zh-CN/skills/swift-protocol-di-testing/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-swiftui-patterns	affaan-m/ecc	docs/zh-CN/skills/swiftui-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-tdd-workflow	affaan-m/ecc	docs/zh-CN/skills/tdd-workflow/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-team-builder	affaan-m/ecc	docs/zh-CN/skills/team-builder/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-token-budget-advisor	affaan-m/ecc	docs/zh-CN/skills/token-budget-advisor/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-ui-demo	affaan-m/ecc	docs/zh-CN/skills/ui-demo/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-verification-loop	affaan-m/ecc	docs/zh-CN/skills/verification-loop/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-video-editing	affaan-m/ecc	docs/zh-CN/skills/video-editing/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-videodb	affaan-m/ecc	docs/zh-CN/skills/videodb/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-visa-doc-translate	affaan-m/ecc	docs/zh-CN/skills/visa-doc-translate/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-workspace-surface-audit	affaan-m/ecc	docs/zh-CN/skills/workspace-surface-audit/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-cn-x-api	affaan-m/ecc	docs/zh-CN/skills/x-api/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-output-example	bytedance/deer-flow	skills/public/skill-reviewer/evals/fixtures/zh-output/SKILL.md	46493c31f8d6	registry-popular	
+skill	zh-postgresql	2025emma/vibe-coding-cn	i18n/zh/skills/postgresql/SKILL.md	9b42dd10ddf3	registry-popular	
+skill	zh-tw-backend-patterns	affaan-m/ecc	docs/zh-TW/skills/backend-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-tw-coding-standards	affaan-m/ecc	docs/zh-TW/skills/coding-standards/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-tw-continuous-learning-v2	affaan-m/ecc	docs/zh-TW/skills/continuous-learning-v2/SKILL.md	4adeee6732a1	registry-popular	
+skill	zh-tw-eval-harness	affaan-m/ecc	docs/zh-TW/skills/eval-harness/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-tw-frontend-patterns	affaan-m/ecc	docs/zh-TW/skills/frontend-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-tw-golang-patterns	affaan-m/ecc	docs/zh-TW/skills/golang-patterns/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh-tw-golang-testing	affaan-m/ecc	docs/zh-TW/skills/golang-testing/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-tw-iterative-retrieval	affaan-m/ecc	docs/zh-TW/skills/iterative-retrieval/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-tw-project-guidelines-example	affaan-m/ecc	docs/zh-TW/skills/project-guidelines-example/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-tw-strategic-compact	affaan-m/ecc	docs/zh-TW/skills/strategic-compact/SKILL.md	4adeee6732a1	skills.sh-top20k	
+skill	zh-tw-verification-loop	affaan-m/ecc	docs/zh-TW/skills/verification-loop/SKILL.md	4adeee6732a1	skills.sh-top20k	
 skill	zh30-chinese-novelist-skill	zh30/chinese-novelist-skill	SKILL.md	8ca0aae9ca89	registry-popular	
 skill	zhang-yiming-perspective	alchaincyf/zhang-yiming-skill	SKILL.md	ed3b9777f92e	skills.sh-top20k	
 skill	zhang-zhongjing-perspective	digoal/blog	skills/zhang-zhongjing-perspective/SKILL.md	b3f8c1a73245	registry-popular	
@@ -55613,6 +55744,8 @@ skill	zustand-state	manikumarkv/devrunway-claude-plugin	layers/state/zustand/SKI
 skill	zustand-state-management	mindrally/skills	zustand-state-management/SKILL.md	7682ca77710e	skills.sh-top20k	
 skill	zustand-store-ts	microsoft/agent-skills	.github/plugins/azure-sdk-typescript/skills/zustand-store-ts/SKILL.md	47eb3888eb42	official-vendor	
 skill	zvec-grep-compare-not-clone	igorganapolsky/thumbgate	.agents/skills/zvec-grep-compare-not-clone/SKILL.md	23fc7ca79472	claude-plugins-community	
+skill	zyte	zytedata/claude-skills	skills/zyte/SKILL.md	90aed088d13d	claude-plugins-official	
+skill	zytedata-scrape	zytedata/claude-skills	skills/scrape/SKILL.md	90aed088d13d	claude-plugins-official	
 skill	zz-review-empty	chachamaru127/claude-code-harness	tests/fixtures/skills/zz-review-empty/SKILL.md	aeb665e8cc42	claude-plugins-community	
 skill	zzz-one-dragon-player	onedragon-anything/zenlesszonezero-onedragon	skills/zzz-one-dragon-player/SKILL.md	f0975a641c91	registry-popular	
 skill	zzz2929-ponytail-debt	zzz2929/skills-zh-cn	ponytail/ponytail-debt/SKILL.md	9f046539cc7b	registry-popular	

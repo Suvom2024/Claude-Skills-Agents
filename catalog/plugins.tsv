@@ -11714,6 +11714,7 @@ pwa2play	degordonstech/pwa2play	degordons		Turn a PWA into a signed Play-Store-r
 seldon	degrammer/seldon	seldon	development	Independent plan/spec reviewer for AI coding agents. Verifies claims against the workspace and returns structured verdicts with findings.	./
 biodiscovery-skills	dekan-aleksandr/biodiscovery-skills	biodiscovery-skills		Thinking tools for AI agents making discoveries in the life sciences	./
 geosql	dekart-xyz/geosql	geosql	location	Geospatial SQL and maps for BigQuery, Snowflake, DuckDB, Wherobots and Postgres: discovers Overture Maps and warehouse schemas, writes cost-safe SQL with a dry-run budget check, validates results and renders them on an i…	./
+ui-ux-pro-max	dekitproject/ux-ui-promax-skill	ui-ux-pro-max-skill	design	Professional UI/UX design intelligence for AI coding assistants. Includes searchable databases of styles, colors, typography, charts, and UX guidelines for React, Next.js, Astro, Vue, Nuxt.js, Nuxt UI, Svelte, SwiftUI, R…	./
 vermenschlichen	deleonio/ai-llm-skills	ai-llm-skills		German writing rules that avoid the typical tells of AI-generated text. Companion to wikipedia-article; lives in its own repo and is listed here for one-stop installs.	https://github.com/LOGIN-TB/claude-skills :: skills/vermenschlichen
 wikipedia-article	deleonio/ai-llm-skills	ai-llm-skills		Write Wikipedia articles at the highest encyclopedic standard, in your own writing style: assess notability, find sources, draft under mentor guard, audit via a devil's-advocate review, then polish. Add new content or ev…	./skills/wikipedia-article
 smart-data-query	deletexiumu/agentskills-hub	agentskills		智能问数/数仓问答：基于需求 + 数仓目录（DDL+ETL）产出可执行 SQL（默认 Hive/SparkSQL，GaussDB 按需）	./
@@ -66730,6 +66731,7 @@ oh-my-reverse-skill	zy950618/oh_my_reverse_skill	oh-my-reverse-skill		Web/H5 rev
 graphpad-prism	zygi/bio_tool_skills	graphpad-prism-marketplace		Expert assistance with GraphPad Prism scientific graphing and statistics software, specializing in Prism scripting for automation, batch processing, and data analysis workflows.	./graphpad-prism
 gemini-video-producer	zysilm-ai/gemini-video-producer	gemini-video-producer	content-creation	Create AI videos in Google Flow with frame-chained segments and local assembly	./
 zymtrace	zystem-io/zymtrace-skills	zymtrace-skills		Detect and optimize CPU and GPU workload bottlenecks with zymtrace continuous profiling — analyze flamegraphs through the MCP, plus install, upgrade, expose, and troubleshoot the platform.	./zymtrace
+zyte-web-data	zytedata/claude-skills	zyte-ai			./
 sparda-gate	zyx77550/sparda	sparda	security	The behavior gate for AI edits — proves each edit lost no auth guard, dropped no route, grew no blast radius. Deterministic, <2s, offline, zero API key.	./integrations/claude-code-plugin
 cli-everything	zzmzz/cli-everything	cli-everything	development	Analyze closed-source websites and generate CLI harnesses via API reverse-engineering.	./cli-everything-plugin
 pdsx	zzstoatzz/pdsx	pdsx		AT Protocol record operations — read and write any repo's records from the CLI or as MCP tools.	./

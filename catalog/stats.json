@@ -1,11 +1,11 @@
 {
- "unique_skills": 590960,
- "exact_duplicate_copies": 347763,
- "source_repos": 21531,
- "marketplaces": 11008,
- "marketplace_plugins": 66735,
+ "unique_skills": 590966,
+ "exact_duplicate_copies": 347811,
+ "source_repos": 21536,
+ "marketplaces": 11010,
+ "marketplace_plugins": 66737,
  "quarantined": 1806,
- "skill_files_seen": 940529,
- "vendored": 55618,
+ "skill_files_seen": 940583,
+ "vendored": 55746,
  "generated": "2026-11-27"
 }

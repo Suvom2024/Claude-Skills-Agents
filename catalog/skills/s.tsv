@@ -18133,10 +18133,10 @@ gsd-new-milestone	shoootyou/get-shit-done-multi	templates/skills/gsd-new-milesto
 gsd-research-phase	shoootyou/get-shit-done-multi	templates/skills/gsd-research-phase	Research how to implement a phase (standalone - usually use COMMAND PREFIX plan-phase instead)	
 gsd-set-profile	shoootyou/get-shit-done-multi	templates/skills/gsd-set-profile	Switch model profile for GSD agents (quality balanced budget)	
 shopify-admin	shopify/agent-skills	shopify-admin		shopify-shopify-admin
-shopify-admin	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-admin		
+shopify-admin	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-admin		shopify-agent-skills-shopify-admin
 shopify-custom-data	shopify/agent-skills	shopify-custom-data		shopify-shopify-custom-data
 shopify-customer	shopify/agent-skills	shopify-customer		shopify-shopify-customer
-shopify-customer	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-customer		
+shopify-customer	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-customer		shopify-agent-skills-shopify-customer
 shopify-dev	shopify/agent-skills	shopify-dev		shopify-shopify-dev
 shopify-functions	shopify/agent-skills	shopify-functions		
 shopify-functions	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-functions		
@@ -18144,11 +18144,11 @@ shopify-hydrogen	shopify/agent-skills	shopify-hydrogen
 shopify-hydrogen	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-hydrogen		
 shopify-liquid	shopify/agent-skills	shopify-liquid		shopify-shopify-liquid
 shopify-partner	shopify/agent-skills	shopify-partner		shopify-shopify-partner
-shopify-partner	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-partner		
+shopify-partner	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-partner		shopify-agent-skills-shopify-partner
 shopify-payments-apps	shopify/agent-skills	shopify-payments-apps		shopify-shopify-payments-apps
-shopify-payments-apps	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-payments-apps		
+shopify-payments-apps	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-payments-apps		shopify-agent-skills-shopify-payments-apps
 shopify-polaris-admin-extensions	shopify/agent-skills	shopify-polaris-admin-extensions		shopify-shopify-polaris-admin-extensions
-shopify-polaris-admin-extensions	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-polaris-admin-extensions		
+shopify-polaris-admin-extensions	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-polaris-admin-extensions		shopify-agent-skills-shopify-polaris-admin-extensions
 shopify-polaris-app-home	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-polaris-app-home		shopify-shopify-polaris-app-home
 shopify-polaris-app-home	shopify/agent-skills	shopify-polaris-app-home		
 shopify-polaris-checkout-extensions	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-polaris-checkout-extensions		shopify-shopify-polaris-checkout-extensions
@@ -18158,7 +18158,7 @@ shopify-polaris-customer-account-extensions	shopify/agent-skills	shopify-polaris
 shopify-pos-ui	shopify/agent-skills	shopify-pos-ui		
 shopify-pos-ui	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-pos-ui		
 shopify-storefront-graphql	shopify/agent-skills	shopify-skills-test/.agents/skills/shopify-storefront-graphql		shopify-shopify-storefront-graphql
-shopify-storefront-graphql	shopify/agent-skills	shopify-storefront-graphql		
+shopify-storefront-graphql	shopify/agent-skills	shopify-storefront-graphql		shopify-agent-skills-shopify-storefront-graphql
 agent-device	shopify/flash-list	.claude/skills/agent-device	Interact with iOS simulator or Android emulator/device using snapshot-based coordinates. Uses accessibility tree snapshots for precise element targeting, with screenshot verification as fallback. Use when navigating the …	shopify-agent-device
 analyze-feedback	shopify/flash-list	.claude/skills/analyze-feedback	Analyze agent feedback artifacts from GitHub Actions workflow runs, extract actionable learnings, and incorporate them into skill files and CLAUDE.md. Tracks scan progress to avoid re-processing.	analyze-feedback
 fix-github-issue	shopify/flash-list	.claude/skills/fix-github-issue	Full workflow for fixing a GitHub issue - understand the problem, reproduce, diagnose root cause, fix, test on iOS/Android simulators, review, and raise a PR	fix-github-issue

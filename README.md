@@ -1,7 +1,7 @@
 # Claude Code Skills & Agents: Complete Collection
 
-**51,889 Skills | 5,008 Agents | 4,954 Commands**, plus a searchable catalog of **590,960 unique public skills**
-and **66,735 plugins** across **11,008 Claude Code plugin marketplaces**. Snapshot: 2026-11-27.
+**52,016 Skills | 5,012 Agents | 4,956 Commands**, plus a searchable catalog of **590,966 unique public skills**
+and **66,737 plugins** across **11,010 Claude Code plugin marketplaces**. Snapshot: 2026-11-27.
 
 Sources:
 
@@ -40,7 +40,7 @@ Open Claude Code and everything auto-activates.
 ## Find and install anything else
 
 ```bash
-tools/install-skill.sh search kubernetes helm          # search all 590k indexed skills
+tools/install-skill.sh search kubernetes helm          # search all ~591k indexed skills
 tools/install-skill.sh anthropics/skills skills/pdf    # install one folder via sparse clone
 ```
 

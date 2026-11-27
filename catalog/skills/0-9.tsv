@@ -1381,7 +1381,7 @@ hummingbot	2025emma/vibe-coding-cn	i18n/zh/skills/hummingbot	Hummingbot trading 
 polymarket	2025emma/vibe-coding-cn	i18n/zh/skills/polymarket	Comprehensive Polymarket skill covering prediction markets, API, trading, market data, and real-time WebSocket data streaming. Build applications with Polymarket services, monitor live trades, and integrate market predic…	2025emma-polymarket
 polymarket	2025emma/vibe-coding-cn	i18n/en/skills/polymarket		
 postgresql	2025emma/vibe-coding-cn	i18n/en/skills/postgresql		2025emma-postgresql
-postgresql	2025emma/vibe-coding-cn	i18n/zh/skills/postgresql	PostgreSQL database documentation - SQL queries, database design, administration, performance tuning, and advanced features. Use when working with PostgreSQL databases, writing SQL, or managing database systems.	
+postgresql	2025emma/vibe-coding-cn	i18n/zh/skills/postgresql	PostgreSQL database documentation - SQL queries, database design, administration, performance tuning, and advanced features. Use when working with PostgreSQL databases, writing SQL, or managing database systems.	zh-postgresql
 proxychains	2025emma/vibe-coding-cn	i18n/zh/skills/proxychains	Auto-detect network issues and force proxy usage with proxychains4. Use this skill when encountering connection timeouts, DNS failures, or blocked network access. Default proxy is http://127.0.0.1:9910	proxychains
 proxychains	2025emma/vibe-coding-cn	i18n/en/skills/proxychains		
 snapdom	2025emma/vibe-coding-cn	i18n/en/skills/snapdom		
